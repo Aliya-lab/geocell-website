@@ -3,7 +3,7 @@ import Link from 'next/link'
 const quickLinks = [
   { label: 'PCA Geocell', href: '/products/geocell' },
   { label: 'Concrete Blanket (GCCM)', href: '/products/concrete-blanket' },
-  { label: 'Cases', href: '/cases' },
+  { label: 'Applications', href: '/cases' },
   { label: 'Tech Specs', href: '/products/geocell#specifications' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },

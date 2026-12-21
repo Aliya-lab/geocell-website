@@ -50,7 +50,7 @@ export default function AboutPage() {
                   SylvaGeo is a B2B geosynthetics supplier serving contractors, distributors, and project buyers in international markets. We supply geocell and related geosynthetic products under the SylvaGeo brand through partner manufacturing facilities. We also supply Concrete Blanket (GCCM), also called Concrete Fabric.
                 </p>
                 <p>
-                  Our role includes coordinating product requirements, documentation, sourcing, and commercial support with customers and manufacturing partners.
+                  We coordinate specifications, technical documents and orders with our manufacturing partners. For a supplier review, tell us which company records, factory certificates or product test reports your project requires.
                 </p>
                 <p>
                   We support inquiries for ground stabilization, erosion control, road infrastructure, channel lining, and related civil applications.

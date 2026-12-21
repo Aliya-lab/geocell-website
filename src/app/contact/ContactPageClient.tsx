@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Section } from '@/components/ui/Section'
 import { Button } from '@/components/ui/Button'
 
 const projectTypes = [
@@ -51,6 +50,19 @@ export function ContactPageClient() {
 
   useEffect(() => {
     const product = new URLSearchParams(window.location.search).get('product')
+    if (product === 'geocell') {
+      const params = new URLSearchParams(window.location.search)
+      const application = params.get('application') || ''
+      const load = params.get('load') || ''
+      const soil = params.get('soil') || ''
+      if (projectTypes.includes(application) && application !== 'Concrete Blanket (GCCM)' &&
+          ['Light', 'Medium', 'Heavy', 'Unknown'].includes(load) &&
+          ['Firm', 'Medium', 'Soft', 'Unknown'].includes(soil)) {
+        setForm(prev => ({ ...prev, projectType: application,
+          message: prev.message || ['PCA geocell inquiry', 'Application: ' + application, 'Expected load: ' + load, 'Soil: ' + soil].join('\n') }))
+      }
+      return
+    }
     if (product !== 'concrete-blanket') return
     setForm((prev) => ({ ...prev, projectType: 'Concrete Blanket (GCCM)' }))
   }, [])
@@ -132,7 +144,7 @@ export function ContactPageClient() {
                 </svg>
                 <h2 className="font-heading font-bold text-xl text-eco-forest-800 mb-2">Message Sent</h2>
                 <p className="text-eco-forest-700 text-sm">
-                  Thank you for your inquiry. Our team will respond within 24 hours.
+                  Thank you for your inquiry. We will reply by email.
                 </p>
                 <Button
                   variant="secondary"
@@ -260,8 +272,8 @@ export function ContactPageClient() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
                     ),
-                    // TODO: Replace with full business address once confirmed
-                    label: 'Address',
+
+                    label: 'Country',
                     value: 'China',
                   },
                   {
@@ -309,19 +321,7 @@ export function ContactPageClient() {
               </div>
             </div>
 
-            {/* Map Embed - TODO: Replace with actual Google Maps embed URL once business address is available */}
-            <div className="aspect-[4/3] rounded-card border border-slate-rock-50 overflow-hidden">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d50000!2d116.4074!3d39.9042!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDU5JzI1LjAiTiAxMTbCsDE3JzU5LjAiRQ!5e0!3m2!1sen!2scn!4v2401010000000"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Company Location - TODO: update with actual address"
-              />
-            </div>
+
           </div>
         </div>
       </div>
