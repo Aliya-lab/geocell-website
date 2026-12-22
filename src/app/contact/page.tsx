@@ -13,5 +13,5 @@ export const metadata: Metadata = {
 }
 
 export default function ContactPage() {
-  return <ContactPageClient />
+  return <ContactPageClient live={process.env.VERCEL_ENV === 'production'} />
 }

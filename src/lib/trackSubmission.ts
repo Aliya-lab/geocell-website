@@ -1,6 +1,7 @@
 type Submission = 'geocell' | 'concrete_blanket' | 'general' | 'cb_document'
 
 type AnalyticsWindow = Window & {
+  __sylvaAnalyticsGranted?: boolean
   gtag?: (command: 'event', name: string, parameters: Record<string, string>) => void
 }
 
@@ -13,6 +14,7 @@ export function trackSubmission(response: Pick<Response, 'ok'>, kind: Submission
     const page = documentRequest ? '/products/concrete-blanket' : '/contact'
     const eventName = documentRequest ? 'request_document' : 'generate_lead'
     const analytics = window as AnalyticsWindow
+    if (analytics.__sylvaAnalyticsGranted !== true) return
     analytics.gtag?.('event', eventName, {
       send_to: 'G-PX107W9NQP',
       form_id: documentRequest ? 'cb_technical_documents' : 'project_inquiry',

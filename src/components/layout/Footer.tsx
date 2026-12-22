@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { AnalyticsPreferencesButton } from './AnalyticsConsent'
 
 const quickLinks = [
   { label: 'PCA Geocell', href: '/products/geocell' },
@@ -90,13 +91,14 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-slate-rock-600 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex flex-wrap items-center gap-4 text-xs">
             <p className="text-slate-rock-400">
               &copy; {new Date().getFullYear()} SylvaGeo. All rights reserved.
             </p>
             <a href="/privacy" className="text-slate-rock-400 hover:text-eco-forest-400 transition-colors">
               Privacy Policy
             </a>
+            <AnalyticsPreferencesButton />
           </div>
         </div>
       </div>

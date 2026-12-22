@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build && node -e \"const fs=require('fs');['_not-found.html','_not-found.txt'].forEach(f=>fs.existsSync('out/'+f)&&fs.unlinkSync('out/'+f));fs.rmSync('out/_not-found',{recursive:true,force:true})\"",
     "start": "next start",
-    "lint": "next lint"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "^16.5.3",

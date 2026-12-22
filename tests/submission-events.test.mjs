@@ -8,13 +8,17 @@ test('submission analytics handles unavailable tags, origin and successful respo
   const location = { hostname: 'www.sylvageo.com', search: '?email=test@example.org' }
   const accepted = { ok: true }
   trackSubmission(accepted, 'general') // SSR
-  globalThis.window = { location, gtag: (...args) => calls.push(args) }
+  globalThis.window = { location, __sylvaAnalyticsGranted: true, gtag: (...args) => calls.push(args) }
   try {
     trackSubmission({ ok: false }, 'general')
     location.hostname = 'preview.vercel.app'
     trackSubmission(accepted, 'geocell')
     assert.equal(calls.length, 0)
     location.hostname = 'www.sylvageo.com'
+    window.__sylvaAnalyticsGranted = false
+    trackSubmission(accepted, 'geocell')
+    assert.equal(calls.length, 0)
+    window.__sylvaAnalyticsGranted = true
     for (const product of ['general', 'concrete_blanket', 'geocell']) {
       trackSubmission(accepted, product)
       assert.deepEqual(calls.pop(), ['event', 'generate_lead', {
