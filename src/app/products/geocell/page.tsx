@@ -3,11 +3,11 @@ import { GeocellPageClient } from './GeocellPageClient'
 
 export const metadata: Metadata = {
   title: 'PCA Geocell Specifications and Technical Data',
-  description: 'Compare PCA Geocell types A–D for slope protection, road reinforcement and channel lining. Review specifications and request a project quote.',
+  description: 'Compare reference PCA geocell grades A–D, material yield and weld peel methods. Review panel geometry and request project-specific documents or a quotation.',
   alternates: { canonical: 'https://www.sylvageo.com/products/geocell' },
   openGraph: {
     title: 'PCA Geocell Specifications | SylvaGeo',
-    description: 'Technical specifications for PCA Geocell Type A, B, C, D.',
+    description: 'Compare reference PCA geocell grades and request project-specific technical data.',
     url: 'https://www.sylvageo.com/products/geocell',
   },
 }

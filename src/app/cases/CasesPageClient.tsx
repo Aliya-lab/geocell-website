@@ -1,109 +1,28 @@
-'use client'
+import Link from 'next/link'
 
-import { useState } from 'react'
-import Image from 'next/image'
-import { CaseCard } from '@/components/ui/Card'
-import { Tag } from '@/components/ui/Tag'
-import { cases } from '@/data/cases'
-import { applicationCategories } from '@/data/applications'
+const applications = [
+  ['Slope protection', 'Slope length and gradient, surface runoff, proposed infill and the anchorage detail from the project drawings.'],
+  ['Road subgrades', 'Subgrade test results, traffic loading, available aggregate and the proposed pavement section.'],
+  ['Channel lining', 'Channel profile, flow conditions, lining requirements and details of any separate waterproofing layer.'],
+  ['Mine haul roads', 'Vehicle loads, traffic frequency, ground conditions and the proposed wearing course.'],
+  ['Riverbanks', 'Water level changes, erosion conditions, bank geometry and the proposed toe treatment.'],
+  ['Retaining walls', 'Wall geometry, backfill specification, drainage and the reinforcement layout prepared by the designer.'],
+]
 
 export function CasesPageClient() {
-  const [activeCategory, setActiveCategory] = useState('All')
-  const [selectedCase, setSelectedCase] = useState<typeof cases[0] | null>(null)
-
-  const filtered = activeCategory === 'All'
-    ? cases
-    : cases.filter((c) => c.category === activeCategory)
-
   return (
-    <>
-      {/* Page Banner */}
-      <div className="bg-slate-rock-700 py-16 md:py-20">
-        <div className="max-w-[1200px] mx-auto px-6 text-center">
-          <h1 className="text-4xl font-heading font-bold text-white">Engineering Cases</h1>
-          <p className="text-slate-rock-200 mt-3 max-w-xl mx-auto">
-            Proven geocell solutions across diverse infrastructure projects
-          </p>
-        </div>
+    <div className="max-w-[1200px] mx-auto px-6 py-16">
+      <h1 className="text-4xl font-heading font-bold text-slate-rock-700">Geocell Applications</h1>
+      <p className="mt-4 mb-10 max-w-2xl">Use these examples to prepare a project inquiry. They describe typical applications and do not represent completed SylvaGeo projects.</p>
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {applications.map(([title, details]) => (
+          <article key={title} className="bg-white p-6 border border-slate-rock-100 rounded-card shadow-card">
+            <h2 className="text-xl font-heading font-semibold text-eco-forest-800">{title}</h2>
+            <p className="mt-3 leading-relaxed">{details}</p>
+          </article>
+        ))}
       </div>
-
-      <div className="max-w-[1200px] mx-auto px-6 py-16">
-        {/* Filter Bar */}
-        <div className="flex flex-wrap gap-2 justify-center mb-10">
-          {applicationCategories.map((cat) => (
-            <Tag
-              key={cat}
-              active={activeCategory === cat}
-              onClick={() => setActiveCategory(cat)}
-            >
-              {cat}
-            </Tag>
-          ))}
-        </div>
-
-        {/* Case Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((c) => (
-            <CaseCard key={c.id} caseItem={c} onClick={() => setSelectedCase(c)} />
-          ))}
-        </div>
-
-        {filtered.length === 0 && (
-          <div className="text-center py-20 text-slate-rock-400">
-            No cases found for this category.
-          </div>
-        )}
-      </div>
-
-      {/* Case Detail Modal */}
-      {selectedCase && (
-        <div
-          className="fixed inset-0 z-[200] flex items-center justify-center p-4"
-          onClick={() => setSelectedCase(null)}
-        >
-          <div className="absolute inset-0 bg-black/50" />
-          <div
-            className="relative bg-white rounded-card shadow-card-hover max-w-lg w-full max-h-[80vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Image */}
-            <div className="aspect-video bg-slate-rock-100 rounded-t-card overflow-hidden">
-              <Image
-                src={selectedCase.image}
-                alt={selectedCase.title}
-                width={1280}
-                height={720}
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="p-6">
-              <div className="flex items-center gap-2 mb-2">
-                <Tag active>{selectedCase.category}</Tag>
-                <span className="text-xs text-slate-rock-400">
-                  {selectedCase.location} · {selectedCase.year}
-                </span>
-              </div>
-              <h2 className="font-heading font-bold text-xl text-slate-rock-700 mb-3">
-                {selectedCase.title}
-              </h2>
-              <p className="text-slate-rock-500 text-sm leading-relaxed mb-4">
-                {selectedCase.description}
-              </p>
-              <div className="bg-slate-rock-50 rounded-btn p-3 text-sm">
-                <span className="font-medium text-slate-rock-600">Product Used: </span>
-                <span className="text-eco-forest-800 font-medium">{selectedCase.productUsed}</span>
-              </div>
-              <button
-                onClick={() => setSelectedCase(null)}
-                className="mt-4 w-full py-2 border border-slate-rock-200 text-slate-rock-600 rounded-btn text-sm hover:bg-slate-rock-50 transition-colors"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+      <Link href="/support#project-brief" className="inline-block mt-8 text-eco-forest-800 underline">Prepare a geocell inquiry →</Link>
+    </div>
   )
 }
