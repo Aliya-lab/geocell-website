@@ -6,9 +6,20 @@ import { ConcreteBlanketEntrySection } from '@/components/sections/ConcreteBlank
 import { CasesPreviewSection } from '@/components/sections/CasesPreviewSection'
 import { CTABannerSection } from '@/components/sections/CTABannerSection'
 
+const title = 'PCA Geocell & Concrete Blanket Supplier | SylvaGeo'
+const description = 'Compare PCA geocell specifications and uncoated Concrete Blanket (GCCM) thicknesses. Request technical documents or a project quote from SylvaGeo.'
+
 export const metadata: Metadata = {
-  title: 'SylvaGeo - Professional Geocell Solutions',
-  description: 'SylvaGeo is a B2B geosynthetics supplier serving international contractors, distributors, and project buyers with geocell and related geosynthetic products, including Concrete Blanket (GCCM).',
+  title: { absolute: title },
+  description,
+  openGraph: {
+    type: 'website',
+    siteName: 'SylvaGeo',
+    url: 'https://www.sylvageo.com',
+    title,
+    description,
+    images: [{ url: '/images/og-image.png', width: 1200, height: 630, alt: 'SylvaGeo PCA Geocell Solutions' }],
+  },
   alternates: { canonical: 'https://www.sylvageo.com' },
 }
 

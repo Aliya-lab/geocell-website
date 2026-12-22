@@ -21,9 +21,9 @@ export default function ProductsPage() {
     <>
       <div className="bg-slate-rock-700 py-16 md:py-20">
         <div className="max-w-[1200px] mx-auto px-6 text-center">
-          <h1 className="text-4xl font-heading font-bold text-white">Products</h1>
+          <h1 className="text-3xl md:text-4xl font-heading font-bold text-white">PCA Geocell and Concrete Blanket</h1>
           <p className="text-slate-rock-200 mt-3 max-w-xl mx-auto">
-            PCA Geocell and Concrete Blanket, supplied for international project buyers
+            Review specifications, request technical documents or ask for a quote.
           </p>
         </div>
       </div>
@@ -47,10 +47,13 @@ export default function ProductsPage() {
                 Polymer nano-composite alloy geocell for slope protection, road reinforcement, and channel
                 lining. Four models, Type A, B, C and D.
               </p>
-              <div className="mt-6">
+              <div className="mt-6 flex flex-col items-start gap-2">
                 <Button variant="primary" href="/products/geocell">
                   Review PCA Geocell specifications
                 </Button>
+                <a className="inline-flex min-h-[44px] items-center text-eco-forest-800 underline underline-offset-4" href="/contact?product=geocell">
+                  Request a geocell quote
+                </a>
               </div>
             </div>
           </article>
@@ -68,10 +71,13 @@ export default function ProductsPage() {
               <h2 className="font-heading font-bold text-2xl text-slate-rock-700">{cbHome.heading}</h2>
               <p className="text-sm text-slate-rock-600 leading-relaxed mt-3">{cbHome.standfirst}</p>
               <p className="text-sm text-slate-rock-600 leading-relaxed mt-3">{cbHome.range}</p>
-              <div className="mt-6">
+              <div className="mt-6 flex flex-col items-start gap-2">
                 <Button variant="primary" href="/products/concrete-blanket">
                   Explore Concrete Blanket uses and sizes
                 </Button>
+                <a className="inline-flex min-h-[44px] items-center text-eco-forest-800 underline underline-offset-4" href="/contact?product=concrete-blanket">
+                  Request a Concrete Blanket quote
+                </a>
               </div>
             </div>
           </article>
