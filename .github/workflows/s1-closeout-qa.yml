@@ -1,0 +1,33 @@
+name: S1 closeout candidate regression
+on:
+  push:
+    branches: [qa/s1-closeout-20261222]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node --experimental-strip-types --test tests/submission-events.test.mjs
+      - run: npm run build
+        env:
+          VERCEL_ENV: preview
+          NEXT_TELEMETRY_DISABLED: '1'
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/s1-tools" --no-save --ignore-scripts playwright@1.58.2
+          "$RUNNER_TEMP/s1-tools/node_modules/.bin/playwright" install --with-deps chromium
+          cp tests/s1-closeout-acceptance.mjs "$RUNNER_TEMP/s1-tools/"
+          node "$RUNNER_TEMP/s1-tools/s1-closeout-acceptance.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s1-closeout-evidence
+          path: mobile-evidence/
+          retention-days: 14
