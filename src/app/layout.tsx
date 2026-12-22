@@ -38,17 +38,23 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`}>
       <head>
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-PX107W9NQP" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-PX107W9NQP');
-            `,
-          }}
-        />
+        {process.env.VERCEL_ENV === 'production' && (
+          <>
+            <script async src="https://www.googletagmanager.com/gtag/js?id=G-PX107W9NQP" />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `
+                  if (window.location.hostname === 'www.sylvageo.com') {
+                    window.dataLayer = window.dataLayer || [];
+                    window.gtag = function(){window.dataLayer.push(arguments);};
+                    window.gtag('js', new Date());
+                    window.gtag('config', 'G-PX107W9NQP');
+                  }
+                `,
+              }}
+            />
+          </>
+        )}
       </head>
       <body className="font-body bg-pearl-grey text-slate-rock-800">
         {/* Skip navigation link - WCAG 2.1 Level A */}

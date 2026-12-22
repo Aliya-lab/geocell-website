@@ -1,0 +1,25 @@
+type Submission = 'geocell' | 'concrete_blanket' | 'general' | 'cb_document'
+
+type AnalyticsWindow = Window & {
+  gtag?: (command: 'event', name: string, parameters: Record<string, string>) => void
+}
+
+// Keep tracking independent of the form's success UI. Never pass the form body.
+export function trackSubmission(response: Pick<Response, 'ok'>, kind: Submission) {
+  if (!response.ok || typeof window === 'undefined') return
+  try {
+    if (window.location.hostname !== 'www.sylvageo.com') return
+    const documentRequest = kind === 'cb_document'
+    const page = documentRequest ? '/products/concrete-blanket' : '/contact'
+    const eventName = documentRequest ? 'request_document' : 'generate_lead'
+    const analytics = window as AnalyticsWindow
+    analytics.gtag?.('event', eventName, {
+      send_to: 'G-PX107W9NQP',
+      form_id: documentRequest ? 'cb_technical_documents' : 'project_inquiry',
+      product_line: documentRequest ? 'concrete_blanket' : kind,
+      page_location: 'https://www.sylvageo.com' + page,
+    })
+  } catch {
+    // A blocked tag must never cause the visitor to resubmit an accepted form.
+  }
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
+import { trackSubmission } from '@/lib/trackSubmission'
 
 /** Same endpoint and JSON POST the contact page uses. */
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwvzwaqj'
@@ -125,6 +126,7 @@ export function DocumentRequestDialog({
         }),
       })
       if (res.ok) {
+        trackSubmission(res, 'cb_document')
         onSuccessRef.current()
         return
       }

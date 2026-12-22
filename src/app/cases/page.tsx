@@ -13,5 +13,13 @@ export const metadata: Metadata = {
 }
 
 export default function CasesPage() {
-  return <CasesPageClient />
+  return (
+    <>
+      <CasesPageClient />
+      <nav aria-label="Product specifications" className="max-w-[1200px] mx-auto px-6 pb-16 flex flex-wrap gap-x-8 gap-y-4 text-eco-forest-800 font-medium underline">
+        <a href="/products/geocell">PCA Geocell specifications</a>
+        <a href="/products/concrete-blanket">Concrete Blanket (GCCM) specifications</a>
+      </nav>
+    </>
+  )
 }

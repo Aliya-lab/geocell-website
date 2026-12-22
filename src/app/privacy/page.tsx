@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <div className="bg-slate-rock-700 py-16 md:py-20">
         <div className="max-w-[1200px] mx-auto px-6 text-center">
           <h1 className="text-4xl font-heading font-bold text-white">Privacy Policy</h1>
-          <p className="text-slate-rock-200 mt-3">Last updated: November 2026</p>
+          <p className="text-slate-rock-200 mt-3">Last updated: December 2026</p>
         </div>
       </div>
 
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
             <ul className="space-y-2 text-sm text-slate-rock-500">
               <li className="flex items-start gap-2">
                 <span className="text-eco-forest-600 mt-0.5">•</span>
-                <span><strong className="text-slate-rock-700">Google Analytics:</strong> We use Google Analytics to collect anonymous usage data to improve our website. Google may use this data in accordance with its own privacy policy.</span>
+                <span><strong className="text-slate-rock-700">Google Analytics:</strong> We use Google Analytics to measure site usage, including successful inquiry and document request submissions. For these submission events we report the form and product category without sending your message or contact details. Google may use this data in accordance with its own privacy policy.</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-eco-forest-600 mt-0.5">•</span>

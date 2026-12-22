@@ -3,7 +3,7 @@ import { ConcreteBlanketPageClient } from './ConcreteBlanketPageClient'
 import { cbPage } from '@/data/concreteBlanket'
 
 const description =
-  'Concrete Blanket (CB) is a geosynthetic cementitious composite mat (GCCM). The standard uncoated range is 6 mm, 10 mm and 15 mm.'
+  'Explore 6, 10 and 15 mm uncoated Concrete Blanket (GCCM) for channel lining and erosion control. Review specifications and request installation documents.'
 
 export const metadata: Metadata = {
   title: cbPage.title,
