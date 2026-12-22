@@ -177,7 +177,11 @@ if(!live){
  await p.getByText('Message Sent',{exact:true}).waitFor()
  assert.deepEqual(await events(),[])
  console.log('PASS S6 withdrawal persisted, subsequent inquiry allowed without analytics')
- await p.evaluate(()=>{const s=document.createElement('script');s.textContent='try { new Function("return 1")(); window.__evalBlocked=false } catch(e){ window.__evalBlocked=true }';document.head.appendChild(s)})
+ const probe=canonical+'/__isolated-csp-probe'
+ await context.route(probe,r=>r.fulfill({status:200,headers:{...headers,'Content-Type':'text/html'},body:'<!doctype html><script>window.__evalBlocked=false;try { new Function("return 1")() } catch(e) { window.__evalBlocked=e.name==="EvalError" }</script>'}))
+ const probeResponse=await p.goto(probe)
+ const csp=(await probeResponse.allHeaders())['content-security-policy']
+ assert.equal(csp,headers['Content-Security-Policy'])
  assert.equal(await p.evaluate(()=>window.__evalBlocked),true)
  console.log('PASS S6 CSP unsafe-eval blocked by browser')
  await context.close()
