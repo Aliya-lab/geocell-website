@@ -1,0 +1,37 @@
+name: S1 read-only public brochure evidence extraction
+on:
+  push:
+    branches: [qa/s1-brochure-evidence-20261222]
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read public brochure from exact candidate tree
+        run: |
+          f=public/downloads/Sylvageo_Geocell_Engineering_Brochure.pdf
+          test -f "$f"
+          sha256sum "$f"
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+          pdfinfo "$f"
+          pdftotext -layout "$f" /tmp/sg-brochure.txt
+          wc -c /tmp/sg-brochure.txt
+          if [ "$(wc -c </tmp/sg-brochure.txt)" -lt 800 ]; then
+            if ! command -v tesseract >/dev/null; then
+              sudo apt-get install -y -qq tesseract-ocr
+            fi
+            mkdir -p /tmp/sg-pages
+            pdftoppm -scale-to 1600 -jpeg "$f" /tmp/sg-pages/page
+            for page in /tmp/sg-pages/*.jpg; do
+              echo "PAGE $page"
+              tesseract "$page" stdout 2>/dev/null
+            done
+          else
+            cat /tmp/sg-brochure.txt
+          fi
