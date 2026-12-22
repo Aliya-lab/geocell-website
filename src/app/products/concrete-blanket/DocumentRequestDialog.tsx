@@ -3,19 +3,10 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { trackSubmission } from '@/lib/trackSubmission'
-
-/** Same endpoint and JSON POST the contact page uses. */
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwvzwaqj'
-
-const SUBMIT_ERROR =
-  "We couldn't send your request. Please try again. If the problem continues, email us at info@sylvageo.com."
+import { FORM_LIMITS, DOCUMENT_ERROR, PREVIEW_ERROR, SPAM_ERROR, validEmail, tooLong, isLiveForm, postInquiry, submissionError } from '@/lib/postInquiry'
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-
-function validateEmail(email: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-}
 
 interface DocumentRequestDialogProps {
   documentName: string
@@ -30,6 +21,7 @@ export function DocumentRequestDialog({
   onClose,
   onSuccess,
 }: DocumentRequestDialogProps) {
+  const honeypot = useRef<HTMLInputElement>(null)
   const titleId = useId()
   const descriptionId = useId()
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -60,7 +52,7 @@ export function DocumentRequestDialog({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault()
-        onCloseRef.current()
+        if (!submittingRef.current) onCloseRef.current()
         return
       }
       if (event.key !== 'Tab') return
@@ -101,7 +93,7 @@ export function DocumentRequestDialog({
     const nextErrors: { name?: string; email?: string } = {}
     if (!name.trim()) nextErrors.name = 'Name is required'
     if (!email.trim()) nextErrors.email = 'Email is required'
-    else if (!validateEmail(email.trim())) nextErrors.email = 'Please enter a valid email'
+    else if (!validEmail(email)) nextErrors.email = 'Please enter a valid email'
     setErrors(nextErrors)
     if (nextErrors.name || nextErrors.email) {
       if (nextErrors.name) nameRef.current?.focus()
@@ -109,30 +101,22 @@ export function DocumentRequestDialog({
       return
     }
 
+    if (tooLong({ name, email, company, country, message })) { setSubmitError("Please shorten the form details before sending."); return }
+    if (honeypot.current?.value.trim()) { setSubmitError(SPAM_ERROR); return }
+    if (!isLiveForm()) { setSubmitError(PREVIEW_ERROR); return }
     submittingRef.current = true
     setSubmitError(null)
     setSubmitting(true)
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          company: company.trim(),
-          country: country.trim(),
-          message,
-          'Requested document': documentName,
-        }),
-      })
+      const res = await postInquiry({ name, email, company, country, message, 'Requested document': documentName, _gotcha: honeypot.current?.value ?? '' })
       if (res.ok) {
         trackSubmission(res, 'cb_document')
         onSuccessRef.current()
         return
       }
-      if (mountedRef.current) setSubmitError(SUBMIT_ERROR)
-    } catch {
-      if (mountedRef.current) setSubmitError(SUBMIT_ERROR)
+      if (mountedRef.current) setSubmitError(res.status === 429 ? 'Too many requests. Please contact info@sylvageo.com or try again later.' : DOCUMENT_ERROR)
+    } catch (error) {
+      if (mountedRef.current) setSubmitError(submissionError(error, DOCUMENT_ERROR))
     } finally {
       submittingRef.current = false
       if (mountedRef.current) setSubmitting(false)
@@ -148,7 +132,7 @@ export function DocumentRequestDialog({
 
   return (
     <div className="fixed inset-0 z-[120]">
-      <div className="absolute inset-0 bg-slate-rock-900/50" onClick={() => onCloseRef.current()} aria-hidden="true" />
+      <div className="absolute inset-0 bg-slate-rock-900/50" onClick={() => { if (!submittingRef.current) onCloseRef.current() }} aria-hidden="true" />
       <div className="absolute inset-0 flex items-end sm:items-center justify-center p-4 pointer-events-none">
         <div
           ref={dialogRef}
@@ -167,8 +151,9 @@ export function DocumentRequestDialog({
             </div>
             <button
               type="button"
-              onClick={() => onCloseRef.current()}
+              onClick={() => { if (!submittingRef.current) onCloseRef.current() }}
               aria-label="Close"
+              disabled={submitting}
               className="shrink-0 w-11 h-11 inline-flex items-center justify-center text-slate-rock-500 hover:text-slate-rock-800 focus:outline-none focus:ring-2 focus:ring-eco-forest rounded-btn"
             >
               <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -178,6 +163,7 @@ export function DocumentRequestDialog({
           </div>
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <div className="hidden" aria-hidden="true"><input ref={honeypot} type="text" name="_gotcha" tabIndex={-1} autoComplete="off" /></div>
             <div>
               <label htmlFor="doc-request-name" className="block text-sm font-medium text-slate-rock-700 mb-1.5">
                 Name
@@ -185,6 +171,7 @@ export function DocumentRequestDialog({
               <input
                 ref={nameRef}
                 id="doc-request-name"
+                maxLength={FORM_LIMITS.name}
                 name="name"
                 type="text"
                 autoComplete="name"
@@ -213,6 +200,7 @@ export function DocumentRequestDialog({
               <input
                 ref={emailRef}
                 id="doc-request-email"
+                maxLength={FORM_LIMITS.email}
                 name="email"
                 type="email"
                 autoComplete="email"
@@ -241,6 +229,7 @@ export function DocumentRequestDialog({
               </label>
               <input
                 id="doc-request-company"
+                maxLength={FORM_LIMITS.company}
                 name="company"
                 type="text"
                 autoComplete="organization"
@@ -256,6 +245,7 @@ export function DocumentRequestDialog({
               </label>
               <input
                 id="doc-request-country"
+                maxLength={FORM_LIMITS.country}
                 name="country"
                 type="text"
                 autoComplete="country-name"
@@ -271,6 +261,7 @@ export function DocumentRequestDialog({
               </label>
               <textarea
                 id="doc-request-message"
+                maxLength={FORM_LIMITS.message}
                 name="message"
                 rows={4}
                 value={message}
@@ -287,10 +278,11 @@ export function DocumentRequestDialog({
 
             <button
               type="submit"
+              disabled={submitting}
               aria-disabled={submitting || undefined}
               className={`inline-flex w-full items-center justify-center font-medium min-h-[48px] bg-eco-forest-800 text-white rounded-btn px-6 py-3 hover:bg-eco-forest-900 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-eco-forest ${submitting ? 'opacity-60 cursor-wait' : ''}`}
             >
-              Submit request
+              {submitting ? 'Sending...' : 'Submit request'}
             </button>
             <p className="mt-3 text-xs text-slate-rock-400 text-center leading-relaxed">
               We use your details to respond to your request. See our{' '}

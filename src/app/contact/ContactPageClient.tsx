@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { trackSubmission } from '@/lib/trackSubmission'
+import { FORM_ENDPOINT, FORM_LIMITS, FORM_ERROR, PREVIEW_ERROR, SPAM_ERROR, validEmail, tooLong, isLiveForm, postInquiry, submissionError } from '@/lib/postInquiry'
 
 const projectTypes = ['PCA Geocell', 'Concrete Blanket (GCCM)', 'Other', 'Not sure yet']
 const applications = [
@@ -32,11 +33,8 @@ interface FormErrors {
   projectType?: string
 }
 
-function validateEmail(email: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-}
-
-export function ContactPageClient() {
+export function ContactPageClient({ live = false }: { live?: boolean }) {
+  const honeypot = useRef<HTMLInputElement>(null)
   const pending = useRef(false)
   const [form, setForm] = useState<FormState>({
     company: '',
@@ -79,8 +77,8 @@ export function ContactPageClient() {
     if (!form.company.trim()) e.company = 'Company name is required'
     if (!form.name.trim()) e.name = 'Your name is required'
     if (!form.email.trim()) e.email = 'Email is required'
-    else if (!validateEmail(form.email)) e.email = 'Please enter a valid email'
-    if (!form.projectType) e.projectType = 'Please select a product or choose “Not sure yet”'
+    else if (!validEmail(form.email)) e.email = 'Please enter a valid email'
+    if (!projectTypes.includes(form.projectType)) e.projectType = 'Please select a product or choose “Not sure yet”'
     return e
   }
 
@@ -94,33 +92,24 @@ export function ContactPageClient() {
       first?.focus()
       return
     }
+    if (tooLong({ ...form })) { setSubmitError("Please shorten the form details before sending."); return }
+    if (honeypot.current?.value.trim()) { setSubmitError(SPAM_ERROR); return }
+    if (!live || !isLiveForm()) { setSubmitError(PREVIEW_ERROR); return }
     setErrors({})
     setSubmitError(null)
     pending.current = true
     setSubmitting(true)
     try {
-      const res = await fetch('https://formspree.io/f/xwvzwaqj', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          company: form.company,
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
-          projectType: form.projectType,
-          application: form.application,
-          message: form.message,
-        }),
-      })
+      const res = await postInquiry({ ...form, _gotcha: honeypot.current?.value ?? '' })
       if (res.ok) {
         setSubmitted(true)
         trackSubmission(res, form.projectType === 'Concrete Blanket (GCCM)'
           ? 'concrete_blanket' : form.projectType === 'PCA Geocell' ? 'geocell' : 'general')
       } else {
-        setSubmitError("We couldn't send your inquiry. Please try again. If the problem continues, email us at info@sylvageo.com.")
+        setSubmitError(res.status === 429 ? 'Too many requests. Please contact info@sylvageo.com or try again later.' : FORM_ERROR)
       }
-    } catch {
-      setSubmitError("We couldn't send your inquiry. Please try again. If the problem continues, email us at info@sylvageo.com.")
+    } catch (error) {
+      setSubmitError(submissionError(error, FORM_ERROR))
     } finally {
       pending.current = false
       setSubmitting(false)
@@ -170,14 +159,16 @@ export function ContactPageClient() {
                 </Button>
               </div>
             ) : (
-              <form action="https://formspree.io/f/xwvzwaqj" method="POST" onSubmit={handleSubmit} noValidate className="space-y-5">
+              <form action={live ? FORM_ENDPOINT : undefined} method="POST" onSubmit={handleSubmit} noValidate className="space-y-5">
                 <input type="hidden" name="_next" value="https://www.sylvageo.com/contact" />
+                <div className="hidden" aria-hidden="true"><input ref={honeypot} type="text" name="_gotcha" tabIndex={-1} autoComplete="off" /></div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <Field id="company" label="Company Name *" error={errors.company}>
                     <input
                       type="text"
                       name="company"
                       id="company"
+                      maxLength={FORM_LIMITS.company}
                       autoComplete="organization"
                       required
                       aria-invalid={!!errors.company}
@@ -197,6 +188,7 @@ export function ContactPageClient() {
                       type="text"
                       name="name"
                       id="name"
+                      maxLength={FORM_LIMITS.name}
                       autoComplete="name"
                       required
                       aria-invalid={!!errors.name}
@@ -219,6 +211,7 @@ export function ContactPageClient() {
                       type="email"
                       name="email"
                       id="email"
+                      maxLength={FORM_LIMITS.email}
                       autoComplete="email"
                       required
                       aria-invalid={!!errors.email}
@@ -238,6 +231,7 @@ export function ContactPageClient() {
                       type="tel"
                       name="phone"
                       id="phone"
+                      maxLength={FORM_LIMITS.phone}
                       autoComplete="tel"
                       value={form.phone}
                       onChange={update('phone')}
@@ -285,6 +279,7 @@ export function ContactPageClient() {
                   <textarea
                     name="message"
                     id="message"
+                    maxLength={FORM_LIMITS.message}
                     value={form.message}
                     onChange={update('message')}
                     rows={5}
@@ -302,6 +297,7 @@ export function ContactPageClient() {
                 <Button type="submit" variant="primary" fullWidth className="min-h-[48px]" disabled={submitting}>
                   {submitting ? 'Sending...' : 'Submit Inquiry'}
                 </Button>
+                <p className="text-xs text-slate-rock-600">We use your details to respond to your inquiry. See our <a href="/privacy" className="underline">Privacy Policy</a>. Analytics consent is not required to contact us.</p>
               </form>
             )}
           </div>

@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { AnalyticsConsent } from '@/components/layout/AnalyticsConsent'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' })
@@ -37,25 +38,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`}>
-      <head>
-        {process.env.VERCEL_ENV === 'production' && (
-          <>
-            <script async src="https://www.googletagmanager.com/gtag/js?id=G-PX107W9NQP" />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `
-                  if (window.location.hostname === 'www.sylvageo.com') {
-                    window.dataLayer = window.dataLayer || [];
-                    window.gtag = function(){window.dataLayer.push(arguments);};
-                    window.gtag('js', new Date());
-                    window.gtag('config', 'G-PX107W9NQP');
-                  }
-                `,
-              }}
-            />
-          </>
-        )}
-      </head>
       <body className="font-body bg-pearl-grey text-slate-rock-800">
         {/* Skip navigation link - WCAG 2.1 Level A */}
         <a
@@ -67,6 +49,7 @@ export default function RootLayout({
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
+        <AnalyticsConsent production={process.env.VERCEL_ENV === 'production'} />
       </body>
     </html>
   )

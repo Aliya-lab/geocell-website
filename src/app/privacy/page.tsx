@@ -51,7 +51,7 @@ export default function PrivacyPage() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-eco-forest-600 mt-0.5">•</span>
-                <span><strong className="text-slate-rock-700">Usage Data:</strong> Pages visited, time spent, and browser type (collected via Google Analytics if enabled).</span>
+                <span><strong className="text-slate-rock-700">Usage Data:</strong> Pages visited, time spent and browser type (collected via Google Analytics only if you accept optional analytics).</span>
               </li>
             </ul>
           </section>
@@ -86,17 +86,18 @@ export default function PrivacyPage() {
             <ul className="space-y-2 text-sm text-slate-rock-500">
               <li className="flex items-start gap-2">
                 <span className="text-eco-forest-600 mt-0.5">•</span>
-                <span><strong className="text-slate-rock-700">Google Analytics:</strong> We use Google Analytics to measure site usage, including successful inquiry and document request submissions. For these submission events we report the form and product category without sending your message or contact details. Google may use this data in accordance with its own privacy policy.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-eco-forest-600 mt-0.5">•</span>
-                <span><strong className="text-slate-rock-700">Google Maps:</strong> Our contact page embeds a Google Maps widget to display our location. Google's privacy policy applies to map interactions.</span>
+                <span><strong className="text-slate-rock-700">Google Analytics:</strong> If you accept optional analytics, we use Google Analytics to measure site usage, including successful inquiry and document request submissions. For these submission events we report the form and product category without sending your message or contact details. Google processes analytics data under its applicable terms and privacy policy.</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-eco-forest-600 mt-0.5">•</span>
                 <span><strong className="text-slate-rock-700">Formspree:</strong> We use Formspree to receive submissions from our contact form and document request form. Formspree's privacy policy applies to the data it processes.</span>
               </li>
             </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-heading font-bold text-slate-rock-700 mb-3">Analytics choices</h2>
+            <p className="text-slate-rock-500 text-sm leading-relaxed">Optional analytics is disabled until you choose Accept analytics. We store that preference locally in your browser. You can change or withdraw your choice using Analytics preferences in the website footer. Rejecting analytics does not affect product information or form submissions. We do not enable advertising personalization in the website tag.</p>
           </section>
 
           <section>
