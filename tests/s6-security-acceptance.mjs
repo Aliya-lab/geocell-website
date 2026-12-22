@@ -25,7 +25,7 @@ const browser=await chromium.launch()
 const paths=['/','/products','/products/geocell','/products/concrete-blanket','/contact','/about','/support','/cases','/privacy']
 const live=process.argv.includes('--production')
 await mkdir('s6-evidence',{recursive:true})
-const openPage=async(p,url)=>{await p.goto(url,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready)}
+const openPage=async(p,url)=>{await p.goto(url,{waitUntil:'load',timeout:45000});await p.evaluate(()=>document.fonts.ready)}
 const choice=(p,name)=>p.getByRole('button',{name,exact:true})
 const fillInquiry=async(p)=>{
  await p.getByLabel('Company Name *',{exact:true}).fill('Offline QA')
