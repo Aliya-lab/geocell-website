@@ -1,0 +1,28 @@
+name: S5 live production read-only verification
+on:
+  push:
+    branches: [qa/s5-live-production-20261222]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/s5-live" --no-save --ignore-scripts playwright@1.58.2
+          "$RUNNER_TEMP/s5-live/node_modules/.bin/playwright" install --with-deps chromium
+          cp tests/s5-live-production.mjs "$RUNNER_TEMP/s5-live/"
+      - name: Verify live production without analytics or submissions
+        run: node "$RUNNER_TEMP/s5-live/s5-live-production.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s5-live-production-evidence
+          path: live-evidence/
+          retention-days: 14
