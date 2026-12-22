@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   mobile:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +19,7 @@ jobs:
         env:
           VERCEL_ENV: preview
           NEXT_TELEMETRY_DISABLED: '1'
-      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
       - run: npx playwright install --with-deps chromium
       - run: node tests/s4-mobile-acceptance.mjs
       - uses: actions/upload-artifact@v4
