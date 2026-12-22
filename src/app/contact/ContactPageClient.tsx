@@ -52,13 +52,26 @@ export function ContactPageClient() {
   const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
-    const product = new URLSearchParams(window.location.search).get('product')
+    const params = new URLSearchParams(window.location.search)
+    const product = params.get('product')
     if (product === 'geocell') {
-      setForm((prev) => ({ ...prev, projectType: 'PCA Geocell' }))
+      const application = params.get('application') ?? ''
+      const load = params.get('load') ?? ''
+      const soil = params.get('soil') ?? ''
+      const validBrief = applications.includes(application) &&
+        ['Light', 'Medium', 'Heavy', 'Unknown'].includes(load) &&
+        ['Firm', 'Medium', 'Soft', 'Unknown'].includes(soil)
+      setForm(prev => ({
+        ...prev,
+        projectType: 'PCA Geocell',
+        ...(validBrief ? {
+          application,
+          message: prev.message || ['PCA geocell project inquiry', 'Application: ' + application, 'Expected load: ' + load, 'Soil: ' + soil].join('\n'),
+        } : {}),
+      }))
       return
     }
-    if (product !== 'concrete-blanket') return
-    setForm((prev) => ({ ...prev, projectType: 'Concrete Blanket (GCCM)' }))
+    if (product === 'concrete-blanket') setForm(prev => ({ ...prev, projectType: 'Concrete Blanket (GCCM)' }))
   }, [])
 
   const validate = (): FormErrors => {
