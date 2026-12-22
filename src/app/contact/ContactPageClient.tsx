@@ -79,7 +79,7 @@ export function ContactPageClient({ live = false }: { live?: boolean }) {
       first?.focus()
       return
     }
-    if (tooLong({ ...form })) { setSubmitError("Please shorten the highlighted form details before sending."); return }
+    if (tooLong({ ...form })) { setSubmitError("Please shorten the form details before sending."); return }
     if (honeypot.current?.value.trim()) { setSubmitError(SPAM_ERROR); return }
     if (!live || !isLiveForm()) { setSubmitError(PREVIEW_ERROR); return }
     setErrors({})

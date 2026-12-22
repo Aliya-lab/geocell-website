@@ -19,6 +19,7 @@ function disableAnalytics() {
   const w = window as AnalyticsWindow
   w.__sylvaAnalyticsGranted = false
   w['ga-disable-G-PX107W9NQP'] = true
+  if (w.__sylvaAnalyticsInitialized) w.gtag?.('consent', 'update', denied)
   // Remove this site's analytics cookies on withdrawal; don't touch other cookies.
   if (location.hostname === 'www.sylvageo.com') {
     document.cookie.split(';').map(cookie => cookie.split('=')[0].trim())

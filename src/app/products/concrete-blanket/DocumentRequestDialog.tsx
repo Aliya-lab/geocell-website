@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { trackSubmission } from '@/lib/trackSubmission'
 import { FORM_LIMITS, DOCUMENT_ERROR, PREVIEW_ERROR, SPAM_ERROR, validEmail, tooLong, isLiveForm, postInquiry, submissionError } from '@/lib/postInquiry'
 
-/** Same endpoint and JSON POST the contact page uses. */
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
