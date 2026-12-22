@@ -1,18 +1,16 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Section } from '@/components/ui/Section'
 import { Button } from '@/components/ui/Button'
 import { trackSubmission } from '@/lib/trackSubmission'
 
-const projectTypes = [
-  'PCA Geocell',
+const projectTypes = ['PCA Geocell', 'Concrete Blanket (GCCM)', 'Other', 'Not sure yet']
+const applications = [
   'Slope Protection',
   'Road Subgrade',
   'Channel Lining',
   'Retaining Wall',
   'Mining Application',
-  'Concrete Blanket (GCCM)',
   'Other',
 ]
 
@@ -22,6 +20,7 @@ interface FormState {
   email: string
   phone: string
   projectType: string
+  application: string
   message: string
 }
 
@@ -44,7 +43,7 @@ export function ContactPageClient() {
     name: '',
     email: '',
     phone: '',
-    projectType: '',
+    projectType: '', application: '',
     message: '',
   })
   const [errors, setErrors] = useState<FormErrors>({})
@@ -68,7 +67,7 @@ export function ContactPageClient() {
     if (!form.name.trim()) e.name = 'Your name is required'
     if (!form.email.trim()) e.email = 'Email is required'
     else if (!validateEmail(form.email)) e.email = 'Please enter a valid email'
-    if (!form.projectType) e.projectType = 'Please select a project type'
+    if (!form.projectType) e.projectType = 'Please select a product or choose “Not sure yet”'
     return e
   }
 
@@ -78,6 +77,8 @@ export function ContactPageClient() {
     const errs = validate()
     if (Object.keys(errs).length > 0) {
       setErrors(errs)
+      const first = document.getElementById(Object.keys(errs)[0])
+      first?.focus()
       return
     }
     setErrors({})
@@ -94,6 +95,7 @@ export function ContactPageClient() {
           email: form.email,
           phone: form.phone,
           projectType: form.projectType,
+          application: form.application,
           message: form.message,
         }),
       })
@@ -126,9 +128,9 @@ export function ContactPageClient() {
       {/* Banner */}
       <div className="bg-slate-rock-700 py-16 md:py-20">
         <div className="max-w-[1200px] mx-auto px-6 text-center">
-          <h1 className="text-4xl font-heading font-bold text-white">Contact Us</h1>
+          <h1 className="text-4xl font-heading font-bold text-white">Request a quote</h1>
           <p className="text-slate-rock-200 mt-3 max-w-xl mx-auto">
-            Get in touch for technical consultation and project quotes
+            Ask about pricing, product specifications or project requirements.
           </p>
         </div>
       </div>
@@ -138,18 +140,18 @@ export function ContactPageClient() {
           {/* Form */}
           <div className="lg:col-span-3">
             {submitted ? (
-              <div className="bg-eco-forest-50 border border-eco-forest-100 rounded-card p-8 text-center">
+              <div role="status" className="bg-eco-forest-50 border border-eco-forest-100 rounded-card p-8 text-center">
                 <svg className="w-12 h-12 text-eco-forest-800 mx-auto mb-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <h2 className="font-heading font-bold text-xl text-eco-forest-800 mb-2">Message Sent</h2>
                 <p className="text-eco-forest-700 text-sm">
-                  Thank you for your inquiry. Our team will respond within 24 hours.
+                  Thank you for your inquiry. We will reply by email.
                 </p>
                 <Button
                   variant="secondary"
                   className="mt-6"
-                  onClick={() => { setSubmitted(false); setForm({ company: '', name: '', email: '', phone: '', projectType: '', message: '' }) }}
+                  onClick={() => { setSubmitted(false); setForm({ company: '', name: '', email: '', phone: '', projectType: '', application: '', message: '' }) }}
                 >
                   Send Another Message
                 </Button>
@@ -158,28 +160,38 @@ export function ContactPageClient() {
               <form action="https://formspree.io/f/xwvzwaqj" method="POST" onSubmit={handleSubmit} noValidate className="space-y-5">
                 <input type="hidden" name="_next" value="https://www.sylvageo.com/contact" />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <Field label="Company Name *" error={errors.company}>
+                  <Field id="company" label="Company Name *" error={errors.company}>
                     <input
                       type="text"
                       name="company"
+                      id="company"
+                      autoComplete="organization"
+                      required
+                      aria-invalid={!!errors.company}
+                      aria-describedby={errors.company ? 'company-error' : undefined}
                       value={form.company}
                       onChange={update('company')}
                       placeholder="Your company name"
-                      className={`w-full border rounded-btn px-4 py-3 text-sm focus:outline-none focus:ring-2 transition-colors ${
+                      className={`w-full border rounded-btn px-4 py-3 text-base focus:outline-none focus:ring-2 transition-colors ${
                         errors.company
                           ? 'border-red-400 focus:ring-red-300 focus:border-red-400'
                           : 'border-slate-rock-200 focus:ring-eco-forest focus:border-eco-forest'
                       }`}
                     />
                   </Field>
-                  <Field label="Your Name *" error={errors.name}>
+                  <Field id="name" label="Your Name *" error={errors.name}>
                     <input
                       type="text"
                       name="name"
+                      id="name"
+                      autoComplete="name"
+                      required
+                      aria-invalid={!!errors.name}
+                      aria-describedby={errors.name ? 'name-error' : undefined}
                       value={form.name}
                       onChange={update('name')}
                       placeholder="Full name"
-                      className={`w-full border rounded-btn px-4 py-3 text-sm focus:outline-none focus:ring-2 transition-colors ${
+                      className={`w-full border rounded-btn px-4 py-3 text-base focus:outline-none focus:ring-2 transition-colors ${
                         errors.name
                           ? 'border-red-400 focus:ring-red-300 focus:border-red-400'
                           : 'border-slate-rock-200 focus:ring-eco-forest focus:border-eco-forest'
@@ -189,63 +201,87 @@ export function ContactPageClient() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <Field label="Email *" error={errors.email}>
+                  <Field id="email" label="Email *" error={errors.email}>
                     <input
                       type="email"
                       name="email"
+                      id="email"
+                      autoComplete="email"
+                      required
+                      aria-invalid={!!errors.email}
+                      aria-describedby={errors.email ? 'email-error' : undefined}
                       value={form.email}
                       onChange={update('email')}
                       placeholder="engineering@company.com"
-                      className={`w-full border rounded-btn px-4 py-3 text-sm focus:outline-none focus:ring-2 transition-colors ${
+                      className={`w-full border rounded-btn px-4 py-3 text-base focus:outline-none focus:ring-2 transition-colors ${
                         errors.email
                           ? 'border-red-400 focus:ring-red-300 focus:border-red-400'
                           : 'border-slate-rock-200 focus:ring-eco-forest focus:border-eco-forest'
                       }`}
                     />
                   </Field>
-                  <Field label="Phone" error={errors.phone}>
+                  <Field id="phone" label="Phone" error={errors.phone}>
                     <input
                       type="tel"
                       name="phone"
+                      id="phone"
+                      autoComplete="tel"
                       value={form.phone}
                       onChange={update('phone')}
-                      placeholder="+86 ..."
-                      className="w-full border border-slate-rock-200 rounded-btn px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-eco-forest focus:border-eco-forest transition-colors"
+                      placeholder="Include country code"
+                      className="w-full border border-slate-rock-200 rounded-btn px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-eco-forest focus:border-eco-forest transition-colors"
                     />
                   </Field>
                 </div>
 
-                  <Field label="Project Type *" error={errors.projectType}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <Field id="projectType" label="Product *" error={errors.projectType}>
                     <select
                       name="projectType"
+                      id="projectType"
+                      required
+                      aria-invalid={!!errors.projectType}
+                      aria-describedby={errors.projectType ? 'projectType-error' : undefined}
                       value={form.projectType}
-                    onChange={update('projectType')}
-                    className={`w-full border rounded-btn px-4 py-3 text-sm focus:outline-none focus:ring-2 transition-colors bg-white ${
-                      errors.projectType
-                        ? 'border-red-400 focus:ring-red-300 focus:border-red-400'
-                        : 'border-slate-rock-200 focus:ring-eco-forest focus:border-eco-forest'
-                    }`}
-                  >
-                    <option value="">Select project type</option>
-                    {projectTypes.map((t) => (
-                      <option key={t} value={t}>{t}</option>
-                    ))}
-                  </select>
-                </Field>
+                      onChange={update('projectType')}
+                      className={`w-full border rounded-btn px-4 py-3 text-base focus:outline-none focus:ring-2 bg-white ${
+                        errors.projectType
+                          ? 'border-red-400 focus:ring-red-300'
+                          : 'border-slate-rock-200 focus:ring-eco-forest'
+                      }`}
+                    >
+                      <option value="">Select product</option>
+                      {projectTypes.map((t) => <option key={t} value={t}>{t}</option>)}
+                    </select>
+                  </Field>
+                  <Field id="application" label="Application (optional)">
+                    <select
+                      name="application"
+                      id="application"
+                      value={form.application}
+                      onChange={update('application')}
+                      className="w-full border border-slate-rock-200 rounded-btn px-4 py-3 text-base bg-white focus:outline-none focus:ring-2 focus:ring-eco-forest"
+                    >
+                      <option value="">Select application</option>
+                      {applications.map((t) => <option key={t} value={t}>{t}</option>)}
+                    </select>
+                  </Field>
+                </div>
 
-                <Field label="Message">
+                <Field id="message" label="Message">
                   <textarea
                     name="message"
+                    id="message"
                     value={form.message}
                     onChange={update('message')}
                     rows={5}
-                    placeholder="Describe your project requirements, site conditions, and estimated quantity..."
-                    className="w-full border border-slate-rock-200 rounded-btn px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-eco-forest focus:border-eco-forest transition-colors resize-none"
+                    placeholder="If known, include the size or thickness, estimated quantity, destination and required date."
+                    className="w-full border border-slate-rock-200 rounded-btn px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-eco-forest focus:border-eco-forest transition-colors resize-y"
                   />
                 </Field>
 
                 {submitError && (
-                  <p role="alert" aria-live="polite" className="text-red-600 text-sm">
+                  <p role="alert" className="text-red-600 text-sm">
                     {submitError}
                   </p>
                 )}
@@ -272,8 +308,7 @@ export function ContactPageClient() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
                     ),
-                    // TODO: Replace with full business address once confirmed
-                    label: 'Address',
+                    label: 'Country',
                     value: 'China',
                   },
                   {
@@ -283,6 +318,7 @@ export function ContactPageClient() {
                       </svg>
                     ),
                     label: 'Phone',
+                    href: 'tel:+16692284383',
                     value: '+1 6692284383',
                   },
                   {
@@ -292,6 +328,7 @@ export function ContactPageClient() {
                       </svg>
                     ),
                     label: 'Email',
+                    href: 'mailto:info@sylvageo.com',
                     value: 'info@sylvageo.com',
                   },
                   {
@@ -311,7 +348,7 @@ export function ContactPageClient() {
                     <div>
                       <div className="text-xs text-slate-rock-400">{item.label}</div>
                       {item.href ? (
-                        <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-sm text-eco-forest-800 hover:text-eco-forest-900 transition-colors">{item.value}</a>
+                        <a href={item.href} target={item.label === 'WhatsApp' ? '_blank' : undefined} rel="noopener noreferrer" className="text-sm text-eco-forest-800 hover:text-eco-forest-900 transition-colors">{item.value}</a>
                       ) : (
                         <div className="text-sm text-slate-rock-700">{item.value}</div>
                       )}
@@ -321,18 +358,15 @@ export function ContactPageClient() {
               </div>
             </div>
 
-            {/* Map Embed - TODO: Replace with actual Google Maps embed URL once business address is available */}
-            <div className="aspect-[4/3] rounded-card border border-slate-rock-50 overflow-hidden">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d50000!2d116.4074!3d39.9042!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDU5JzI1LjAiTiAxMTbCsDE3JzU5LjAiRQ!5e0!3m2!1sen!2scn!4v2401010000000"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Company Location - TODO: update with actual address"
-              />
+            <div className="border-l-4 border-eco-forest-800 pl-5">
+              <h2 className="font-heading font-semibold text-slate-rock-700">What to include</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-rock-600">
+                Share what you know about the application, estimated area, delivery location and timing.
+                You can email drawings or a specification separately.
+              </p>
+              <a href="/products" className="inline-flex min-h-[44px] items-center text-sm text-eco-forest-800 underline underline-offset-4">
+                Review both product ranges
+              </a>
             </div>
           </div>
         </div>
@@ -341,13 +375,13 @@ export function ContactPageClient() {
   )
 }
 
-function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
+function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) {
   return (
-    <div>
-      <label className="block text-sm font-medium text-slate-rock-700 mb-1.5">{label}</label>
+    <div className="min-w-0">
+      <label htmlFor={id} className="block text-sm font-medium text-slate-rock-700 mb-1.5">{label}</label>
       {children}
       {error && (
-        <p className="text-red-500 text-xs mt-1">{error}</p>
+        <p id={id + '-error'} role="alert" className="text-red-700 text-sm mt-1">{error}</p>
       )}
     </div>
   )
