@@ -1,10 +1,12 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Section } from '@/components/ui/Section'
 import { Button } from '@/components/ui/Button'
+import { trackSubmission } from '@/lib/trackSubmission'
 
 const projectTypes = [
+  'PCA Geocell',
   'Slope Protection',
   'Road Subgrade',
   'Channel Lining',
@@ -36,6 +38,7 @@ function validateEmail(email: string) {
 }
 
 export function ContactPageClient() {
+  const pending = useRef(false)
   const [form, setForm] = useState<FormState>({
     company: '',
     name: '',
@@ -51,6 +54,10 @@ export function ContactPageClient() {
 
   useEffect(() => {
     const product = new URLSearchParams(window.location.search).get('product')
+    if (product === 'geocell') {
+      setForm((prev) => ({ ...prev, projectType: 'PCA Geocell' }))
+      return
+    }
     if (product !== 'concrete-blanket') return
     setForm((prev) => ({ ...prev, projectType: 'Concrete Blanket (GCCM)' }))
   }, [])
@@ -67,6 +74,7 @@ export function ContactPageClient() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (pending.current || submitted) return
     const errs = validate()
     if (Object.keys(errs).length > 0) {
       setErrors(errs)
@@ -74,6 +82,7 @@ export function ContactPageClient() {
     }
     setErrors({})
     setSubmitError(null)
+    pending.current = true
     setSubmitting(true)
     try {
       const res = await fetch('https://formspree.io/f/xwvzwaqj', {
@@ -90,12 +99,15 @@ export function ContactPageClient() {
       })
       if (res.ok) {
         setSubmitted(true)
+        trackSubmission(res, form.projectType === 'Concrete Blanket (GCCM)'
+          ? 'concrete_blanket' : form.projectType === 'PCA Geocell' ? 'geocell' : 'general')
       } else {
         setSubmitError("We couldn't send your inquiry. Please try again. If the problem continues, email us at info@sylvageo.com.")
       }
     } catch {
       setSubmitError("We couldn't send your inquiry. Please try again. If the problem continues, email us at info@sylvageo.com.")
     } finally {
+      pending.current = false
       setSubmitting(false)
     }
   }

@@ -4,12 +4,12 @@ import { Button } from '@/components/ui/Button'
 import { cbHome } from '@/data/concreteBlanket'
 
 export const metadata: Metadata = {
-  title: 'Products',
+  title: 'PCA Geocell and Concrete Blanket (GCCM)',
   description:
     'SylvaGeo products: PCA Geocell for ground stabilization, and Concrete Blanket (GCCM), a geosynthetic cementitious composite mat in 6 mm, 10 mm and 15 mm.',
   alternates: { canonical: 'https://www.sylvageo.com/products' },
   openGraph: {
-    title: 'Products | SylvaGeo',
+    title: 'PCA Geocell and Concrete Blanket (GCCM) | SylvaGeo',
     description:
       'PCA Geocell and Concrete Blanket (GCCM) for infrastructure, ground stabilization, and erosion control.',
     url: 'https://www.sylvageo.com/products',
@@ -49,7 +49,7 @@ export default function ProductsPage() {
               </p>
               <div className="mt-6">
                 <Button variant="primary" href="/products/geocell">
-                  View PCA Geocell
+                  Review PCA Geocell specifications
                 </Button>
               </div>
             </div>
@@ -70,7 +70,7 @@ export default function ProductsPage() {
               <p className="text-sm text-slate-rock-600 leading-relaxed mt-3">{cbHome.range}</p>
               <div className="mt-6">
                 <Button variant="primary" href="/products/concrete-blanket">
-                  View Concrete Blanket
+                  Explore Concrete Blanket uses and sizes
                 </Button>
               </div>
             </div>

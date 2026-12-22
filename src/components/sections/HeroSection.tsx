@@ -43,7 +43,7 @@ export function HeroSection() {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 mt-10">
             <Button variant="primary" href="/products/geocell" className="min-h-[48px] text-base px-8 py-3">
-              View Products
+              View PCA Geocell
             </Button>
             <Button
               variant="secondary"
