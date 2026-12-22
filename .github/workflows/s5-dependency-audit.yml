@@ -1,0 +1,41 @@
+name: S5 dependency audit
+on:
+  push:
+    branches: ['qa/s5-dependency-audit-*']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Baseline and candidate audit
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p audit-evidence
+          cp package.json audit-evidence/before-package.json
+          cp package-lock.json audit-evidence/before-lock.json
+          npm audit --package-lock-only --json > audit-evidence/before-full.json || true
+          npm audit --package-lock-only --omit=dev --json > audit-evidence/before-prod.json || true
+          node -e "for (const f of ['before-full','before-prod']) {const a=require('./audit-evidence/'+f+'.json'); if(!a.metadata?.vulnerabilities)process.exitCode=1; console.log(f,JSON.stringify(a));}"
+          npm audit fix --package-lock-only --ignore-scripts --no-fund --json > audit-evidence/fix.json || true
+          npm audit --package-lock-only --json > audit-evidence/after-full.json || true
+          npm audit --package-lock-only --omit=dev --json > audit-evidence/after-prod.json || true
+          cp package.json audit-evidence/after-package.json
+          cp package-lock.json audit-evidence/after-lock.json
+          node -e "for (const f of ['after-full','after-prod']) {const a=require('./audit-evidence/'+f+'.json'); if(!a.metadata?.vulnerabilities)process.exitCode=1; console.log(f,JSON.stringify(a));}"
+          git diff --stat
+          git diff -- package.json
+          node -e "const a=require('./audit-evidence/before-lock.json').packages,b=require('./audit-evidence/after-lock.json').packages; for(const p of new Set([...Object.keys(a),...Object.keys(b)])){if(a[p]?.version!==b[p]?.version)console.log(p,a[p]?.version||'-','=>',b[p]?.version||'-');}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s5-audit-evidence
+          path: audit-evidence/
+          retention-days: 14
