@@ -1,0 +1,52 @@
+name: S5 candidate acceptance
+on:
+  push:
+    branches: [qa/s5-regression-20261222]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Clean install and audit
+        run: |
+          npm ci
+          mkdir -p audit-evidence
+          npm audit --json > audit-evidence/full.json
+          npm audit --omit=dev --json > audit-evidence/production.json
+          node -e "for (let p of ['full','production']) { let v=require('./audit-evidence/'+p+'.json').metadata.vulnerabilities; console.log('AUDIT',p,JSON.stringify(v)); if(v.total!==0) process.exitCode=1; }"
+      - name: Submission unit test
+        run: node --experimental-strip-types --test tests/submission-events.test.mjs
+      - name: Preview static export build
+        env:
+          VERCEL_ENV: preview
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: npm run build
+      - name: Install browser outside project
+        run: |
+          npm install --prefix "$RUNNER_TEMP/s5-tools" --no-save --ignore-scripts playwright@1.58.2
+          "$RUNNER_TEMP/s5-tools/node_modules/.bin/playwright" install --with-deps chromium
+          cp tests/s5-mobile-acceptance.mjs tests/s5-production-analytics.mjs "$RUNNER_TEMP/s5-tools/"
+      - name: Preview browser regression
+        run: node "$RUNNER_TEMP/s5-tools/s5-mobile-acceptance.mjs"
+      - name: Production mode static export
+        env:
+          VERCEL_ENV: production
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: npm run build
+      - name: Isolated production-like conversion regression
+        run: node "$RUNNER_TEMP/s5-tools/s5-production-analytics.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s5-regression-evidence
+          path: |
+            audit-evidence/
+            mobile-evidence/
+          retention-days: 14
