@@ -17,7 +17,7 @@ export function ProductShowcaseSection() {
         Product Specifications
       </h2>
       <p className="text-slate-rock-500 text-center mb-10 max-w-xl mx-auto">
-        Explore our four PCA geocell models, engineered for varying load requirements
+        Compare PCA material grades. Confirm panel dimensions and design requirements for your project.
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -42,7 +42,7 @@ export function ProductShowcaseSection() {
               </span>
             </div>
             <div className="text-white/60 text-xs mt-1">
-              {product.applications.slice(0, 2).join(' / ')}
+              Reference values for material and weld properties
             </div>
           </div>
         </div>
@@ -72,7 +72,7 @@ export function ProductShowcaseSection() {
           {/* Link */}
           <div className="mt-6">
             <Button variant="text" href="/products/geocell">
-              View Full Specifications →
+              View test methods and specifications →
             </Button>
           </div>
         </div>

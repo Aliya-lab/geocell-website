@@ -25,5 +25,27 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/downloads/Sylvageo_Geocell_Engineering_Brochure.pdf",
+      "destination": "/products/geocell#downloads",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/Technical_Data_Sheet.pdf",
+      "destination": "/products/geocell#downloads",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/Sylvageo_Geocell_System_FAQ.pdf",
+      "destination": "/products/geocell#downloads",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/Sylvageo_Geocell_Installation_Guide.pdf",
+      "destination": "/products/geocell#downloads",
+      "permanent": false
+    }
   ]
 }

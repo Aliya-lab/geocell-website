@@ -1,10 +1,9 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { SpecTable } from '@/components/ui/SpecTable'
 import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
 import { geocellProducts } from '@/data/geocell'
 
 const subNavLinks = [
@@ -13,15 +12,6 @@ const subNavLinks = [
   { label: 'Applications', href: '#applications' },
   { label: 'Downloads', href: '#downloads' },
 ]
-
-const downloadItems = [
-  { name: 'Engineering Brochure', format: 'PDF', size: '', href: '/downloads/Sylvageo_Geocell_Engineering_Brochure.pdf' },
-  { name: 'Technical Data Sheet', format: 'PDF', size: '', href: '/downloads/Technical_Data_Sheet.pdf' },
-  { name: 'Geocell System FAQ', format: 'PDF', size: '', href: '/downloads/Sylvageo_Geocell_System_FAQ.pdf' },
-  { name: 'Installation Guide', format: 'PDF', size: '', href: '/downloads/Sylvageo_Geocell_Installation_Guide.pdf' },
-]
-
-const downloadItemsComingSoon: typeof downloadItems = []
 
 function SubNav({ activeSection }: { activeSection: string }) {
   return (
@@ -97,8 +87,7 @@ export function GeocellPageClient() {
             PCA Geocell Products
           </h1>
           <p className="text-slate-rock-200 text-center mt-3 max-w-xl mx-auto">
-            Polymer Nano-Composite Alloy Geocell Systems — Four models engineered
-            for diverse load and application requirements
+            Compare reference PCA material grades and confirm panel dimensions for your project. Images illustrate product form; they do not establish grade or project attribution.
           </p>
         </div>
       </div>
@@ -133,7 +122,7 @@ export function GeocellPageClient() {
                 <div className="aspect-[4/3] overflow-hidden bg-slate-rock-50">
                   <Image
                     src={`/images/product-type-${product.type.toLowerCase()}.webp`}
-                    alt={`PCA Geocell Type ${product.type}`}
+                    alt="Geocell product illustration"
                     width={400}
                     height={300}
                     className="w-full h-full object-cover"
@@ -145,16 +134,14 @@ export function GeocellPageClient() {
                       Type {product.type}
                     </span>
                     <span className="text-xs text-slate-rock-400">
-                      {product.heights[0]}
-                      {product.heights.length > 1 ? `–${product.heights[product.heights.length - 1]}` : ''}
-                      mm
+                      {product.yieldStrength}
                     </span>
                   </div>
                   <h3 className="font-heading font-semibold text-slate-rock-700 text-sm mb-2">
                     {product.name}
                   </h3>
                   <p className="text-xs text-slate-rock-500 mb-3 line-clamp-2">
-                    {product.applications.slice(0, 2).join(', ')}
+                    Material tensile yield strength
                   </p>
                   <a
                     href="#specifications"
@@ -172,11 +159,9 @@ export function GeocellPageClient() {
         <section id="specifications" className="py-16 border-t border-slate-rock-100 scroll-mt-32">
           <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
             <h2 className="text-2xl font-heading font-bold text-slate-rock-700">
-              Full Specifications
+              Grade comparison
             </h2>
-            <Button variant="secondary" onClick={() => {}} className="text-sm">
-              Compare Models ({selectedModels.length}/3)
-            </Button>
+            <span aria-live="polite">Selected ({selectedModels.length}/3)</span>
           </div>
 
           {/* Model Selector for Comparison */}
@@ -208,104 +193,29 @@ export function GeocellPageClient() {
           {/* Full comparison table */}
           <SpecTable products={geocellProducts} showAll />
 
-          <p className="text-xs text-slate-rock-400 mt-3">
-            Rows marked with green border are critical parameters for engineering evaluation.
-          </p>
-        </section>
-
-        {/* Applications Section */}
-        <section id="applications" className="py-16 border-t border-slate-rock-100 scroll-mt-32">
-          <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-8">
-            Applications
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              { type: 'A', apps: ['Slope Protection', 'Embankment Reinforcement', 'Green Roof', 'Garden Planter'], desc: 'Light to medium load, vegetation-friendly' },
-              { type: 'B', apps: ['Road Subgrade', 'Retaining Wall Backfill', 'Channel Lining'], desc: 'Medium load, general infrastructure' },
-              { type: 'C', apps: ['Heavy-duty Pavement', 'Channel Lining', 'Landfill Liner Protection'], desc: 'Heavy load, civil engineering' },
-              { type: 'D', apps: ['Mining Haul Road', 'Landfill Liner Protection', 'Heavy-load Reinforcement'], desc: 'Ultra-heavy load, mining & industrial' },
-            ].map((item) => (
-              <div key={item.type} className="bg-white border border-slate-rock-50 rounded-card shadow-card p-5">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="bg-eco-forest-800 text-white text-sm font-bold px-3 py-1 rounded-btn">
-                    Type {item.type}
-                  </span>
-                  <span className="text-xs text-slate-rock-400">{item.desc}</span>
-                </div>
-                <ul className="space-y-1.5">
-                  {item.apps.map((app) => (
-                    <li key={app} className="flex items-center gap-2 text-sm text-slate-rock-600">
-                      <svg className="w-3.5 h-3.5 text-eco-forest-400 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                      {app}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <p className="mt-5 leading-relaxed">Cell height and weld spacing are separate order details. The source model table does not establish a grade-to-size mapping. Confirm supply configuration against your order.</p>
+          <div className="mt-8">
+            <h3 className="text-xl font-heading font-semibold text-slate-rock-700 mb-3">Reference nominal panel geometry</h3>
+            <p className="text-sm text-slate-rock-600 mb-4">The source model table lists cell heights of 100, 120, 150 and 200 mm. These dimensional references are independent of material grade and do not confirm current availability.</p>
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Reference panel geometry">
+              <table className="w-full text-sm text-left">
+                <thead className="bg-slate-rock-700 text-white"><tr><th scope="col" className="p-3">Weld spacing (mm)</th><th scope="col" className="p-3">Nominal cell dimensions (mm)</th></tr></thead>
+                <tbody>{[[330,'245 × 210'],[356,'260 × 224'],[445,'340 × 290'],[600,'430 × 385'],[660,'490 × 420'],[712,'520 × 448']].map(([spacing,cell])=><tr key={spacing} className="border-b border-slate-rock-100"><th scope="row" className="p-3 font-medium">{spacing}</th><td className="p-3 font-data">{cell}</td></tr>)}</tbody>
+              </table>
+            </div>
+            <p className="text-sm mt-3 text-slate-rock-600">Ask for the order-specific drawing, tolerances, perforation details and applicable specification before purchase.</p>
           </div>
         </section>
-
-        {/* Downloads Section */}
-        <section id="downloads" className="py-16 border-t border-slate-rock-100 scroll-mt-32">
-          <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-8">
-            Download Center
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {downloadItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white border border-slate-rock-50 rounded-card shadow-card p-5 flex items-center gap-4 hover:border-eco-forest-200 hover:shadow-md transition-all group"
-              >
-                <div className="w-10 h-10 bg-eco-forest-50 rounded-btn flex items-center justify-center flex-shrink-0 group-hover:bg-eco-forest-100 transition-colors">
-                  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" className="text-eco-forest-700">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                  </svg>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium text-slate-rock-700 truncate group-hover:text-eco-forest-800 transition-colors">{item.name}</div>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-xs bg-slate-rock-100 text-slate-rock-500 px-2 py-0.5 rounded-tag font-data">
-                      {item.format}
-                    </span>
-                    {item.size && (
-                      <span className="text-xs text-slate-rock-400">{item.size}</span>
-                    )}
-                  </div>
-                </div>
-                <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" className="text-slate-rock-400 group-hover:text-eco-forest-700 transition-colors flex-shrink-0">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-              </a>
-            ))}
-            {downloadItemsComingSoon.map((item) => (
-              <div
-                key={item.name}
-                className="bg-white border border-slate-rock-50 rounded-card shadow-card p-5 flex items-center gap-4 opacity-70"
-              >
-                <div className="w-10 h-10 bg-slate-rock-50 rounded-btn flex items-center justify-center flex-shrink-0">
-                  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" className="text-slate-rock-400">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                  </svg>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium text-slate-rock-600 truncate">{item.name}</div>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-xs bg-slate-rock-100 text-slate-rock-500 px-2 py-0.5 rounded-tag font-data">
-                      {item.format}
-                    </span>
-                    <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-tag">
-                      Coming Soon
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+        <section id="applications" className="py-12 scroll-mt-32 border-t border-slate-rock-100">
+          <h2 className="text-2xl font-heading font-bold mb-4">Applications</h2>
+          <p className="mb-4">For slopes, roads and channels, the project designer should review site conditions, loading, infill and anchorage before specifying a grade.</p>
+          <Button variant="text" href="/cases">See application requirements →</Button>
+          <a href="/support#project-brief" className="block mt-3 text-eco-forest-800 underline">Prepare a project inquiry</a>
+        </section>
+        <section id="downloads" className="py-12 scroll-mt-32 border-t border-slate-rock-100">
+          <h2 className="text-2xl font-heading font-bold mb-4">Technical documents</h2>
+          <p className="mb-5">The previous Geocell PDFs are being reconciled with the material and geometry references. Request the current order-specific data sheet, test documentation or installation guidance. Include the grade and required test methods.</p>
+          <Button variant="primary" href="/contact?product=geocell">Request documents</Button>
         </section>
       </div>
     </>
