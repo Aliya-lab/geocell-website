@@ -64,13 +64,13 @@ function ProjectBrief() {
   return (
     <div className="max-w-lg mx-auto space-y-5">
       {fields.map(field => (
-        <label key={field.label} className="block font-medium text-slate-rock-700">
-          {field.label}
-          <select className="block w-full mt-2 bg-white p-3 rounded-btn border border-slate-rock-300" value={field.value} onChange={e => field.update(e.target.value)}>
+        <div key={field.label} className="block font-medium text-slate-rock-700">
+          <label htmlFor={'brief-' + field.label.toLowerCase().replaceAll(' ', '-')}>{field.label}</label>
+          <select id={'brief-' + field.label.toLowerCase().replaceAll(' ', '-')} className="block w-full mt-2 bg-white p-3 rounded-btn border border-slate-rock-300" value={field.value} onChange={e => field.update(e.target.value)}>
             <option value="">Select an option</option>
             {field.options.map(option => <option key={option}>{option}</option>)}
           </select>
-        </label>
+        </div>
       ))}
       {application && load && soil && (
         <div aria-live="polite">
