@@ -1,0 +1,45 @@
+name: S1 + S6 integrated release regression
+on:
+  push:
+    branches: [qa/s1-s6-integrated-20261222]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: |
+          npm ci
+          npm audit --audit-level=moderate
+          npm audit --omit=dev --audit-level=moderate
+          node --experimental-strip-types --test tests/submission-events.test.mjs
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/s6-tools" --no-save --ignore-scripts playwright@1.58.2
+          "$RUNNER_TEMP/s6-tools/node_modules/.bin/playwright" install --with-deps chromium
+          cp tests/s6-security-acceptance.mjs "$RUNNER_TEMP/s6-tools/"
+      - name: Preview mode static build and typecheck
+        run: npm run build && npm run typecheck
+        env:
+          VERCEL_ENV: preview
+          NEXT_TELEMETRY_DISABLED: '1'
+      - name: Combined preview layouts and product flows
+        run: node "$RUNNER_TEMP/s6-tools/s6-security-acceptance.mjs"
+      - name: Production mode static build
+        run: npm run build
+        env:
+          VERCEL_ENV: production
+          NEXT_TELEMETRY_DISABLED: '1'
+      - name: Isolated production-mode form and analytics checks
+        run: node "$RUNNER_TEMP/s6-tools/s6-security-acceptance.mjs" --production
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s1-s6-integrated-evidence
+          path: s6-evidence/
+          retention-days: 14
