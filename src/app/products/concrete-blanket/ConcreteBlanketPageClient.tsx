@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
 import {
-  cbDataSheet,
+  cbBuyerFaq,
   cbDownloads,
   cbEnquireHref,
   cbGallery,
@@ -24,7 +24,8 @@ const subNavLinks = [
   { label: 'Advantages', href: '#advantages' },
   { label: 'Installation', href: '#installation' },
   { label: 'Specifications', href: '#specifications' },
-  { label: 'Downloads', href: '#downloads' },
+  { label: 'FAQ', href: '#buyer-faq' },
+  { label: 'Documents', href: '#downloads' },
 ]
 
 function SubNav({ activeSection }: { activeSection: string }) {
@@ -94,10 +95,10 @@ export function ConcreteBlanketPageClient() {
           <p className="text-slate-rock-200 mt-3">{cbPage.subtitle}</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
             <a
-              href={cbDataSheet.href}
+              href="#download-datasheet"
               className="inline-flex items-center justify-center font-medium bg-eco-forest-800 text-white rounded-btn min-h-[48px] px-8 py-3 hover:bg-eco-forest-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-eco-forest"
             >
-              Download data sheet
+              Request data sheet
             </a>
             <Button variant="secondary" href={cbEnquireHref} className="min-h-[48px] px-8 py-3 border-white text-white hover:bg-white hover:text-slate-rock-700">
               Request a Concrete Blanket quote
@@ -306,41 +307,23 @@ export function ConcreteBlanketPageClient() {
           <p className="text-sm text-slate-rock-600 leading-relaxed">{cbPage.referenceSpec}</p>
         </section>
 
+        <section id="buyer-faq" className="py-16 border-t border-slate-rock-100 scroll-mt-32">
+          <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-6">Concrete Blanket purchasing questions</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {cbBuyerFaq.map(({ question, answer }) => (
+              <div key={question} className="border border-slate-rock-100 rounded-card p-5">
+                <h3 className="text-base font-heading font-semibold text-slate-rock-700 mb-2">{question}</h3>
+                <p className="text-sm text-slate-rock-600 leading-relaxed">{answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section id="downloads" className="py-16 border-t border-slate-rock-100 scroll-mt-32">
-          <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-4">Downloads</h2>
+          <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-4">Product and technical documents</h2>
           <p className="text-sm text-slate-rock-600 leading-relaxed mb-8">{cbPage.downloadsIntro}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {cbDownloads.map((item) =>
-              item.href ? (
-                <a
-                  key={item.id}
-                  id={`download-${item.id}`}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-white border border-slate-rock-50 rounded-card shadow-card p-5 flex items-center gap-4 hover:border-eco-forest-200 hover:shadow-md transition-all group scroll-mt-32"
-                >
-                  <div className="w-10 h-10 bg-eco-forest-50 rounded-btn flex items-center justify-center flex-shrink-0 group-hover:bg-eco-forest-100 transition-colors">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" className="text-eco-forest-700" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-sm font-medium text-slate-rock-700 group-hover:text-eco-forest-800 transition-colors">
-                      {item.name}
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2 mt-0.5">
-                      <span className="text-xs bg-slate-rock-100 text-slate-rock-500 px-2 py-0.5 rounded-tag font-data">
-                        PDF
-                      </span>
-                      <span className="text-xs text-slate-rock-400">{item.issue}</span>
-                    </div>
-                  </div>
-                  <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" className="text-slate-rock-400 group-hover:text-eco-forest-700 transition-colors flex-shrink-0" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                  </svg>
-                </a>
-              ) : (
+            {cbDownloads.map((item) => (
                 <div
                   key={item.id}
                   id={`download-${item.id}`}
@@ -373,8 +356,7 @@ export function ConcreteBlanketPageClient() {
                     </button>
                   </div>
                 </div>
-              )
-            )}
+            ))}
           </div>
           <p className="text-sm text-slate-rock-500 leading-relaxed mt-6">{cbPage.downloadsNote}</p>
         </section>

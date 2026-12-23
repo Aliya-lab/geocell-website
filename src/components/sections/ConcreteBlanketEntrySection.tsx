@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { Section } from '@/components/ui/Section'
 import { Button } from '@/components/ui/Button'
-import { cbDataSheet, cbEnquireHref, cbHome, cbProductHero } from '@/data/concreteBlanket'
+import { cbEnquireHref, cbHome, cbProductHero } from '@/data/concreteBlanket'
 
 export function ConcreteBlanketEntrySection() {
   return (
@@ -20,10 +20,10 @@ export function ConcreteBlanketEntrySection() {
               View Concrete Blanket
             </Button>
             <a
-              href={cbDataSheet.href}
+              href="/products/concrete-blanket#specifications"
               className="inline-flex items-center justify-center font-medium border-2 border-slate-rock-700 text-slate-rock-700 rounded-btn px-6 py-3 hover:bg-slate-rock-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-rock-500"
             >
-              Download data sheet
+              View specifications
             </a>
             <Button variant="text" href={cbEnquireHref}>
               Enquire
