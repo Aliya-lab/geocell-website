@@ -100,9 +100,10 @@ export function ConcreteBlanketPageClient() {
               Download data sheet
             </a>
             <Button variant="secondary" href={cbEnquireHref} className="min-h-[48px] px-8 py-3 border-white text-white hover:bg-white hover:text-slate-rock-700">
-              Enquire
+              Request a Concrete Blanket quote
             </Button>
           </div>
+          <a href="#specifications" className="inline-flex min-h-[44px] items-center mt-2 text-white text-sm font-medium underline underline-offset-4">Compare 6, 10 and 15 mm specifications</a>
         </div>
       </div>
 
@@ -146,6 +147,14 @@ export function ConcreteBlanketPageClient() {
             ))}
           </div>
 
+          <div className="mt-8 border border-slate-rock-100 bg-pearl-grey rounded-card p-5 md:p-6">
+            <h3 className="font-heading font-semibold text-lg text-slate-rock-700">Preparing a channel lining or erosion-control inquiry</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-rock-600">For a quotation, share the application, estimated coverage area, specified thickness and roll size (if known), delivery destination and required date. Identify any separate membrane, fixing or documentation requirements from the project specification.</p>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-1 mt-3">
+              <a href={cbEnquireHref} className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Request a Concrete Blanket quote</a>
+              <Link href="/cases#gccm-applications" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Review application inquiry details</Link>
+            </div>
+          </div>
           <div className="mt-12 space-y-10">
             <div className="space-y-3">
               <h3 className="font-heading font-semibold text-slate-rock-700">Application photographs</h3>
@@ -190,7 +199,7 @@ export function ConcreteBlanketPageClient() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-sm text-slate-rock-600 leading-relaxedborder-l-[3px] border-l-eco-forest-800 pl-4">
+          <p className="mt-4 text-sm text-slate-rock-600 leading-relaxed border-l-[3px] border-l-eco-forest-800 pl-4">
             {cbPage.advantageFootnote}
           </p>
         </section>
@@ -372,11 +381,11 @@ export function ConcreteBlanketPageClient() {
 
         <section id="enquire" className="py-16 border-t border-slate-rock-100 scroll-mt-32">
           <div className="bg-slate-rock-800 rounded-card px-6 py-10 md:px-10 text-center">
-            <h2 className="text-2xl font-heading font-bold text-white">Enquire</h2>
+            <h2 className="text-2xl font-heading font-bold text-white">Request a Concrete Blanket quote</h2>
             <p className="text-slate-rock-300 mt-3 max-w-xl mx-auto text-sm leading-relaxed">{cbPage.enquire}</p>
             <div className="mt-6">
               <Button variant="primary" href={cbEnquireHref} className="min-h-[48px] px-8 py-3">
-                Contact us
+                Send a project inquiry
               </Button>
             </div>
           </div>

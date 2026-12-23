@@ -84,11 +84,20 @@ export function GeocellPageClient() {
       <div className="bg-slate-rock-700 py-16 md:py-20">
         <div className="max-w-[1200px] mx-auto px-6">
           <h1 className="text-4xl font-heading font-bold text-white text-center">
-            PCA Geocell Products
+            PCA Geocell Specifications
           </h1>
           <p className="text-slate-rock-200 text-center mt-3 max-w-xl mx-auto">
-            Compare reference PCA material grades and confirm panel dimensions for your project. Images illustrate product form; they do not establish grade or project attribution.
+            Compare reference PCA material grades and confirm panel dimensions for road stabilization, slopes and other project applications.
           </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7">
+            <Button variant="primary" href="/contact?product=geocell" className="min-h-[48px]">
+              Request a geocell quote
+            </Button>
+            <a href="#specifications" className="inline-flex min-h-[48px] items-center justify-center px-6 py-3 border-2 border-white rounded-btn text-white font-medium hover:bg-white hover:text-slate-rock-700">
+              Compare grades and sizes
+            </a>
+          </div>
+          <a href="#downloads" className="flex justify-center items-center min-h-[44px] mt-2 text-white text-sm font-medium underline underline-offset-4">Request technical documents</a>
         </div>
       </div>
 
@@ -100,6 +109,8 @@ export function GeocellPageClient() {
           <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-8">
             Product Overview
           </h2>
+
+          <p className="text-sm text-slate-rock-600 mb-4">Images illustrate product form; they do not establish grade or project attribution.</p>
 
           {/* Hero Image */}
           <div className="aspect-video rounded-card border border-slate-rock-50 overflow-hidden mb-10">
@@ -209,13 +220,13 @@ export function GeocellPageClient() {
         <section id="applications" className="py-12 scroll-mt-32 border-t border-slate-rock-100">
           <h2 className="text-2xl font-heading font-bold mb-4">Applications</h2>
           <p className="mb-4">For slopes, roads and channels, the project designer should review site conditions, loading, infill and anchorage before specifying a grade.</p>
-          <Button variant="text" href="/cases">See application requirements →</Button>
+          <Button variant="text" href="/cases#geocell-applications">See geocell application requirements →</Button>
           <a href="/support#project-brief" className="block mt-3 text-eco-forest-800 underline">Prepare a project inquiry</a>
         </section>
         <section id="downloads" className="py-12 scroll-mt-32 border-t border-slate-rock-100">
           <h2 className="text-2xl font-heading font-bold mb-4">Technical documents</h2>
           <p className="mb-5">The previous Geocell PDFs are being reconciled with the material and geometry references. Request the current order-specific data sheet, test documentation or installation guidance. Include the grade and required test methods.</p>
-          <Button variant="primary" href="/contact?product=geocell">Request documents</Button>
+          <Button variant="primary" href="/contact?product=geocell&amp;intent=documents">Request geocell technical documents</Button>
         </section>
       </div>
     </>

@@ -5,15 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { trackSubmission } from '@/lib/trackSubmission'
 import { FORM_ENDPOINT, FORM_LIMITS, FORM_ERROR, PREVIEW_ERROR, SPAM_ERROR, validEmail, tooLong, isLiveForm, postInquiry, submissionError } from '@/lib/postInquiry'
 
-const projectTypes = ['PCA Geocell', 'Concrete Blanket (GCCM)', 'Other', 'Not sure yet']
-const applications = [
-  'Slope Protection',
-  'Road Subgrade',
-  'Channel Lining',
-  'Retaining Wall',
-  'Mining Application',
-  'Other',
-]
+import { projectTypes, applications, getInquiryContext, inquiryMessageHelp } from '@/lib/inquiryContext'
 
 interface FormState {
   company: string
@@ -50,26 +42,14 @@ export function ContactPageClient({ live = false }: { live?: boolean }) {
   const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    const product = params.get('product')
-    if (product === 'geocell') {
-      const application = params.get('application') ?? ''
-      const load = params.get('load') ?? ''
-      const soil = params.get('soil') ?? ''
-      const validBrief = applications.includes(application) &&
-        ['Light', 'Medium', 'Heavy', 'Unknown'].includes(load) &&
-        ['Firm', 'Medium', 'Soft', 'Unknown'].includes(soil)
-      setForm(prev => ({
-        ...prev,
-        projectType: 'PCA Geocell',
-        ...(validBrief ? {
-          application,
-          message: prev.message || ['PCA geocell project inquiry', 'Application: ' + application, 'Expected load: ' + load, 'Soil: ' + soil].join('\n'),
-        } : {}),
-      }))
-      return
-    }
-    if (product === 'concrete-blanket') setForm(prev => ({ ...prev, projectType: 'Concrete Blanket (GCCM)' }))
+    const context = getInquiryContext(window.location.search)
+    if (!context.projectType) return
+    setForm(prev => ({
+      ...prev,
+      projectType: prev.projectType || context.projectType || '',
+      application: prev.application || context.application || '',
+      message: prev.message || context.message || '',
+    }))
   }, [])
 
   const validate = (): FormErrors => {
@@ -130,9 +110,9 @@ export function ContactPageClient({ live = false }: { live?: boolean }) {
       {/* Banner */}
       <div className="bg-slate-rock-700 py-16 md:py-20">
         <div className="max-w-[1200px] mx-auto px-6 text-center">
-          <h1 className="text-4xl font-heading font-bold text-white">Request a quote</h1>
+          <h1 className="text-4xl font-heading font-bold text-white">Request a quote or technical information</h1>
           <p className="text-slate-rock-200 mt-3 max-w-xl mx-auto">
-            Ask about pricing, product specifications or project requirements.
+            Ask about pricing, product specifications, documents or project requirements.
           </p>
         </div>
       </div>
@@ -275,7 +255,8 @@ export function ContactPageClient({ live = false }: { live?: boolean }) {
                   </Field>
                 </div>
 
-                <Field id="message" label="Message">
+                <Field id="message" label="Message (optional)">
+                  <p id="message-help" className="text-sm text-slate-rock-600 mb-2">{inquiryMessageHelp(form.projectType)}</p>
                   <textarea
                     name="message"
                     id="message"
@@ -283,7 +264,8 @@ export function ContactPageClient({ live = false }: { live?: boolean }) {
                     value={form.message}
                     onChange={update('message')}
                     rows={5}
-                    placeholder="If known, include the size or thickness, estimated quantity, destination and required date."
+                    aria-describedby="message-help"
+                    placeholder="Project requirements, quantities or documents needed"
                     className="w-full border border-slate-rock-200 rounded-btn px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-eco-forest focus:border-eco-forest transition-colors resize-y"
                   />
                 </Field>
