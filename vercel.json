@@ -46,6 +46,26 @@
       "source": "/downloads/Sylvageo_Geocell_Installation_Guide.pdf",
       "destination": "/products/geocell#downloads",
       "permanent": false
+    },
+    {
+      "source": "/downloads/GCCM_ConcreteBlanket_ProductIntroduction_EN_2026-11-20.pdf",
+      "destination": "/products/concrete-blanket#download-introduction",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/GCCM_ConcreteBlanket_6-10-15mm_uncoated_ASTM-D8364_EN_2026-11-20.pdf",
+      "destination": "/products/concrete-blanket#download-datasheet",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/GCCM_ConcreteBlanket_ProductBrochure_6-10-15mm_uncoated_EN_2026-11-20_Issue1.3.pdf",
+      "destination": "/products/concrete-blanket#download-brochure",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/GCCM_ConcreteBlanket_FAQ_6-10-15mm_uncoated_EN_2026-11-20.pdf",
+      "destination": "/products/concrete-blanket#download-faq",
+      "permanent": false
     }
   ]
 }

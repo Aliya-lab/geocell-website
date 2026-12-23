@@ -1,15 +1,11 @@
 /**
- * Concrete Blanket (GCCM) preview copy.
- * Source: DRAFT_WebsiteCopy_EN_ConcreteBlanket_SylvaGeo_v0.1_2026-11-19.
- * Wording is placed as written.
+ * Concrete Blanket (GCCM) website copy.
+ * Technical basis: SylvaGeo TDS V1.0, Introduction V1.2, Brochure V1.0,
+ * FAQ V1.0, Installation Guide V1.0, Packing & Storage V1.0 (1 Dec 2026).
+ * Typical standard uncoated 6/10/15 mm properties; project-specific review applies.
  */
 
 export const cbEnquireHref = '/contact?product=concrete-blanket'
-
-export const cbDataSheet = {
-  name: 'Technical Data Sheet',
-  href: '/downloads/GCCM_ConcreteBlanket_6-10-15mm_uncoated_ASTM-D8364_EN_2026-11-20.pdf',
-}
 
 export const cbPage = {
   title: 'Concrete Blanket — standard uncoated GCCM',
@@ -35,54 +31,30 @@ export const cbPage = {
   useNotes: [
     'Suitability for a given project should be confirmed by the designer against the data sheet and the project specification.',
     'This product is used for surface protection and erosion control; it is not a structural reinforcing facing. Layout, fixing, and any performance requirement for the lining must be specified by the project designer. Slopes must already be geotechnically stable before the blanket is laid.',
-    'This page does not state a design life, a fire rating, a chemical-resistance performance or an impermeability value.',
+    'The standard uncoated product has no membrane; specify any liquid containment or seepage-control requirement separately. Design life, fire rating and chemical resistance require project-specific evidence.',
   ],
   advantages: [
     {
-      title: 'Time saving',
-      text: 'Up to 95% time saving compared with conventional concrete construction.',
+      title: 'Roll-based delivery',
+      text: 'Dry rolls can be cut to fit a prepared surface before hydration. Confirm roll dimensions, handling arrangements and coverage allowances for the order.',
     },
     {
-      title: 'Rapid installation',
-      text: 'Two workers can typically install 400 m² per day.',
+      title: 'Water-activated installation',
+      text: 'Standard installation requires no on-site concrete mixing. Placement, jointing, fixing and hydration must follow the applicable installation guide and project design.',
     },
     {
-      title: 'Lower CO₂',
-      text: 'CO₂ emissions reduced by 90% compared with conventional concrete construction.',
-    },
-    {
-      title: 'Strength',
-      text: 'Compressive and flexural strength ≥ C40 concrete.',
-    },
-    {
-      title: 'Rapid-set type',
-      text: 'A 15-minute rapid-set type is available for emergency works. A 15-minute rapid-set type, where offered, is a special product and is not the standard 6 / 10 / 15 mm hydration time given in the installation guide.',
-    },
-    {
-      title: 'International standard',
-      text: 'Specified to international test methods, including ASTM D8364/D8364M.',
-    },
-    {
-      title: 'Testing',
-      text: 'Tested by CTC and SGS.',
-    },
-    {
-      title: 'UV ageing resistance',
-      text: 'Resistant to UV ageing in service.',
-    },
-    {
-      title: 'Non-toxic and harmless',
-      text: 'Non-toxic and harmless in normal use.',
+      title: 'Documented material properties',
+      text: 'Compare the typical physical and mechanical properties of the standard 6, 10 and 15 mm range. Request the applicable technical documentation against the project specification.',
     },
   ],
   advantageFootnote:
-    'Application figures are based on the Company’s project experience. They are not a substitute for the data sheet and are not a contractual warranty.',
+    'Installation rates, labour, cost and environmental outcomes depend on the substrate, design, conditions, equipment and comparison basis. Confirm project-specific requirements before selection.',
   installationIntro:
-    'The usual sequence for the standard uncoated range is to cut the dry material, place it, form overlaps, and hydrate it with water.',
+    'Prepare a stable substrate, cut and place the dry material, form and fix overlaps and edges, then hydrate and cure according to the applicable guide and project design.',
   installSteps: [
     { step: '1', title: 'Cut', text: 'Cut the dry material to the required size.' },
     { step: '2', title: 'Place', text: 'Lay the sheet on the prepared surface.' },
-    { step: '3', title: 'Overlap', text: 'Form overlaps of at least 100 mm.' },
+    { step: '3', title: 'Overlap and fix', text: 'Form overlaps of at least 100 mm, and secure joints and edges according to the specified fixing design.' },
     {
       step: '4',
       title: 'Hydrate',
@@ -90,17 +62,17 @@ export const cbPage = {
     },
   ],
   installationDetail:
-    'Minimum hydration water is 4.0 L/m², 6.25 L/m² and 9.5 L/m² for the 6 mm, 10 mm and 15 mm grades respectively (not less than 50% of the dry mass); an excess of water is recommended. The standard overlap is a minimum of 100 mm. After hydration the material is typically workable for 1–2 hours, varying with air temperature and humidity, and is typically ready for service after 24 hours. Wait at least 48 hours before aggressive surface treatment. Full procedure, fixing, weather precautions and accessories are given in the current installation guide and accessories list.',
+    'Minimum hydration water is 4.0 L/m², 6.25 L/m² and 9.5 L/m² for the 6 mm, 10 mm and 15 mm grades respectively (not less than 50% of the dry mass); an excess of water is recommended. The standard overlap is a minimum of 100 mm. After hydration the material is typically workable for 1–2 hours, varying with air temperature and humidity, and is typically ready for service after 24 hours. Wait at least 48 hours before aggressive surface treatment. Follow the current installation guide for full procedures, lower-sheet hydration, fixing and weather precautions. Dry cementitious dust and wet alkaline material may irritate; avoid exposure, use suitable PPE and follow the applicable Safety Data Sheet and site safety requirements.',
   propertiesIntro:
-    'The figures below are taken from the current Concrete Blanket Technical Data Sheet, Issue 1.3 (20 November 2026). They apply only to the standard uncoated 6 mm, 10 mm and 15 mm range. Typical dry roll masses are taken from the packing and storage note and exclude the pallet and wrapping.',
+    'The figures below follow SylvaGeo Technical Data Sheet V1.0 (1 December 2026), based on the source TDS Issue 1.3 (20 November 2026). They apply only to standard uncoated 6, 10 and 15 mm Concrete Blanket. Dry roll masses are calculated, exclude packaging and pallets, and are not measured gross weights or lifting ratings.',
   propertiesNote:
-    'Compressive strength is the strength of the cementitious mix, determined in accordance with ASTM D8329 (water/cementitious materials ratio representative of in-use hydration; specimens prepared as cubes or cylinders). It is not a compressive test on a cut specimen of the hardened mat. The governing GCCM material specification is ASTM D8364/D8364M-21 (reapproved 2026). Thickness grades are not classified as Type I, II or III under that specification. Length and width are typical values; tolerances are typically +5% / −2.5%. Roll size can be customised to project requirements. Values are typical, based on current test data, and are not a contractual warranty.',
+    'Compressive strength is the strength of the cementitious mix, determined in accordance with ASTM D8329 (water/cementitious materials ratio representative of in-use hydration; specimens prepared as cubes or cylinders). It is not a compressive test on a cut specimen of the hardened mat. The governing GCCM material specification is ASTM D8364/D8364M-21 (reapproved 2026). Thickness grades are not classified as Type I, II or III under that specification. Length and width are typical values; tolerances are typically +5% / −2.5%. Roll size can be customised to project requirements. Values are typical as stated in the TDS, not a contractual warranty. Historical laboratory results relate to the samples and stated methods; confirm report applicability to the actual product and project. No certification of the full range is implied.',
   referenceSpec:
     'The reference material specification for GCCM is ASTM D8364/D8364M-21 (reapproved 2026), Standard Specification for Geosynthetic Cementitious Composite Mat (GCCM) Materials.',
   downloadsIntro:
-    'This page should be read with the current official documents for the standard uncoated 6 / 10 / 15 mm range.',
+    'Review the specifications above without registration. Request the applicable current product and technical documents from our technical sales team for the standard uncoated 6, 10 and 15 mm range.',
   downloadsNote:
-    'Claims not supported by the confirmed data sheet or by a cited test report are not made on this page.',
+    'Technical sales reviews document applicability for the specified grade, construction, project location and requirements. Safety data sheets, declarations, historical test reports and commercial terms require separate review. A request does not establish certification, availability or acceptance by any authority.',
   enquire:
     'Have a project to discuss? Price, lead time and commercial terms are provided against a specific enquiry.',
 }
@@ -116,7 +88,7 @@ export const cbHome = {
 
 export const cbSupport = {
   heading: 'Concrete Blanket (GCCM)',
-  text: 'For the standard uncoated Concrete Blanket range (6 mm, 10 mm and 15 mm), installation, packing, safety information and frequently asked questions are given in the current official documents.',
+  text: 'For standard uncoated Concrete Blanket (6, 10 and 15 mm), review the online specifications and request applicable installation, packing, safety and other product documents from technical sales.',
 }
 
 export interface CbSpecRow {
@@ -158,64 +130,38 @@ export interface CbDownloadItem {
   id: string
   name: string
   issue: string
-  /** Set only for documents that stay directly downloadable. */
-  href?: string
 }
 
 export const cbDownloads: CbDownloadItem[] = [
+  { id: 'introduction', name: 'Product Introduction', issue: 'V1.2 · 1 December 2026' },
+  { id: 'datasheet', name: 'Technical Data Sheet', issue: 'V1.0 · 1 December 2026' },
+  { id: 'brochure', name: 'Product Brochure', issue: 'V1.0 · 1 December 2026' },
+  { id: 'faq', name: 'FAQ', issue: 'V1.0 · 1 December 2026' },
+  { id: 'installation-guide', name: 'Installation Guide', issue: 'V1.0 · 1 December 2026' },
+  { id: 'packing-storage', name: 'Packing and Storage', issue: 'V1.0 · 1 December 2026' },
+  { id: 'accessories', name: 'Installation Accessories', issue: 'V1.0 · 1 December 2026' },
+  { id: 'compliance-guide', name: 'Technical & Compliance Document Guide', issue: 'V1.0 · 1 December 2026 · guide only' },
+  { id: 'sds', name: 'Safety Data Sheet', issue: 'Controlled source · project-specific review' },
+  { id: 'asbestos-free', name: 'Asbestos-free Declaration', issue: 'Supplier declaration · project-specific review' },
+  { id: 'terms', name: 'Terms and Conditions of Sale', issue: 'Controlled source · confirm contracting seller' },
+]
+
+export const cbBuyerFaq = [
   {
-    id: 'introduction',
-    name: 'Product Introduction',
-    issue: 'Issue 1.2, 20 November 2026',
-    href: '/downloads/GCCM_ConcreteBlanket_ProductIntroduction_EN_2026-11-20.pdf',
+    question: 'Is standard Concrete Blanket waterproof?',
+    answer: 'The standard uncoated range contains no membrane. Do not assume it provides a waterproof barrier. Specify seepage-control or liquid-containment requirements separately; membrane-backed configurations require their own technical assessment and data sheet.',
   },
   {
-    id: 'datasheet',
-    name: 'Technical Data Sheet',
-    issue: 'Issue 1.3, 20 November 2026',
-    href: cbDataSheet.href,
+    question: 'Which thickness and roll size should I request?',
+    answer: 'The standard range is 6, 10 and 15 mm; typical bulk roll sizes are listed above. Alternative roll lengths, including 20 m, can be requested. The designer specifies the thickness and project performance; confirm actual roll dimensions and weights for the order.',
   },
   {
-    id: 'brochure',
-    name: 'Product Brochure',
-    issue: 'Issue 1.3, 20 November 2026',
-    href: '/downloads/GCCM_ConcreteBlanket_ProductBrochure_6-10-15mm_uncoated_EN_2026-11-20_Issue1.3.pdf',
+    question: 'How much material should I order?',
+    answer: 'Provide the net coverage area, drawings, proposed roll dimensions, and allowances for overlapping joints and cutting. Confirm the ordered material area and fixing requirements against the project design before quoting.',
   },
   {
-    id: 'faq',
-    name: 'FAQ',
-    issue: 'Issue 1.2, 20 November 2026',
-    href: '/downloads/GCCM_ConcreteBlanket_FAQ_6-10-15mm_uncoated_EN_2026-11-20.pdf',
-  },
-  {
-    id: 'installation-guide',
-    name: 'Installation Guide',
-    issue: 'Issue 1.2, 20 November 2026',
-  },
-  {
-    id: 'packing-storage',
-    name: 'Packing and Storage',
-    issue: 'Issue 1.1, 20 November 2026',
-  },
-  {
-    id: 'sds',
-    name: 'Safety Data Sheet',
-    issue: 'Issue 1.1, 20 November 2026',
-  },
-  {
-    id: 'accessories',
-    name: 'Installation Accessories',
-    issue: 'Issue 1.1, 20 November 2026',
-  },
-  {
-    id: 'asbestos-free',
-    name: 'Asbestos-free Declaration',
-    issue: 'Issue 1.1, 20 November 2026',
-  },
-  {
-    id: 'terms',
-    name: 'Terms and Conditions of Sale',
-    issue: 'Issue 1.1, 20 November 2026',
+    question: 'Can I request test reports for a project specification?',
+    answer: 'Identify the intended application, location, thickness, construction, required test methods and submission deadline. Technical sales will review applicable documents. A historical sample result alone does not establish certification or ASTM Type I, II or III classification for the current product range.',
   },
 ]
 
