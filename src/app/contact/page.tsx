@@ -2,12 +2,12 @@ import type { Metadata } from 'next'
 import { ContactPageClient } from './ContactPageClient'
 
 export const metadata: Metadata = {
-  title: 'Request a Geocell or Concrete Blanket Quote',
-  description: 'Contact SylvaGeo for a PCA geocell or Concrete Blanket (GCCM) quote. Share the application, estimated quantity and delivery destination if available.',
+  title: 'Geocell & Concrete Blanket Quotes',
+  description: 'Contact SylvaGeo for a PCA geocell or Concrete Blanket (GCCM) quote or technical inquiry. Share the application, estimated quantity and delivery destination if available.',
   alternates: { canonical: 'https://www.sylvageo.com/contact' },
   openGraph: {
-    title: 'Request a Geocell or Concrete Blanket Quote | SylvaGeo',
-    description: 'Contact SylvaGeo for a PCA geocell or Concrete Blanket (GCCM) quote. Share the application, estimated quantity and delivery destination if available.',
+    title: 'Geocell & Concrete Blanket Quotes | SylvaGeo',
+    description: 'Contact SylvaGeo for a PCA geocell or Concrete Blanket (GCCM) quote or technical inquiry. Share the application, estimated quantity and delivery destination if available.',
     url: 'https://www.sylvageo.com/contact',
   },
 }
