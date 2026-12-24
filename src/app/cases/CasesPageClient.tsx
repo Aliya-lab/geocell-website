@@ -44,7 +44,7 @@ export function CasesPageClient() {
         <h2 id="geocell-applications-heading" className="text-2xl font-heading font-bold text-slate-rock-700">PCA Geocell — ground stabilization and erosion control</h2>
         <p className="max-w-3xl mt-3 mb-3 text-slate-rock-600">For a material inquiry, review the reference grades and panel geometry separately. The designer determines the final specification, infill and anchorage.</p>
         <div className="flex flex-wrap gap-x-6 mb-5">
-          <Link href="/products/geocell#specifications" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Compare geocell grades and panel geometry</Link>
+          <Link href="/products/geocell" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">PCA geocell specifications for road and slope projects</Link>
           <Link href="/support#project-brief" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Prepare a geocell project brief</Link>
         </div>
         <ApplicationCards items={geocellApplications} product="geocell" />
@@ -54,7 +54,7 @@ export function CasesPageClient() {
         <h2 id="gccm-applications-heading" className="text-2xl font-heading font-bold text-slate-rock-700">Concrete Blanket (GCCM) — civil drainage and surface protection</h2>
         <p className="max-w-3xl mt-3 mb-3 text-slate-rock-600">Review the standard uncoated 6, 10 and 15 mm range for channel, ditch, slope and bank protection. The standard product has no membrane; any impermeability requirement must be specified separately. The designer confirms suitability and fixing.</p>
         <div className="flex flex-wrap gap-x-6 mb-5">
-          <Link href="/products/concrete-blanket#specifications" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Compare Concrete Blanket thicknesses and specifications</Link>
+          <Link href="/products/concrete-blanket" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">GCCM sizes and specifications for channel lining</Link>
           <Link href="/products/concrete-blanket#download-installation-guide" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Request the installation guide</Link>
         </div>
         <ApplicationCards items={blanketApplications} product="concrete-blanket" />

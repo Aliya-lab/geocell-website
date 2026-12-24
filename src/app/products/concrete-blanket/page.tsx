@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
 import { ConcreteBlanketPageClient } from './ConcreteBlanketPageClient'
-import { cbPage } from '@/data/concreteBlanket'
+const title = 'GCCM Concrete Blanket for Channel Lining'
 
 const description =
-  'Explore 6, 10 and 15 mm uncoated Concrete Blanket (GCCM) for channel lining and erosion control. Review specifications and request installation documents.'
+  'Standard uncoated Concrete Blanket (GCCM) in 6, 10 and 15 mm for civil drainage, channel lining and erosion control. Review specifications and request a project quote.'
 
 export const metadata: Metadata = {
-  title: cbPage.title,
+  title,
   description,
   alternates: { canonical: 'https://www.sylvageo.com/products/concrete-blanket' },
   openGraph: {
-    title: `${cbPage.title} | SylvaGeo`,
+    title: `${title} | SylvaGeo`,
     description,
     url: 'https://www.sylvageo.com/products/concrete-blanket',
   },
