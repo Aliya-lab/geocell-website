@@ -84,10 +84,10 @@ export function GeocellPageClient() {
       <div className="bg-slate-rock-700 py-16 md:py-20">
         <div className="max-w-[1200px] mx-auto px-6">
           <h1 className="text-4xl font-heading font-bold text-white text-center">
-            PCA Geocell Specifications
+            PCA Geocell for Ground Stabilization
           </h1>
           <p className="text-slate-rock-200 text-center mt-3 max-w-xl mx-auto">
-            Compare reference PCA material grades and confirm panel dimensions for road stabilization, slopes and other project applications.
+            Review material grades and panel geometry for road base stabilization, slope protection and channel lining.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7">
             <Button variant="primary" href="/contact?product=geocell" className="min-h-[48px]">
@@ -107,9 +107,10 @@ export function GeocellPageClient() {
         {/* Overview Section */}
         <section id="overview" className="py-16 scroll-mt-32">
           <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-8">
-            Product Overview
+            PCA geocell cellular confinement system
           </h2>
 
+          <p className="text-slate-rock-600 leading-relaxed mb-3">Geocell is an expandable three-dimensional cellular confinement system. The interconnected cells confine the specified infill, such as soil or aggregate. SylvaGeo supplies polymer nano-composite alloy (PCA) geocell through manufacturing partners for contractors, distributors and civil infrastructure buyers.</p>
           <p className="text-sm text-slate-rock-600 mb-4">Images illustrate product form; they do not establish grade or project attribution.</p>
 
           {/* Hero Image */}
@@ -218,9 +219,12 @@ export function GeocellPageClient() {
           </div>
         </section>
         <section id="applications" className="py-12 scroll-mt-32 border-t border-slate-rock-100">
-          <h2 className="text-2xl font-heading font-bold mb-4">Applications</h2>
-          <p className="mb-4">For slopes, roads and channels, the project designer should review site conditions, loading, infill and anchorage before specifying a grade.</p>
-          <Button variant="text" href="/cases#geocell-applications">See geocell application requirements →</Button>
+          <h2 className="text-2xl font-heading font-bold mb-4">Road base stabilization and other applications</h2>
+          <p className="mb-4">For road subgrades and access roads, provide the subgrade test results, expected traffic loading, available aggregate and proposed pavement section. For slopes and channels, also identify the geometry, runoff, infill and anchorage requirements. The project designer should confirm the final specification; a material grade alone does not establish the pavement or slope design.</p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <a className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4" href="/contact?product=geocell&amp;application=Road+Subgrade">Discuss a road base geocell inquiry</a>
+            <Button variant="text" href="/cases#geocell-applications">See geocell application requirements →</Button>
+          </div>
           <a href="/support#project-brief" className="block mt-3 text-eco-forest-800 underline">Prepare a project inquiry</a>
         </section>
         <section id="downloads" className="py-12 scroll-mt-32 border-t border-slate-rock-100">

@@ -29,10 +29,10 @@ export function HeroSection() {
         </p>
         <div className="flex flex-col sm:flex-row gap-3 mt-8">
           <Button variant="primary" href="/products/geocell" className="min-h-[48px] text-base">
-            View geocell sizes
+            PCA geocell specifications
           </Button>
           <a href="/products/concrete-blanket" className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 border-2 border-white rounded-btn text-white font-medium hover:bg-white hover:text-slate-rock-800">
-            View Concrete Blanket
+            Concrete Blanket (GCCM)
           </a>
         </div>
         <a href="/contact" className="inline-flex min-h-[44px] items-center mt-3 text-white font-medium underline underline-offset-4 hover:text-eco-forest-100">

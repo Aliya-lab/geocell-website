@@ -92,7 +92,7 @@ export function ConcreteBlanketPageClient() {
             GCCM
           </p>
           <h1 className="text-4xl font-heading font-bold text-white">{cbPage.title}</h1>
-          <p className="text-slate-rock-200 mt-3">{cbPage.subtitle}</p>
+          <p className="text-slate-rock-200 mt-3 max-w-xl mx-auto">For civil drainage, channel lining and surface erosion control · {cbPage.subtitle}</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
             <a
               href="#download-datasheet"
@@ -112,11 +112,12 @@ export function ConcreteBlanketPageClient() {
 
       <div className="max-w-[1200px] mx-auto px-6 pb-20">
         <section id="product" className="py-16 scroll-mt-32">
-          <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-6">The product</h2>
+          <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-6">What is a geosynthetic cementitious composite mat (GCCM)?</h2>
           <div className="space-y-4 text-sm text-slate-rock-600 leading-relaxed">
             {cbPage.productParagraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            <p>This water-activated cementitious mat forms a hardened protective surface; it is not a removable concrete curing or insulation blanket.</p>
           </div>
 
           <h3 className="text-xl font-heading font-semibold text-slate-rock-700 mt-12 mb-4">
@@ -135,7 +136,7 @@ export function ConcreteBlanketPageClient() {
         </section>
 
         <section id="uses" className="py-16 border-t border-slate-rock-100 scroll-mt-32">
-          <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-4">Typical uses</h2>
+          <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-4">Channel lining, civil drainage and erosion control</h2>
           <p className="text-sm text-slate-rock-600 leading-relaxed">{cbPage.usesIntro}</p>
           <ul className="mt-4 list-disc pl-5 space-y-2 text-sm text-slate-rock-600 leading-relaxed">
             {cbPage.uses.map((use) => (
@@ -150,8 +151,9 @@ export function ConcreteBlanketPageClient() {
 
           <div className="mt-8 border border-slate-rock-100 bg-pearl-grey rounded-card p-5 md:p-6">
             <h3 className="font-heading font-semibold text-lg text-slate-rock-700">Preparing a channel lining or erosion-control inquiry</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-rock-600">For a quotation, share the application, estimated coverage area, specified thickness and roll size (if known), delivery destination and required date. Identify any separate membrane, fixing or documentation requirements from the project specification.</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-rock-600">For a quotation, share the application, estimated coverage area, specified thickness and roll size (if known), delivery destination and required date. Identify any separate membrane, fixing or documentation requirements from the project specification. For Australian projects, include the state or postcode and any site access or roll-handling constraints.</p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-1 mt-3">
+              <a href="/contact?product=concrete-blanket&amp;application=Channel+Lining" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Discuss a GCCM channel lining inquiry</a>
               <a href={cbEnquireHref} className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Request a Concrete Blanket quote</a>
               <Link href="/cases#gccm-applications" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Review application inquiry details</Link>
             </div>
