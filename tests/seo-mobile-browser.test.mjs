@@ -176,7 +176,7 @@ try {
       const selectGccm = 'button[aria-controls="bh-gccm"]'
       const selectGeo = 'button[aria-controls="bh-geocell"]'
       await tap(selectGccm,width,height,mobile)
-      await bannerImage('drainage-1.jpg')
+      await bannerImage('/images/concrete-blanket/ditch.webp')
       await bannerState('gccm','geocell')
       assert.ok(Math.abs((await bannerHeight())-before)<=1,'GCCM selection must not change hero height')
       assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'GCCM banner horizontal overflow')
@@ -185,12 +185,13 @@ try {
         const img = hero.querySelector('.bh-installation img')
         const r = img.getBoundingClientRect()
         const copy = [...hero.querySelectorAll('.bh-switch button, #bh-gccm h2, #bh-gccm .bh-intro, #bh-gccm a')]
-        return {width:r.width,height:r.height,uncovered:getComputedStyle(hero, '::before').content==='none'
+        return {width:r.width,height:r.height,photo:[img.naturalWidth,img.naturalHeight,getComputedStyle(img).objectFit],uncovered:getComputedStyle(hero, '::before').content==='none'
           && getComputedStyle(img).opacity==='1' && getComputedStyle(img).filter==='none'
           && document.elementFromPoint(r.x+r.width/2, r.y+r.height/2)===img,
           clear:copy.every(el=>{const c=el.getBoundingClientRect();return c.right<=r.left || c.top>=r.bottom || c.bottom<=r.top})}
       })()`)
       console.log('GCCM photograph',width,JSON.stringify(placement))
+      assert.deepEqual(placement.photo,[1920,1080,'cover'])
       assert.ok(placement.uncovered && placement.clear && placement.height>=148 && placement.width>=width*0.46)
       await hitTarget('#bh-gccm a[href="/products/concrete-blanket#specifications"]',width,height)
       await hitTarget('#bh-gccm a[href^="/contact?product=concrete-blanket"]',width,height)

@@ -34,9 +34,9 @@ export function BuyerHero() {
             <figure className="bh-installation">
               {isGeocell ? null : (
                 <Image
-                  src="/images/concrete-blanket/drainage-1.jpg"
-                  alt="A worker unrolling Concrete Blanket along a drainage ditch"
-                  width={1080}
+                  src="/images/concrete-blanket/ditch.webp"
+                  alt="Concrete Blanket lining a water-filled roadside ditch"
+                  width={1920}
                   height={1080}
                   loading="eager"
                 />
