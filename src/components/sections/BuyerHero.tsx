@@ -18,7 +18,7 @@ function BannerPicture({ product, active, onLoad }: { product: Product; active: 
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={base + '-fallback.webp'}
-        alt={product === 'gccm' ? 'Concrete Blanket lining a drainage channel on a vegetated slope' : ''}
+        alt={product === 'gccm' ? 'Crew installing Concrete Blanket along a drainage channel on a vegetated slope' : ''}
         width={1200}
         height={product === 'gccm' ? 678 : 675}
         loading="eager"

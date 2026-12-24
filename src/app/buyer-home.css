@@ -14,7 +14,7 @@
 .bh-picture { visibility: hidden; pointer-events: none; }
 .bh-picture-active { visibility: visible; }
 .bh-picture img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
-.bh-picture-gccm img { object-position: 43% 25%; }
+.bh-picture-gccm img { object-position: 70% 25%; }
 .bh-hero .bh-image-note { margin-top: 12px; font-size: 12px; color: #fff; }
 .buyer .bh-label { color: #28692e; display: flex; align-items: center; gap: 12px; text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
 .bh-label::before { content: ''; width: 28px; height: 2px; background: currentColor; }
@@ -66,7 +66,7 @@
   .buyer .bh-wrap { width: min(600px, 100% - 40px); }
   .bh-hero::before { background: linear-gradient(100deg, #101f23eb, #102324b8); }
   .bh-hero .bh-slide { max-width: 100%; }
-  .bh-picture-gccm img { object-position: 43% center; }
+  .bh-picture-gccm img { object-position: 70% center; }
   .bh-routes, .bh-split, .bh-review { grid-template-columns: 1fr; }
   .bh-routes { padding-block: 8px; }
   .bh-routes a { border: 0; border-top: 1px solid #cfd8dc; padding: 19px 0; }
