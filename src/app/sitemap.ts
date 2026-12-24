@@ -9,6 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/products` },
     { url: `${base}/products/geocell` },
     { url: `${base}/products/geocell/road-base` },
+    { url: `${base}/products/geocell/slope-protection` },
+    { url: `${base}/products/geocell/specifications` },
     { url: `${base}/products/concrete-blanket` },
     { url: `${base}/products/concrete-blanket/channel-lining` },
     { url: `${base}/cases` },

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { GeocellPageClient } from './GeocellPageClient'
 
-const title = 'PCA Geocell Supplier for Road Stabilization'
-const description = 'PCA geocell for road base stabilization, slopes and channels. Compare reference grades and cell dimensions, or request technical data and a project quote.'
+const title = 'Geocell Supplier – PCA Cellular Confinement'
+const description = 'Source PCA geocell cellular confinement panels for road base stabilization, slope protection and erosion control. Review reference specifications and request a commercial quote.'
 
 export const metadata: Metadata = {
   title,

@@ -77,6 +77,8 @@ try {
     {slug:'concrete-blanket',heading:'Concrete Blanket',product:'Concrete Blanket (GCCM)',application:'Channel Lining',query:'product=concrete-blanket&application=Channel+Lining'},
     {slug:'geocell/road-base',heading:'Geocell for Road Base and Access Roads',product:'PCA Geocell',application:'Road Subgrade',query:'product=geocell&application=Road+Subgrade'},
     {slug:'concrete-blanket/channel-lining',heading:'GCCM for Channel and Ditch Lining',product:'Concrete Blanket (GCCM)',application:'Channel Lining',query:'product=concrete-blanket&application=Channel+Lining'},
+    {slug:'geocell/slope-protection',heading:'Geocell Erosion Control and Slope Protection',product:'PCA Geocell',application:'Slope Protection',query:'product=geocell&application=Slope+Protection'},
+    {slug:'geocell/specifications',heading:'Geocell Specifications and Technical Submittals',product:'PCA Geocell',application:'',query:'product=geocell&intent=documents',message:'PCA Geocell technical document request'},
   ]
   for(const width of [360,390,430]) {
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true})
@@ -105,13 +107,13 @@ try {
       assert.ok(rect && rect.left>=-1 && rect.right<=width+1 && rect.height>=44, path+' visible tap target '+JSON.stringify(rect))
       await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rect.x,y:rect.y}]})
       await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
-      const selected=await until(()=>evaluate('(()=>{if(location.pathname!=="/contact")return null;const p=document.querySelector("#projectType"),a=document.querySelector("#application");return p?.value==='+JSON.stringify(item.product)+' && a?.value==='+JSON.stringify(item.application)+' ? {product:p.value,application:a.value,width:innerWidth,documentWidth:document.documentElement.scrollWidth} : null})()'), 'actual quote prefill '+path)
+      const selected=await until(()=>evaluate('(()=>{if(location.pathname!=="/contact")return null;const p=document.querySelector("#projectType"),a=document.querySelector("#application"),m=document.querySelector("#message");return p?.value==='+JSON.stringify(item.product)+' && a?.value==='+JSON.stringify(item.application)+' && (m?.value??"").includes('+JSON.stringify(item.message??'')+') ? {product:p.value,application:a.value,message:m?.value??"",width:innerWidth,documentWidth:document.documentElement.scrollWidth} : null})()'), 'actual quote prefill '+path)
       assert.equal(selected.width,width)
       assert.ok(selected.documentWidth<=width+1,'contact horizontal overflow')
       console.log('PASS',width+'px',item.slug,JSON.stringify({layout,selected,tapHeight:rect.height}))
     }
   }
-  console.log('PASS: twelve actual Chromium mobile viewport and quote prefill checks; no form submitted')
+  console.log('PASS: eighteen actual Chromium mobile viewport and quote/technical-document prefill checks; no form submitted')
 } finally {
   socket?.close()
   chrome.kill('SIGTERM')

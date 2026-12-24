@@ -46,6 +46,8 @@ export function CasesPageClient() {
         <div className="flex flex-wrap gap-x-6 mb-5">
           <Link href="/products/geocell" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">PCA geocell specifications for road and slope projects</Link>
           <Link href="/products/geocell/road-base" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Road base and access road geocell procurement guide</Link>
+          <Link href="/products/geocell/slope-protection" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Geocell erosion control and slope protection guide</Link>
+          <Link href="/products/geocell/specifications" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Geocell technical specifications and submittals</Link>
           <Link href="/support#project-brief" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Prepare a geocell project brief</Link>
         </div>
         <ApplicationCards items={geocellApplications} product="geocell" />

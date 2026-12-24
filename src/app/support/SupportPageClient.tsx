@@ -116,6 +116,15 @@ export function SupportPageClient() {
           </div>
         </section>
 
+        <section className="border border-slate-rock-100 rounded-card p-6 md:p-8">
+          <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-3">Geocell procurement resources</h2>
+          <div className="flex flex-col items-start gap-1">
+            <Link href="/products/geocell/specifications" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Specifications, dimensional tolerances and technical submittals</Link>
+            <Link href="/products/geocell/slope-protection" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Erosion control and slope protection procurement guide</Link>
+            <Link href="/products/geocell/road-base" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Road base and access road procurement guide</Link>
+          </div>
+        </section>
+
         {/* Selection Wizard */}
         <section id="project-brief" className="scroll-mt-24 bg-pearl-grey rounded-card p-8 md:p-12">
           <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-2 text-center">

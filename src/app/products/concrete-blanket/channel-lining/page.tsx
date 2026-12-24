@@ -37,9 +37,10 @@ const guide: ApplicationGuideData = {
       ],
     },
     {
-      heading: 'Compare quoted quantities and scope',
+      heading: 'Compare channel lining material costs and quoted quantities',
       paragraphs: [
         'Compare quotations against the same net lining area and project-specific material allowances, including planned joints, terminations and cutting. Confirm whether the quoted unit is square metres of supplied material or completed lining area, and whether accessories and transport are included.',
+        'For a conforming material comparison, request the supplied roll area and roll count, unit price, packing and transport scope separately. Check whether unloading, fixing accessories, field cutting and jointing are included or part of the contractor’s installation scope. For example, a schedule specifying 1,000 m² net coverage and a designer-specified additional 60 m² requires a quote for 1,060 m² before rounding to the agreed roll configuration. This example shows quantity accounting only; it is not a recommended allowance.',
         'Check the specified construction, current technical documents, roll configuration and the applicable project requirements before selection. Thickness alone does not establish an ASTM Type I, II or III classification. Availability, price, commercial terms and delivery arrangements are confirmed for the individual inquiry.',
       ],
     },
