@@ -46,6 +46,8 @@ const guide: ApplicationGuideData = {
   ],
   boundary: 'The final road section, load capacity, required geocell grade, cell geometry, infill and installation details must be determined or accepted by the qualified project designer. No project-specific design, agency approval, domestic-origin compliance or performance guarantee is established by this guide.',
   links: [
+    { href: '/products/geocell/geocell-vs-geogrid', label: 'Geocell vs geogrid for road base' },
+    { href: '/products/geocell/calculator', label: 'Geocell quantity and cost calculator' },
     { href: '/products/geocell/specifications', label: 'Review dimensional tolerances and technical submittal requirements' },
     { href: '/products/geocell#specifications', label: 'Compare PCA geocell reference grades and dimensions' },
     { href: '/products/geocell#downloads', label: 'Request applicable geocell technical documentation' },

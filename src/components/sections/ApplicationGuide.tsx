@@ -7,12 +7,13 @@ export type ApplicationGuideData = {
   intro: string
   inquiryHref: string
   inquiryLabel: string
+  quickLink?: { href: string; label: string }
   sections: { heading: string; paragraphs?: string[]; items?: { name: string; detail: string }[] }[]
   boundary: string
   links: { href: string; label: string }[]
 }
 
-export function ApplicationGuide({ guide }: { guide: ApplicationGuideData }) {
+export function ApplicationGuide({ guide, children }: { guide: ApplicationGuideData; children?: React.ReactNode }) {
   const trail = [
     { name: 'Home', path: '/' },
     { name: 'Products', path: '/products' },
@@ -45,10 +46,12 @@ export function ApplicationGuide({ guide }: { guide: ApplicationGuideData }) {
           <h1 className="text-3xl md:text-4xl font-heading font-bold max-w-4xl">{guide.heading}</h1>
           <p className="mt-4 text-slate-rock-200 max-w-3xl leading-relaxed">{guide.intro}</p>
           <a href={guide.inquiryHref} className="mt-6 inline-flex min-h-[48px] items-center justify-center bg-eco-forest-800 text-white rounded-btn px-5 py-3 font-medium hover:bg-eco-forest-900">{guide.inquiryLabel}</a>
+          {guide.quickLink && <a className="inline-flex items-center min-h-[48px] px-4 mt-2 font-medium underline underline-offset-4" href={guide.quickLink.href}>{guide.quickLink.label}</a>}
         </div>
       </div>
       <div className="max-w-[1200px] mx-auto px-6 py-10 md:py-16">
         <article className="max-w-4xl">
+          {children}
           {guide.sections.map(section => (
             <section key={section.heading} className="pb-8 mb-8 border-b border-slate-rock-100">
               <h2 className="text-2xl font-heading font-bold text-slate-rock-700">{section.heading}</h2>

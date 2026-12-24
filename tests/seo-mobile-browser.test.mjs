@@ -321,6 +321,57 @@ try {
     }
   }
   console.log('PASS: eighteen actual Chromium mobile viewport and quote/technical-document prefill checks; no form submitted')
+  for (const width of [360,390,430,1440]) {
+    const mobile=width<1024, height=900
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile})
+    await cdp('Emulation.setTouchEmulationEnabled',{enabled:mobile})
+    const go = async (path,selector) => {
+      await cdp('Page.navigate',{url:origin+path})
+      await until(()=>evaluate('location.pathname==='+JSON.stringify(path)+' && document.readyState==="complete" && !!document.querySelector('+JSON.stringify(selector)+')'),path)
+      await evaluate('document.fonts.ready.then(()=>true)')
+      assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'), 'horizontal overflow '+path+' '+width)
+    }
+    const center = async selector => {
+      await evaluate('document.querySelector('+JSON.stringify(selector)+').scrollIntoView({behavior:"instant",block:"center"})')
+      await pause(120)
+    }
+    await go('/products/geocell','#quote-grade')
+    assert.ok(await evaluate('Array.from(document.querySelectorAll("#specifications [role=region], #specifications th, #specifications td")).every(e=>e.scrollWidth<=e.clientWidth+1)'), 'full grade and geometry data visible '+width)
+    await until(()=>evaluate(`(()=>{const g=document.querySelector('#quote-grade');g.value='C';g.dispatchEvent(new Event('change',{bubbles:true}));return !!document.querySelector('#specifications a[href*="grade=C"]')})()`),'grade selection')
+    const gradeLink='#specifications a[href*="grade=C"]'
+    await center(gradeLink)
+    await tap(gradeLink,width,height,mobile)
+    await until(()=>evaluate('location.pathname==="/contact" && document.querySelector("#message")?.value.includes("Type C.") && document.querySelector("#projectType")?.value==="PCA Geocell"'),'grade quote')
+    for (const slug of ['cost','installation','geocell-vs-geogrid']) {
+      await go('/products/geocell/'+slug,'article')
+      const link='main a[href^="/contact?product=geocell"]'
+      await center(link)
+      await tap(link,width,height,mobile)
+      await until(()=>evaluate('location.pathname==="/contact" && document.querySelector("#projectType")?.value==="PCA Geocell" && '+(slug==='cost'?'true':'document.querySelector("#message")?.value.includes("technical document")')),slug+' prefill')
+    }
+    await go('/products/geocell/calculator','#net-area')
+    const fill = async (id,value) => {
+      await evaluate('document.getElementById('+JSON.stringify(id)+').focus()')
+      await cdp('Input.insertText',{text:value})
+    }
+    await fill('net-area','1000')
+    await fill('panel-area','48')
+    await fill('panel-price','12.20')
+    await until(()=>evaluate('document.querySelector("#material-total")?.innerText.includes("$256.20")'),'material total')
+    assert.equal(await evaluate('document.querySelector("#panel-count").innerText'),'21 panels')
+    await evaluate('const unitsEl=document.querySelector("#area-unit");unitsEl.value="m";unitsEl.dispatchEvent(new Event("change",{bubbles:true}))')
+    await until(()=>evaluate('!document.querySelector("#review-estimate") && !document.querySelector("#net-area").value && !document.querySelector("#panel-price").value'),'unit reset')
+    await fill('net-area','10000')
+    await fill('panel-area','240')
+    await fill('panel-price','21.25')
+    await until(()=>evaluate('document.querySelector("#panel-count")?.innerText==="42 panels"'),'metric count')
+    assert.equal(await evaluate('document.querySelector("#review-estimate").getAttribute("href")'),'/contact?product=geocell#takeoff-m-10000-240')
+    await center('#review-estimate')
+    await tap('#review-estimate',width,height,mobile)
+    await until(()=>evaluate('location.pathname==="/contact" && document.querySelector("#projectType")?.value==="PCA Geocell" && document.querySelector("#message")?.value.includes("10000 m²") && document.querySelector("#message")?.value.includes("42 (area only)")'),'quantity prefill')
+    assert.equal(await evaluate('document.querySelector("#message").value.includes("21.25")'),false)
+    console.log('PASS Geocell grade, buyer resources, calculator and quote prefill',width)
+  }
 } finally {
   socket?.close()
   chrome.kill('SIGTERM')

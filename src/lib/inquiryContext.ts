@@ -17,6 +17,7 @@ export function getInquiryContext(search: string): InquiryContext {
 
   // Preserve the existing project brief's complete, allowlisted Geocell payload.
   if (product === 'geocell') {
+    const grade = params.get('grade') ?? ''
     const load = params.get('load') ?? ''
     const soil = params.get('soil') ?? ''
     if (context.application && ['Light', 'Medium', 'Heavy', 'Unknown'].includes(load) &&
@@ -24,6 +25,8 @@ export function getInquiryContext(search: string): InquiryContext {
       context.message = ['PCA geocell project inquiry', 'Application: ' + context.application, 'Expected load: ' + load, 'Soil: ' + soil].join('\n')
     } else if (params.get('intent') === 'documents') {
       context.message = 'PCA Geocell technical document request. Please specify the required documents or test methods:'
+    } else if (['A', 'B', 'C', 'D'].includes(grade)) {
+      context.message = 'Please quote PCA Geocell Type ' + grade + '. Please confirm the available cell heights and weld spacings for this grade.'
     }
   }
   return context

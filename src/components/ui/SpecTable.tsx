@@ -6,8 +6,39 @@ const properties = [
   { key: 'doublePeel', label: 'Double-pull weld peel strength', method: 'ISO 13426-1, Method C' },
 ] as const
 
-export function SpecTable({ products, showAll = false }: { products: GeocellProduct[], showAll?: boolean }) {
+export function SpecTable({ products, showAll = false, byGrade = false }: { products: GeocellProduct[], showAll?: boolean, byGrade?: boolean }) {
   const grades = showAll ? products : products.slice(0, 1)
+  if (byGrade) {
+    const columns = [
+      { key: 'yieldStrength', label: 'Tensile yield', unit: 'MPa' },
+      { key: 'weldStrength', label: 'Single-pull peel', unit: 'kN/m' },
+      { key: 'doublePeel', label: 'Double-pull peel', unit: 'kN/m' },
+    ] as const
+    return (
+      <div>
+        <div role="region" aria-label="PCA grade comparison" tabIndex={0} className="overflow-x-auto border border-slate-rock-100 rounded-card">
+          <table className="w-full table-fixed text-xs sm:text-sm text-left">
+            <thead className="bg-slate-rock-700 text-white">
+              <tr>
+                <th scope="col" className="w-[18%] px-2 py-3 sm:px-4">Grade</th>
+                {columns.map(col => <th key={col.key} scope="col" className="px-2 py-3 sm:px-4">{col.label}<span className="block font-normal text-slate-rock-200">({col.unit})</span></th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {grades.map(p => <tr key={p.id} className="border-b border-slate-rock-100 last:border-b-0 even:bg-pearl-grey">
+                <th scope="row" className="px-2 py-3 sm:px-4 font-semibold">Type {p.type}</th>
+                {columns.map(col => <td key={col.key} className="px-2 py-3 sm:px-4 font-data whitespace-nowrap">{p[col.key].replace(' ' + col.unit, '')}</td>)}
+              </tr>)}
+            </tbody>
+          </table>
+        </div>
+        <dl className="mt-4 grid gap-2 sm:grid-cols-3 text-xs text-slate-rock-600">
+          {properties.map(row => <div key={row.key}><dt className="font-semibold">{row.label}</dt><dd className="mt-1">{row.method}</dd></div>)}
+        </dl>
+        <p className="text-sm mt-3 text-slate-rock-600">Reference values from the original A–D material specification, not batch results or guaranteed performance. The source lists a ±7% annotation for weld and tensile properties; confirm its applicable acceptance criteria, grade and test reports before ordering.</p>
+      </div>
+    )
+  }
   return (
     <div className="min-w-0">
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="PCA grade comparison">

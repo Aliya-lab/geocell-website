@@ -52,6 +52,8 @@ const guide: ApplicationGuideData = {
   ],
   boundary: 'The project designer must verify overall slope stability, drainage and erosion conditions, the specified infill, panel geometry, anchorage and edge treatment. No maximum slope angle, permissible flow velocity, anchor spacing, design life, project approval or performance guarantee is established here.',
   links: [
+    { href: '/products/geocell/installation', label: 'Geocell installation checklist' },
+    { href: '/products/geocell/calculator', label: 'Geocell quantity and cost calculator' },
     { href: '/products/geocell/specifications', label: 'Review geocell specifications and submittal requirements' },
     { href: '/products/geocell#specifications', label: 'Compare PCA reference grades and dimensions' },
     { href: '/products/geocell/road-base', label: 'Geocell for road base and access roads' },

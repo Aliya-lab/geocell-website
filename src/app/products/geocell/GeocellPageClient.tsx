@@ -10,77 +10,75 @@ const subNavLinks = [
   { label: 'Overview', href: '#overview' },
   { label: 'Specifications', href: '#specifications' },
   { label: 'Applications', href: '#applications' },
-  { label: 'Downloads', href: '#downloads' },
+  { label: 'Documents', href: '#downloads' },
+  { label: 'Pricing & RFQ', href: '#pricing' },
+]
+const applicationGuides = [
+  {
+    heading: 'Road base and access roads',
+    description: 'For civil roads, construction access and industrial vehicle routes. Share the subgrade assessment, traffic loads, aggregate and pavement section.',
+    href: '/products/geocell/road-base',
+    inquiryHref: '/contact?product=geocell&application=Road+Subgrade',
+    inquiryLabel: 'Request a road geocell quote',
+  },
+  {
+    heading: 'Slope protection and erosion control',
+    description: 'For engineered embankments and surface protection. Share the slope-face geometry, runoff, infill, anchorage and edge details.',
+    href: '/products/geocell/slope-protection',
+    inquiryHref: '/contact?product=geocell&application=Slope+Protection',
+    inquiryLabel: 'Request a slope geocell quote',
+  },
 ]
 
 function SubNav({ activeSection }: { activeSection: string }) {
   return (
-    <div className="sticky top-16 z-40 bg-white border-b border-slate-rock-100 shadow-sm">
+    <nav aria-label="Geocell product sections" className="sticky top-16 z-40 bg-white border-b border-slate-rock-100 shadow-sm">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="flex overflow-x-auto gap-5">
           {subNavLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+            <a key={link.href} href={link.href}
+              aria-current={activeSection === link.href ? 'location' : undefined}
               className={`text-sm font-medium whitespace-nowrap min-h-[48px] inline-flex items-center border-b-2 transition-colors duration-150 ${
-                activeSection === link.label
+                activeSection === link.href
                   ? 'text-eco-forest-800 border-eco-forest-800'
-                  : 'text-slate-rock-500 border-transparent hover:text-slate-rock-700'
-              }`}
-            >
+                  : 'text-slate-rock-600 border-transparent hover:text-slate-rock-700'
+              }`}>
               {link.label}
             </a>
           ))}
         </div>
       </div>
-    </div>
+    </nav>
   )
 }
 
+const sectionClass = 'py-10 md:py-14 border-t border-slate-rock-100 scroll-mt-32'
+const sectionTitle = 'text-2xl md:text-3xl font-heading font-bold text-slate-rock-700'
+const textLink = 'inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4'
+
 export function GeocellPageClient() {
-  const [activeSection, setActiveSection] = useState('Overview')
-  const [selectedModels, setSelectedModels] = useState<string[]>([])
+  const [grade, setGrade] = useState('')
+  const [activeSection, setActiveSection] = useState('#overview')
 
-  // Intersection Observer for active section
   useEffect(() => {
-    const sectionIds = ['overview', 'specifications', 'applications', 'downloads']
-    const observers: IntersectionObserver[] = []
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id)
-      if (!el) return
-      const obs = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setActiveSection(id.charAt(0).toUpperCase() + id.slice(1))
-          }
-        },
-        { threshold: 0.3, rootMargin: '-80px 0px -60% 0px' }
-      )
-      obs.observe(el)
-      observers.push(obs)
-    })
-
-    return () => observers.forEach((o) => o.disconnect())
+    const update = () => {
+      const entered = subNavLinks.filter(({ href }) => {
+        const el = document.getElementById(href.slice(1))
+        return el && el.getBoundingClientRect().top <= 145
+      })
+      setActiveSection(entered.at(-1)?.href || '#overview')
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [])
-
-  const toggleModel = (id: string) => {
-    setSelectedModels((prev) =>
-      prev.includes(id)
-        ? prev.filter((m) => m !== id)
-        : prev.length < 3
-        ? [...prev, id]
-        : prev
-    )
-  }
-
-  const comparisonProducts = selectedModels.length >= 2
-    ? geocellProducts.filter((p) => selectedModels.includes(p.id))
-    : []
 
   return (
     <>
-      {/* Page Banner */}
       <div className="bg-slate-rock-700 py-8 md:py-20">
         <div className="max-w-[1200px] mx-auto px-6">
           <h1 className="text-[1.75rem] leading-tight sm:text-4xl font-heading font-bold text-white text-center">
@@ -103,139 +101,119 @@ export function GeocellPageClient() {
 
       <SubNav activeSection={activeSection} />
 
-      <div className="max-w-[1200px] mx-auto px-6 pb-20">
-        {/* Overview Section */}
-        <section id="overview" className="py-16 scroll-mt-32">
-          <h2 className="text-2xl font-heading font-bold text-slate-rock-700 mb-8">
-            PCA geocell cellular confinement system
-          </h2>
-
-          <p className="text-slate-rock-600 leading-relaxed mb-3">Geocell is an expandable three-dimensional cellular confinement system. The interconnected cells confine the specified infill, such as soil or aggregate. SylvaGeo supplies polymer nano-composite alloy (PCA) geocell through manufacturing partners for contractors, distributors and civil infrastructure buyers.</p>
-          <p className="text-sm text-slate-rock-600 mb-4">Images illustrate product form; they do not establish grade or project attribution.</p>
-
-          {/* Hero Image */}
-          <div className="aspect-video rounded-card border border-slate-rock-50 overflow-hidden mb-10">
-            <Image
-              src="/images/product-hero.webp"
-              alt="PCA Geocell Product Line"
-              width={1280}
-              height={720}
-              className="w-full h-full object-cover"
-            />
+      <div className="max-w-[1200px] mx-auto px-6 pb-10">
+        <section id="overview" className="py-10 md:py-14 scroll-mt-32 grid lg:grid-cols-2 gap-6 lg:gap-10 items-center">
+          <div>
+            <h2 className={sectionTitle}>PCA geocell cellular confinement system</h2>
+            <p className="mt-4 text-slate-rock-600 leading-relaxed">Geocell is an expandable three-dimensional cellular confinement system. Interconnected cells confine specified aggregate, soil or other designed infill. SylvaGeo supplies polymer nano-composite alloy (PCA) geocell through manufacturing partners for contractors, distributors and civil infrastructure buyers.</p>
+            <dl className="mt-5 divide-y divide-slate-rock-100 border-y border-slate-rock-100 text-sm">
+              <div className="grid grid-cols-[1fr_1.2fr] gap-2 py-3"><dt className="font-semibold">Reference material grades</dt><dd>A, B, C, D</dd></div>
+              <div className="grid grid-cols-[1fr_1.2fr] gap-2 py-3"><dt className="font-semibold">Nominal cell heights</dt><dd>100, 120, 150, 200 mm</dd></div>
+              <div className="grid grid-cols-[1fr_1.2fr] gap-2 py-3"><dt className="font-semibold">Nominal weld spacings</dt><dd>330, 356, 445, 600, 660, 712 mm</dd></div>
+            </dl>
+            <p className="mt-3 text-sm text-slate-rock-600">Reference grades and dimensions are independent order parameters. Confirm your required configuration and availability before purchase.</p>
+            <a className={textLink + ' mt-2'} href="/products/geocell/specifications">Technical specifications and tolerances →</a>
+            <a className={textLink + ' sm:ml-5'} href="/products/geocell/calculator">Panel calculator →</a>
           </div>
+          <figure className="min-w-0">
+            <Image src="/images/product-hero.webp" alt="Expanded geocell panels showing the cellular product form" width={1280} height={720} className="w-full h-auto rounded-card border border-slate-rock-100" />
+            <figcaption className="mt-2 text-xs text-slate-rock-600">Product form illustration. The image does not identify a grade or a SylvaGeo project.</figcaption>
+          </figure>
+        </section>
 
-          {/* 4 Model Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {geocellProducts.map((product) => (
-              <div
-                key={product.id}
-                className="bg-white border border-slate-rock-50 rounded-card shadow-card overflow-hidden hover:shadow-card-hover transition-shadow duration-200"
-              >
-                <div className="aspect-[4/3] overflow-hidden bg-slate-rock-50">
-                  <Image
-                    src={`/images/product-type-${product.type.toLowerCase()}.webp`}
-                    alt="Geocell product illustration"
-                    width={400}
-                    height={300}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-5">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="bg-eco-forest-800 text-white text-xs font-semibold px-3 py-1 rounded-tag">
-                      Type {product.type}
-                    </span>
-                    <span className="text-xs text-slate-rock-400">
-                      {product.yieldStrength}
-                    </span>
+        <section id="specifications" className={sectionClass}>
+          <h2 className={sectionTitle}>Compare geocell material grades A–D</h2>
+          <p className="mt-3 mb-5 max-w-3xl text-slate-rock-600">Compare material tensile yield strength and the two weld peel tests on the same basis. PCA grades are not load ratings or fixed panel sizes.</p>
+          <SpecTable products={geocellProducts} showAll byGrade />
+
+          <div className="mt-8 grid lg:grid-cols-[0.9fr_1.1fr] gap-6 lg:gap-10 items-start">
+            <div>
+              <h3 className="text-xl font-heading font-semibold text-slate-rock-700 mb-3">Reference cell heights</h3>
+              <p className="text-sm text-slate-rock-600 mb-3">The original model reference lists these nominal heights. Inch values are approximate conversions, not separate imperial product sizes.</p>
+              <dl className="grid grid-cols-2 gap-2 sm:gap-3">
+                {[[100,'3.94'],[120,'4.72'],[150,'5.91'],[200,'7.87']].map(([mm,inch]) => (
+                  <div key={mm} className="border border-slate-rock-100 bg-pearl-grey rounded-card p-3">
+                    <dt className="font-heading text-lg font-semibold">{mm} mm</dt><dd className="text-sm text-slate-rock-600">≈ {inch} in</dd>
                   </div>
-                  <h3 className="font-heading font-semibold text-slate-rock-700 text-sm mb-2">
-                    {product.name}
-                  </h3>
-                  <p className="text-xs text-slate-rock-500 mb-3 line-clamp-2">
-                    Material tensile yield strength
-                  </p>
-                  <a
-                    href="#specifications"
-                    className="text-eco-forest-800 text-xs font-medium hover:text-eco-forest-900 underline"
-                  >
-                    View Specs →
-                  </a>
-                </div>
+                ))}
+              </dl>
+              <p className="text-sm text-slate-rock-600 mt-4">Not a grade-to-size mapping. Confirm order-specific drawings, tolerances, finish and perforation.</p>
+            </div>
+            <div>
+              <h3 className="text-xl font-heading font-semibold text-slate-rock-700 mb-3">Reference nominal panel geometry</h3>
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Reference panel geometry">
+                <table className="w-full text-sm text-left">
+                  <thead className="bg-slate-rock-700 text-white"><tr><th scope="col" className="p-3">Weld spacing (mm)</th><th scope="col" className="p-3">Nominal cell dimensions (mm)</th></tr></thead>
+                  <tbody>{[[330,'245 × 210'],[356,'260 × 224'],[445,'340 × 290'],[600,'430 × 385'],[660,'490 × 420'],[712,'520 × 448']].map(([spacing,cell])=><tr key={spacing} className="border-b border-slate-rock-100"><th scope="row" className="p-3 font-medium">{spacing}</th><td className="p-3 font-data">{cell}</td></tr>)}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-3 items-center mt-6">
+            <label htmlFor="quote-grade" className="flex items-center flex-wrap gap-3 text-sm font-medium">
+              Grade to quote
+              <select id="quote-grade" value={grade} onChange={e => setGrade(e.target.value)} className="min-h-[48px] border border-slate-rock-300 rounded-btn bg-white px-3 text-base">
+                <option value="">To be confirmed</option>
+                {geocellProducts.map(p => <option key={p.id} value={p.type}>Type {p.type}</option>)}
+              </select>
+            </label>
+            <Button href={'/contact?product=geocell' + (grade ? '&grade=' + grade : '')} className="min-h-[48px]">{grade ? 'Request a Type ' + grade + ' quote' : 'Request pricing'}</Button>
+            <a href="/products/geocell/specifications" className={textLink}>Review tolerances and test methods →</a>
+          </div>
+        </section>
+
+        <section id="applications" className={sectionClass}>
+          <h2 className={sectionTitle}>Geocell for civil engineering applications</h2>
+          <p className="mt-3 mb-5 text-slate-rock-600 max-w-3xl">Start with the application and project drawings rather than an assumed grade. The project designer must confirm the final specification, infill, connections and anchorage.</p>
+          <div className="grid md:grid-cols-2 gap-4">
+            {applicationGuides.map(item => (
+              <article key={item.href} className="p-5 sm:p-6 border border-slate-rock-100 rounded-card bg-white shadow-card flex flex-col">
+                <h3 className="font-heading text-xl font-semibold text-slate-rock-700">{item.heading}</h3>
+                <p className="text-slate-rock-600 mt-3 flex-1 leading-relaxed">{item.description}</p>
+                <a className={textLink + ' mt-3'} href={item.href}>{item.heading.startsWith('Road') ? 'Road procurement guide →' : 'Slope procurement guide →'}</a>
+                <Button variant="secondary" href={item.inquiryHref} className="min-h-[48px] mt-2 self-start">{item.inquiryLabel}</Button>
+              </article>
+            ))}
+          </div>
+          <p className="text-sm text-slate-rock-600 mt-5">For channels, mining routes, riverbanks and retaining structures, share the engineering requirements specific to the site.</p>
+          <div className="flex flex-wrap gap-x-6">
+            <a className={textLink} href="/cases#geocell-applications">Other geocell applications →</a>
+            <a className={textLink} href="/products/geocell/installation">Installation checklist →</a>
+            <a className={textLink} href="/products/geocell/geocell-vs-geogrid">Geocell vs geogrid →</a>
+          </div>
+        </section>
+
+        <section id="downloads" className={sectionClass}>
+          <h2 className={sectionTitle}>Technical documentation and supplier review</h2>
+          <p className="mt-3 text-slate-rock-600 max-w-3xl">SylvaGeo is a China-based B2B supplier working with manufacturing partners. Before ordering, tell us which records your project requires so we can check applicability and availability against the specified grade and configuration.</p>
+          <div className="mt-5 border border-slate-rock-100 rounded-card divide-y divide-slate-rock-100">
+            {[
+              ['Product data sheet and drawing', 'Material identification, grade, nominal and expanded dimensions, finish and perforation.'],
+              ['Material and weld test documentation', 'Required methods, units, acceptance criteria and the applicable report scope.'],
+              ['Order and receiving documentation', 'Requested packing dimensions, weight, identification, inspection and traceability records, where available.'],
+            ].map(([name,detail])=>(
+              <div key={name} className="p-4 sm:p-5 grid sm:grid-cols-[1fr_2fr] gap-1 sm:gap-4">
+                <h3 className="font-semibold text-slate-rock-700">{name}</h3>
+                <p className="text-sm text-slate-rock-600 leading-relaxed">{detail}</p>
               </div>
             ))}
           </div>
+          <p className="mt-3 text-sm text-slate-rock-600">Online reference values do not constitute current batch results, certification or project approval. Request the applicable documents rather than relying on obsolete copies.</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-5">
+            <Button href="/contact?product=geocell&amp;intent=documents" className="min-h-[48px]">Request geocell technical documents</Button>
+            <a href="/products/geocell/specifications" className={textLink}>Technical submittal checklist →</a>
+            <a href="/about" className={textLink}>About SylvaGeo →</a>
+          </div>
         </section>
 
-        {/* Specifications Section */}
-        <section id="specifications" className="py-16 border-t border-slate-rock-100 scroll-mt-32">
-          <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
-            <h2 className="text-2xl font-heading font-bold text-slate-rock-700">
-              Grade comparison
-            </h2>
-            <span aria-live="polite">Selected ({selectedModels.length}/3)</span>
-          </div>
-
-          {/* Model Selector for Comparison */}
-          <div className="bg-slate-rock-50 rounded-card p-4 mb-6 flex flex-wrap gap-3">
-            <span className="text-sm font-medium text-slate-rock-600 self-center">Select models to compare:</span>
-            {geocellProducts.map((p) => (
-              <label key={p.id} className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={selectedModels.includes(p.id)}
-                  onChange={() => toggleModel(p.id)}
-                  disabled={!selectedModels.includes(p.id) && selectedModels.length >= 3}
-                  className="w-4 h-4 accent-eco-forest-800"
-                />
-                <span className="text-sm text-slate-rock-700">Type {p.type}</span>
-              </label>
-            ))}
-          </div>
-
-          {comparisonProducts.length >= 2 ? (
-            <div className="mb-8">
-              <h3 className="text-lg font-heading font-semibold text-slate-rock-700 mb-4">
-                Side-by-Side Comparison
-              </h3>
-              <SpecTable products={comparisonProducts} showAll />
-            </div>
-          ) : null}
-
-          {/* Full comparison table */}
-          <SpecTable products={geocellProducts} showAll />
-
-          <p className="mt-5 leading-relaxed">Cell height and weld spacing are separate order details. The source model table does not establish a grade-to-size mapping. Confirm supply configuration against your order.</p>
-          <div className="mt-8">
-            <h3 className="text-xl font-heading font-semibold text-slate-rock-700 mb-3">Reference nominal panel geometry</h3>
-            <p className="text-sm text-slate-rock-600 mb-4">The source model table lists cell heights of 100, 120, 150 and 200 mm. These dimensional references are independent of material grade and do not confirm current availability.</p>
-            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Reference panel geometry">
-              <table className="w-full text-sm text-left">
-                <thead className="bg-slate-rock-700 text-white"><tr><th scope="col" className="p-3">Weld spacing (mm)</th><th scope="col" className="p-3">Nominal cell dimensions (mm)</th></tr></thead>
-                <tbody>{[[330,'245 × 210'],[356,'260 × 224'],[445,'340 × 290'],[600,'430 × 385'],[660,'490 × 420'],[712,'520 × 448']].map(([spacing,cell])=><tr key={spacing} className="border-b border-slate-rock-100"><th scope="row" className="p-3 font-medium">{spacing}</th><td className="p-3 font-data">{cell}</td></tr>)}</tbody>
-              </table>
-            </div>
-            <p className="text-sm mt-3 text-slate-rock-600">Ask for the order-specific drawing, tolerances, perforation details and applicable specification before purchase.</p>
-          </div>
-          <a href="/products/geocell/specifications" className="mt-5 inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Geocell specifications, dimensional tolerances and technical submittals</a>
-        </section>
-        <section id="applications" className="py-12 scroll-mt-32 border-t border-slate-rock-100">
-          <h2 className="text-2xl font-heading font-bold mb-4">Road base stabilization, erosion control and slope protection</h2>
-          <p className="mb-4">For road subgrades and access roads, provide the subgrade test results, expected traffic loading, available aggregate and proposed pavement section. For slopes and channels, also identify the geometry, runoff, infill and anchorage requirements. The project designer should confirm the final specification; a material grade alone does not establish the pavement or slope design.</p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <a className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4" href="/contact?product=geocell&amp;application=Road+Subgrade">Discuss a road base geocell inquiry</a>
-            <a className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4" href="/products/geocell/road-base">Road base and access road procurement guide</a>
-            <a className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4" href="/products/geocell/slope-protection">Geocell erosion control and slope protection guide</a>
-            <Button variant="text" href="/cases#geocell-applications">See geocell application requirements →</Button>
-          </div>
-          <a href="/support#project-brief" className="block mt-3 text-eco-forest-800 underline">Prepare a project inquiry</a>
-        </section>
-        <section id="downloads" className="py-12 scroll-mt-32 border-t border-slate-rock-100">
-          <h2 className="text-2xl font-heading font-bold mb-4">Technical documents</h2>
-          <p className="mb-5">Review the online reference grades and geometry, then request the current order-specific data sheet, test documentation or installation guidance. Include the grade, specified dimensions and required test methods. Previous Geocell PDFs remain withdrawn while the underlying references are reconciled.</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Button variant="primary" href="/contact?product=geocell&amp;intent=documents">Request geocell technical documents</Button>
-            <a href="/products/geocell/specifications" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Technical submittal checklist</a>
+        <section id="pricing" className="scroll-mt-32 bg-pearl-grey border border-slate-rock-100 rounded-card p-5 sm:p-8">
+          <h2 className={sectionTitle}>Request a geocell price and delivery quote</h2>
+          <p className="mt-3 text-slate-rock-600 max-w-3xl">For comparable pricing, include the application, estimated area with units, specified grade and panel dimensions, delivery destination and required date. For US projects, include your drawing units and destination ZIP code if known.</p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 mt-5 items-center">
+            <Button href="/contact?product=geocell" className="min-h-[48px]">Send a PCA Geocell inquiry</Button>
+            <a href="/products/geocell/cost" className={textLink}>Compare geocell costs →</a>
+            <a href="/products/geocell/calculator" className={textLink}>Calculate panel quantities →</a>
+            <a href="/support#project-brief" className={textLink}>Prepare a project brief →</a>
           </div>
         </section>
       </div>

@@ -54,7 +54,7 @@ export function BuyerHome() {
           <p>Include the application, quantity with units, destination ZIP or postal code and target date. Flag any packing or delivery constraints.</p>
           <div className="bh-actions">
             <a className="bh-button" href="/contact?product=geocell">Request a geocell quote</a>
-            <a className="bh-plain" href="/support#project-brief">Project checklist <span aria-hidden="true">→</span></a>
+            <a className="bh-plain" href="/products/geocell/calculator">Panel calculator <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
