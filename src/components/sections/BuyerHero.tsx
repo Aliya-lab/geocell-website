@@ -11,10 +11,8 @@ export function BuyerHero() {
 
   return (
     <section className={`bh-hero ${isGeocell ? 'bh-hero-geocell' : 'bh-hero-gccm'}`} aria-label="Product highlights">
-      {isGeocell ? (
+      {isGeocell && (
         <Image key="geocell" src="/images/hero-bg.webp" alt="" width={1920} height={1080} priority />
-      ) : (
-        <Image key="gccm" src="/images/concrete-blanket/channel-lining-3.jpg" alt="" width={960} height={1280} loading="eager" />
       )}
 
       <div className="bh-wrap">
@@ -33,14 +31,25 @@ export function BuyerHero() {
             </div>
           </div>
           <div className="bh-slide" id="bh-gccm" aria-hidden={isGeocell} inert={isGeocell}>
-            <p className="bh-label">Civil drainage</p>
+            <figure className="bh-installation">
+              {isGeocell ? null : (
+                <Image
+                  src="/images/concrete-blanket/drainage-1.jpg"
+                  alt="A worker unrolling Concrete Blanket along a drainage ditch"
+                  width={1080}
+                  height={1080}
+                  loading="eager"
+                />
+              )}
+              <figcaption>Application illustration</figcaption>
+            </figure>
+            <p className="bh-label">Channel and ditch lining</p>
             <h2>Concrete Blanket (GCCM) for civil drainage</h2>
             <p className="bh-intro">Explore standard uncoated GCCM in 6, 10 and 15 mm for channel and ditch lining.</p>
             <div className="bh-actions">
               <a className="bh-button" href="/contact?product=concrete-blanket&amp;application=Channel+Lining">Request a GCCM quote</a>
               <a className="bh-button bh-outline" href="/products/concrete-blanket#specifications">View specifications</a>
             </div>
-            <p className="bh-photo-note">Application illustration</p>
           </div>
         </div>
       </div>

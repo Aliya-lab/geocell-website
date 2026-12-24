@@ -156,13 +156,13 @@ try {
     }
   }
   const bannerHeight = () => evaluate('document.querySelector(".bh-hero").getBoundingClientRect().height')
-  const bannerImage = (part) => until(()=>evaluate(`(()=>{const i=document.querySelector('.bh-hero > img');return i?.complete && i.naturalWidth>0 && i.getAttribute('src').includes(${JSON.stringify(part)})})()`),'banner image decoded '+part)
+  const bannerImage = (part) => until(()=>evaluate(`(()=>{const i=document.querySelector('.bh-hero > img, .bh-installation img');return i?.complete && i.naturalWidth>0 && i.getAttribute('src').includes(${JSON.stringify(part)})})()`),'banner image decoded '+part)
   async function bannerState(selected,other) {
     assert.equal(await evaluate(`document.querySelector('button[aria-controls="bh-${selected}"]').getAttribute('aria-pressed')`),'true')
     assert.equal(await evaluate(`document.querySelector('#bh-${selected}').inert`),false)
     assert.equal(await evaluate(`document.querySelector('#bh-${other}').inert && getComputedStyle(document.querySelector('#bh-${other}')).visibility==='hidden'`),true)
   }
-  for (const [width,height] of [[360,800],[390,844],[430,932],[1440,900]]) {
+  for (const [width,height] of [[360,800],[390,844],[430,932],[768,1024],[1024,900],[1440,900],[1894,960]]) {
     const mobile = width < 1024
     await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile})
     await cdp('Emulation.setTouchEmulationEnabled',{enabled:mobile})
@@ -176,13 +176,25 @@ try {
       const selectGccm = 'button[aria-controls="bh-gccm"]'
       const selectGeo = 'button[aria-controls="bh-geocell"]'
       await tap(selectGccm,width,height,mobile)
-      await bannerImage('channel-lining-3.jpg')
+      await bannerImage('drainage-1.jpg')
       await bannerState('gccm','geocell')
       assert.ok(Math.abs((await bannerHeight())-before)<=1,'GCCM selection must not change hero height')
       assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'GCCM banner horizontal overflow')
+      const placement = await evaluate(`(()=>{
+        const hero = document.querySelector('.bh-hero')
+        const img = hero.querySelector('.bh-installation img')
+        const r = img.getBoundingClientRect()
+        const copy = [...hero.querySelectorAll('.bh-switch button, #bh-gccm h2, #bh-gccm .bh-intro, #bh-gccm a')]
+        return {width:r.width,height:r.height,uncovered:getComputedStyle(hero, '::before').content==='none'
+          && getComputedStyle(img).opacity==='1' && getComputedStyle(img).filter==='none'
+          && document.elementFromPoint(r.x+r.width/2, r.y+r.height/2)===img,
+          clear:copy.every(el=>{const c=el.getBoundingClientRect();return c.right<=r.left || c.top>=r.bottom || c.bottom<=r.top})}
+      })()`)
+      console.log('GCCM photograph',width,JSON.stringify(placement))
+      assert.ok(placement.uncovered && placement.clear && placement.height>=148 && placement.width>=width*0.46)
       await hitTarget('#bh-gccm a[href="/products/concrete-blanket#specifications"]',width,height)
       await hitTarget('#bh-gccm a[href^="/contact?product=concrete-blanket"]',width,height)
-      if(!mobile && product==='gccm') {
+      if(width===1440 && product==='gccm') {
         // Keyboard navigation advances from the switch to GCCM quote only.
         await evaluate(`document.querySelector('${selectGccm}').focus()`)
         await cdp('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9})
@@ -205,7 +217,7 @@ try {
       console.log('PASS manual banner',width+'px',product,'images, actions, stable height and quote prefill')
     }
   }
-  console.log('PASS: eight desktop/mobile banner journeys, keyboard focus and no automatic cycling')
+  console.log('PASS: fourteen desktop/mobile banner journeys, keyboard focus and no automatic cycling')
 
   for(const width of [360,390,430]) {
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true})

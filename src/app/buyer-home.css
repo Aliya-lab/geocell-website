@@ -15,10 +15,6 @@
 .bh-switch button { min-height: 44px; padding: 8px 16px; color: white; background: #142829b8; font-weight: 600; font-size: 14px; border: 1px solid #d2e2d6; line-height: 1.25; }
 .bh-switch button[aria-pressed="true"] { color: #173b20; background: #e8f5e9; border-color: #e8f5e9; }
 .bh-switch button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
-.bh-hero-gccm > img { left: auto; width: 61%; object-position: center 55%; }
-.bh-hero-gccm::before { background: linear-gradient(90deg, #101f23 0%, #101f23 34%, #101f23ec 42%, #101f23a8 58%, #101f2322 87%); }
-.bh-hero .bh-photo-note { color: white; font-size: 12px; margin-top: 14px; }
-
 .buyer h1, .buyer h2 { font-weight: 700; line-height: 1.09; letter-spacing: -.035em; margin: 18px 0; text-wrap: balance; }
 .buyer h1, .buyer .bh-hero h2 { font-size: clamp(46px, 5.1vw, 72px); max-width: 17ch; }
 .buyer h2 { font-size: clamp(30px, 3vw, 42px); }
@@ -57,8 +53,6 @@
 @media (max-width: 850px) {
   .buyer .bh-wrap { width: min(600px, 100% - 40px); }
   .bh-hero::before { background: linear-gradient(100deg, #101f23ee, #102324a8); }
-  .bh-hero-gccm > img { width: 100%; object-position: center 56%; }
-  .bh-hero-gccm::before { background: linear-gradient(100deg, #101f23f5, #101f23b3); }
   .bh-routes, .bh-split, .bh-review { grid-template-columns: 1fr; }
   .bh-routes { padding-block: 8px; }
   .bh-routes a { border: 0; border-top: 1px solid #cfd8dc; padding: 19px 0; }
@@ -76,4 +70,31 @@
   .bh-actions { gap: 10px; margin-top: 20px; flex-direction: column; align-items: stretch; }
   .bh-hero .bh-plain { font-size: 13px; }
   .bh-split, .bh-review { padding-block: 36px; gap: 22px; }
+}
+
+/* Keep the installation photo clear of the text and Geocell overlay. */
+.buyer .bh-hero-gccm { background: #eff5f1; color: #203439; }
+.bh-hero-gccm::before { content: none; }
+.bh-hero-gccm .bh-switch button { background: transparent; border-color: #788e87; color: #253f39; }
+.bh-hero-gccm .bh-switch button[aria-pressed="true"] { background: #214b3b; border-color: #214b3b; color: white; }
+.bh-hero-gccm .bh-switch button:focus-visible, #bh-gccm a:focus-visible { outline-color: #214b3b; }
+#bh-gccm { width: 48%; }
+#bh-gccm .bh-label { color: #28692e; }
+#bh-gccm h2 { font-size: clamp(38px, 4.15vw, 62px); }
+#bh-gccm .bh-outline { background: transparent; color: #214b3b; border-color: #214b3b; }
+#bh-gccm .bh-outline:hover { background: #214b3b; color: white; }
+.bh-installation { position: absolute; inset: 0 0 0 auto; width: 49%; margin: 0; overflow: hidden; border-radius: 0; }
+.bh-installation img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 58% 39%; border-radius: 0; }
+.bh-installation figcaption { position: absolute; bottom: 14px; left: 16px; padding: 4px 9px; font-size: 12px; color: white; background: #152827d9; }
+@media (max-width: 1050px) {
+  #bh-gccm .bh-actions { gap: 10px; }
+  #bh-gccm .bh-button { font-size: 14px; padding-inline: 12px; }
+}
+@media (max-width: 850px) {
+  #bh-gccm { width: 100%; }
+  #bh-gccm .bh-label { display: none; }
+  #bh-gccm h2 { font-size: clamp(28px, 7.4vw, 38px); margin: 15px 0 10px; max-width: 24ch; }
+  #bh-gccm .bh-actions { margin-top: 16px; }
+  .bh-installation { position: relative; inset: auto; width: 100%; height: clamp(148px, 43vw, 208px); border-radius: 4px; }
+  .bh-installation figcaption { bottom: 8px; left: 8px; font-size: 11px; padding: 3px 7px; }
 }
