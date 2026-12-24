@@ -80,6 +80,59 @@ try {
     {slug:'geocell/slope-protection',heading:'Geocell Erosion Control and Slope Protection',product:'PCA Geocell',application:'Slope Protection',query:'product=geocell&application=Slope+Protection'},
     {slug:'geocell/specifications',heading:'Geocell Specifications and Technical Submittals',product:'PCA Geocell',application:'',query:'product=geocell&intent=documents',message:'PCA Geocell technical document request'},
   ]
+  // Check the untouched viewport before any scrolling or preference choice.
+  const notice = 'section[aria-label="Analytics preferences"]'
+  for (const [width,height] of [[360,800],[390,844],[430,932],[1440,900]]) {
+    const mobile = width < 1024
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile})
+    await cdp('Emulation.setTouchEmulationEnabled',{enabled:mobile})
+    for (const slug of ['', 'geocell','concrete-blanket']) {
+      const path = slug ? '/products/'+slug : '/'
+      await cdp('Page.navigate',{url:origin+path})
+      await until(()=>evaluate('location.pathname === '+JSON.stringify(path)+' && document.readyState==="complete" && !!document.querySelector('+JSON.stringify(notice)+')'), 'first visit '+path)
+      await evaluate('document.fonts.ready.then(()=>true)')
+      const first = await evaluate(`(()=>{
+        const panel = document.querySelector('${notice}')
+        const area = document.querySelector('main')
+        const selector = ${JSON.stringify(slug ? 'a[href^="/contact?"],a[href="#downloads"],a[href="#download-datasheet"],a[href="#specifications"]' : '.bh-hero a')}
+        const links = [...area.querySelectorAll(selector)].slice(0,3)
+        const targets = links.map(a=>{
+          const r = a.getBoundingClientRect()
+          const hit = document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)
+          return [a.getAttribute('href'),Math.round(r.bottom),r.height>=44 && r.bottom<=innerHeight+1 && a.contains(hit)]
+        })
+        return {targets,width:document.documentElement.scrollWidth,noticeBottom:panel.getBoundingClientRect().bottom,mainTop:area.getBoundingClientRect().top,scroll:scrollY}
+      })()`)
+      console.log('First visit', width,path, JSON.stringify(first))
+      assert.equal(first.scroll,0)
+      assert.ok(first.width<=width+1 && first.noticeBottom<=first.mainTop)
+      assert.equal(first.targets.length,3)
+      assert.ok(first.targets.every(t=>t[2]), 'unobstructed first-screen actions '+path+' '+width)
+      if (mobile) {
+        await until(()=>evaluate(`(()=>{const menu=document.querySelector('dialog[aria-label="Main navigation"]');if(!menu.open)document.querySelector('button[aria-label="Open menu"]').click();return menu.open})()`),'open mobile menu')
+      }
+      const menu = mobile ? 'dialog[open] nav' : 'header nav'
+      const quote = slug ? '/contact?product='+slug : '/contact'
+      const spec = !slug ? '/support' : slug==='geocell' ? '/products/geocell/specifications' : '/products/concrete-blanket#specifications'
+      const links = await evaluate(`Array.from(document.querySelectorAll('${menu} a'),a=>a.getAttribute("href"))`)
+      assert.ok(links.includes(spec) && links.at(-1)===quote, 'contextual menu '+path)
+      if (mobile && !slug) await evaluate('document.querySelector(\'button[aria-label="Close menu"]\').click()')
+      if (slug) {
+        await evaluate(`document.querySelector('${menu} a[href="${quote}"]').click()`)
+        const product = slug==='geocell' ? 'PCA Geocell' : 'Concrete Blanket (GCCM)'
+        await until(()=>evaluate('location.pathname==="/contact" && document.querySelector("#projectType")?.value==='+JSON.stringify(product)), 'header prefill '+slug)
+      } else {
+        await until(()=>evaluate(`(()=>{const b=document.querySelector('${notice} button');b?.click();return !b})()`),'reject analytics')
+        await evaluate(`[...document.querySelectorAll('footer button')].find(b=>b.textContent.includes("Analytics preferences")).click()`)
+        await until(()=>evaluate(`document.activeElement.matches('${notice}') && scrollY===0`),'reopen preferences')
+        await evaluate(`document.querySelector('${notice} button:last-child').click()`)
+        await until(()=>evaluate(`document.activeElement.matches('footer button') && localStorage.getItem("sylvageo-analytics-consent-v1")==="accepted"`),'return to preferences control')
+        assert.equal(await evaluate('!!window.__sylvaAnalyticsGranted || !!document.querySelector(\'script[src*="googletagmanager"]\')'),false)
+        await evaluate('localStorage.removeItem("sylvageo-analytics-consent-v1")')
+      }
+    }
+  }
+  console.log('PASS first view, product-aware menus, quote prefill and consent controls')
   for(const width of [360,390,430]) {
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true})
     await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1})

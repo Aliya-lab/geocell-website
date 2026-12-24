@@ -1,0 +1,62 @@
+.buyer { color: #263238; background: white; line-height: 1.55; font-family: var(--font-inter), system-ui, sans-serif; }
+.buyer [id] { scroll-margin-top: 74px; }
+.buyer .bh-wrap { width: min(1152px, 100% - 48px); margin-inline: auto; }
+.buyer .bh-hero { position: relative; isolation: isolate; background: #263238; color: white; padding-block: clamp(56px, 6vw, 98px); }
+.bh-hero img, .bh-hero::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.bh-hero::before { content: ''; background: linear-gradient(90deg, #101f23f7, #122527dd 32%, #1428299c 56%, #14282915 91%); z-index: -1; }
+.buyer .bh-label { color: #28692e; display: flex; align-items: center; gap: 12px; text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.bh-label::before { content: ''; width: 28px; height: 2px; background: currentColor; }
+.bh-hero .bh-label { color: #c8e6c9; }
+.buyer h1, .buyer h2 { font-weight: 700; line-height: 1.09; letter-spacing: -.035em; margin: 18px 0; text-wrap: balance; }
+.buyer h1 { font-size: clamp(46px, 5.1vw, 72px); max-width: 17ch; }
+.buyer h2 { font-size: clamp(30px, 3vw, 42px); }
+.buyer h3 { font-size: 21px; font-weight: 650; margin-bottom: 6px; }
+.buyer h3:not(:first-child) { border-top: 1px solid #cfd8dc; padding-top: 22px; margin-top: 20px; }
+.buyer .bh-intro { font-size: clamp(17px, 1.4vw, 20px); max-width: 51ch; }
+.bh-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 24px; }
+.buyer a { font-weight: 600; }
+.buyer a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.buyer .bh-button, .buyer .bh-plain { display: inline-flex; justify-content: center; align-items: center; text-align: center; gap: 9px; min-height: 48px; font-size: 15px; }
+.buyer .bh-button { padding: 12px 20px; background: #2e7d32; color: white; border: 1px solid transparent; }
+.buyer .bh-button:hover { background: #1b5e20; }
+.buyer .bh-outline { border-color: #fff; background: #14282960; }
+.buyer .bh-outline:hover { background: white; color: #263238; }
+.buyer .bh-plain { color: #246729; margin-top: 6px; }
+.buyer .bh-plain:hover { text-decoration: underline; text-underline-offset: 4px; }
+.bh-hero .bh-plain { color: white; font-size: 14px; }
+.bh-actions .bh-plain { margin: 0; }
+.bh-routes { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 36px; }
+.bh-routes a { padding-inline: 30px; border-left: 1px solid #cfd8dc; border-radius: 0; }
+.bh-routes a:first-child { padding-left: 0; border: 0; }
+.bh-routes a:last-child { padding-right: 0; }
+.bh-routes strong { display: flex; justify-content: space-between; gap: 8px; font-size: 19px; line-height: 1.3; }
+.bh-routes strong::after { content: '→'; color: #2e7d32; }
+.bh-routes a:hover strong { color: #2e7d32; }
+.bh-routes span, .buyer .bh-note { display: block; font-weight: 400; color: #455a64; font-size: 14px; margin-top: 8px; }
+.bh-light { background: #f1f5f4; }
+.bh-split, .bh-review { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 94px); padding-block: clamp(48px, 6vw, 88px); }
+.bh-split img { width: 100%; object-fit: cover; aspect-ratio: 5/4; }
+.buyer dl { margin-block: 20px 12px; }
+.buyer dl div { display: grid; grid-template-columns: 40% 1fr; gap: 10px; font-size: 14px; padding-block: 12px; border-bottom: 1px solid #c1cfd3; border-radius: 0; }
+.buyer dd { font-weight: 600; }
+.bh-review { align-items: start; }
+.bh-gccm { grid-template-columns: 36% 1fr; padding-block: 48px; }
+.bh-gccm img { aspect-ratio: 3/2; }
+@media (max-width: 850px) {
+  .buyer .bh-wrap { width: min(600px, 100% - 40px); }
+  .bh-hero::before { background: linear-gradient(100deg, #101f23ee, #102324a8); }
+  .bh-routes, .bh-split, .bh-review { grid-template-columns: 1fr; }
+  .bh-routes { padding-block: 8px; }
+  .bh-routes a { border: 0; border-top: 1px solid #cfd8dc; padding: 19px 0; }
+  .bh-routes span { margin-top: 5px; }
+  .bh-split img { aspect-ratio: 16/9; }
+}
+@media (max-width: 540px) {
+  .buyer .bh-hero { padding-block: 38px 25px; }
+  .buyer h1 { font-size: clamp(34px, 9vw, 45px); max-width: 16ch; }
+  .buyer .bh-label { font-size: 11px; letter-spacing: .09em; }
+  .buyer .bh-intro { font-size: 16px; }
+  .bh-actions { gap: 10px; margin-top: 20px; flex-direction: column; align-items: stretch; }
+  .bh-hero .bh-plain { font-size: 13px; }
+  .bh-split, .bh-review { padding-block: 36px; gap: 22px; }
+}

@@ -32,12 +32,12 @@ function SubNav({ activeSection }: { activeSection: string }) {
   return (
     <div className="sticky top-16 z-40 bg-white border-b border-slate-rock-100 shadow-sm">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div className="flex overflow-x-auto gap-6 py-3">
+        <div className="flex overflow-x-auto gap-5">
           {subNavLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className={`text-sm font-medium whitespace-nowrap pb-1 border-b-2 transition-colors duration-150 ${
+              className={`text-sm font-medium whitespace-nowrap min-h-[48px] inline-flex items-center border-b-2 transition-colors duration-150 ${
                 activeSection === link.href
                   ? 'text-eco-forest-800 border-eco-forest-800'
                   : 'text-slate-rock-500 border-transparent hover:text-slate-rock-700'
@@ -86,21 +86,21 @@ export function ConcreteBlanketPageClient() {
 
   return (
     <>
-      <div className="bg-slate-rock-700 py-16 md:py-20">
+      <div className="bg-slate-rock-700 py-8 md:py-20">
         <div className="max-w-[1200px] mx-auto px-6 text-center">
           <p className="text-eco-forest-400 text-sm font-medium tracking-widest uppercase mb-3">
             GCCM
           </p>
-          <h1 className="text-4xl font-heading font-bold text-white">{cbPage.title}</h1>
+          <h1 className="text-[1.75rem] leading-tight sm:text-4xl font-heading font-bold text-white">{cbPage.title}</h1>
           <p className="text-slate-rock-200 mt-3 max-w-xl mx-auto">Geosynthetic cementitious composite mat for civil drainage, channel lining and surface erosion control · {cbPage.subtitle}</p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-5 md:mt-8">
             <a
               href="#download-datasheet"
               className="inline-flex items-center justify-center font-medium bg-eco-forest-800 text-white rounded-btn min-h-[48px] px-8 py-3 hover:bg-eco-forest-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-eco-forest"
             >
               Request data sheet
             </a>
-            <Button variant="secondary" href={cbEnquireHref} className="min-h-[48px] px-8 py-3 border-white text-white hover:bg-white hover:text-slate-rock-700">
+            <Button variant="secondary" href={cbEnquireHref} className="min-h-[48px] !px-3 sm:!px-8 py-3 !border-white !text-white hover:!bg-white hover:!text-slate-rock-700">
               Request a Concrete Blanket quote
             </Button>
           </div>

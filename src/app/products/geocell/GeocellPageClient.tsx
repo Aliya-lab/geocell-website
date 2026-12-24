@@ -17,12 +17,12 @@ function SubNav({ activeSection }: { activeSection: string }) {
   return (
     <div className="sticky top-16 z-40 bg-white border-b border-slate-rock-100 shadow-sm">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div className="flex overflow-x-auto gap-6 py-3 no-scrollbar">
+        <div className="flex overflow-x-auto gap-5">
           {subNavLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className={`text-sm font-medium whitespace-nowrap pb-1 border-b-2 transition-colors duration-150 ${
+              className={`text-sm font-medium whitespace-nowrap min-h-[48px] inline-flex items-center border-b-2 transition-colors duration-150 ${
                 activeSection === link.label
                   ? 'text-eco-forest-800 border-eco-forest-800'
                   : 'text-slate-rock-500 border-transparent hover:text-slate-rock-700'
@@ -81,15 +81,15 @@ export function GeocellPageClient() {
   return (
     <>
       {/* Page Banner */}
-      <div className="bg-slate-rock-700 py-16 md:py-20">
+      <div className="bg-slate-rock-700 py-8 md:py-20">
         <div className="max-w-[1200px] mx-auto px-6">
-          <h1 className="text-4xl font-heading font-bold text-white text-center">
+          <h1 className="text-[1.75rem] leading-tight sm:text-4xl font-heading font-bold text-white text-center">
             PCA Geocell for Ground Stabilization and Erosion Control
           </h1>
           <p className="text-slate-rock-200 text-center mt-3 max-w-xl mx-auto">
             Cellular confinement panels for road base stabilization, slope protection and channel lining. Compare material grades, panel geometry and procurement requirements.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-5 md:mt-7">
             <Button variant="primary" href="/contact?product=geocell" className="min-h-[48px]">
               Request a geocell quote
             </Button>
