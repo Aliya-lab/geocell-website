@@ -156,7 +156,24 @@ try {
     }
   }
   const bannerHeight = () => evaluate('document.querySelector(".bh-hero").getBoundingClientRect().height')
-  const bannerImage = (part) => until(()=>evaluate(`(()=>{const i=document.querySelector('.bh-hero > img, .bh-installation img');return i?.complete && i.naturalWidth>0 && i.getAttribute('src').includes(${JSON.stringify(part)})})()`),'banner image decoded '+part)
+  const bannerImage = (part) => until(()=>evaluate(`(()=>{const i=document.querySelector('.bh-hero > img');return i?.complete && i.naturalWidth>0 && i.getAttribute('src').includes(${JSON.stringify(part)})})()`),'banner image decoded '+part)
+  const bannerLayout = () => evaluate(`(()=>{
+    const hero = document.querySelector('.bh-hero')
+    const img = hero.querySelector(':scope > img')
+    const panel = hero.querySelector('.bh-slide[aria-hidden="false"]')
+    const heading = panel.querySelector('h1,h2')
+    const button = panel.querySelector('.bh-button')
+    const rect = el => { const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height] }
+    const style = el => getComputedStyle(el)
+    return {
+      hero:rect(hero), image:rect(img), titleOrigin:rect(heading).slice(0,2),
+      photo:[img.naturalWidth,img.naturalHeight,style(img).objectFit],
+      typography:[style(heading).fontFamily,style(heading).fontSize,style(heading).fontWeight,style(heading).lineHeight,style(heading).color],
+      action:[style(button).fontSize,style(button).backgroundColor,style(button).color],
+      overlay:getComputedStyle(hero,'::before').backgroundImage,
+      unobscured:style(img).opacity==='1' && style(img).filter==='none'
+    }
+  })()`)
   async function bannerState(selected,other) {
     assert.equal(await evaluate(`document.querySelector('button[aria-controls="bh-${selected}"]').getAttribute('aria-pressed')`),'true')
     assert.equal(await evaluate(`document.querySelector('#bh-${selected}').inert`),false)
@@ -173,6 +190,8 @@ try {
       await bannerImage('hero-bg.webp')
       await bannerState('geocell','gccm')
       const before = await bannerHeight()
+      const original = await bannerLayout()
+      assert.deepEqual(original.hero,original.image,'Geocell background fills hero')
       const selectGccm = 'button[aria-controls="bh-gccm"]'
       const selectGeo = 'button[aria-controls="bh-geocell"]'
       await tap(selectGccm,width,height,mobile)
@@ -180,19 +199,17 @@ try {
       await bannerState('gccm','geocell')
       assert.ok(Math.abs((await bannerHeight())-before)<=1,'GCCM selection must not change hero height')
       assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'GCCM banner horizontal overflow')
-      const placement = await evaluate(`(()=>{
-        const hero = document.querySelector('.bh-hero')
-        const img = hero.querySelector('.bh-installation img')
-        const r = img.getBoundingClientRect()
-        const copy = [...hero.querySelectorAll('.bh-switch button, #bh-gccm h2, #bh-gccm .bh-intro, #bh-gccm a')]
-        return {width:r.width,height:r.height,photo:[img.naturalWidth,img.naturalHeight,getComputedStyle(img).objectFit],uncovered:getComputedStyle(hero, '::before').content==='none'
-          && getComputedStyle(img).opacity==='1' && getComputedStyle(img).filter==='none'
-          && document.elementFromPoint(r.x+r.width/2, r.y+r.height/2)===img,
-          clear:copy.every(el=>{const c=el.getBoundingClientRect();return c.right<=r.left || c.top>=r.bottom || c.bottom<=r.top})}
-      })()`)
-      console.log('GCCM photograph',width,JSON.stringify(placement))
+      const placement = await bannerLayout()
+      console.log('GCCM full-width background',width,JSON.stringify(placement))
       assert.deepEqual(placement.photo,[1920,1080,'cover'])
-      assert.ok(placement.uncovered && placement.clear && placement.height>=148 && placement.width>=width*0.46)
+      assert.ok(placement.unobscured && placement.hero[2]>=width-1)
+      assert.deepEqual(placement.hero,placement.image,'GCCM background fills hero')
+      assert.deepEqual(placement.titleOrigin,original.titleOrigin,'Both headings have the same origin')
+      assert.deepEqual(placement.typography,original.typography,'Both headings use the same typography')
+      assert.deepEqual(placement.action,original.action,'Both quote buttons use the same styles')
+      assert.equal(placement.overlay,original.overlay,'Both banners share one overlay')
+      assert.match(placement.overlay,/linear-gradient/)
+      if(width>850) assert.match(placement.overlay,/rgba\(16, 35, 36, 0\)/,'Desktop right side fades to transparent')
       await hitTarget('#bh-gccm a[href="/products/concrete-blanket#specifications"]',width,height)
       await hitTarget('#bh-gccm a[href^="/contact?product=concrete-blanket"]',width,height)
       if(width===1440 && product==='gccm') {
@@ -215,7 +232,7 @@ try {
       const expected = product==='geocell'?'PCA Geocell':'Concrete Blanket (GCCM)'
       const application = product==='gccm'?'Channel Lining':''
       await until(()=>evaluate(`location.pathname==="/contact" && document.querySelector("#projectType")?.value===${JSON.stringify(expected)} && document.querySelector("#application")?.value===${JSON.stringify(application)}`),'banner quote prefill '+product)
-      console.log('PASS manual banner',width+'px',product,'images, actions, stable height and quote prefill')
+      console.log('PASS manual banner',width+'px',product,'full-width images, unified styles, actions, stable height and quote prefill')
     }
   }
   console.log('PASS: fourteen desktop/mobile banner journeys, keyboard focus and no automatic cycling')
