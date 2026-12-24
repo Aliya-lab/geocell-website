@@ -8,19 +8,25 @@ const bannerRoot = '/images/banners/'
 const phone = '(max-width: 540px)'
 
 function BannerPicture({ product, active, onLoad }: { product: Product; active: boolean; onLoad?: () => void }) {
-  const base = bannerRoot + product
+  const isChannel = product === 'gccm'
+  const base = bannerRoot + (isChannel ? 'gccm-channel' : 'geocell')
   return (
     <picture className={`bh-picture bh-picture-${product}${active ? ' bh-picture-active' : ''}`} aria-hidden={!active}>
       <source media={phone} type="image/avif" srcSet={`${base}-mobile-480.avif 480w, ${base}-mobile-800.avif 800w`} sizes="100vw" />
-      <source media={phone} type="image/webp" srcSet={base + '-mobile-fallback.webp'} />
-      <source type="image/avif" srcSet={`${base}-960.avif 960w, ${base}-1600.avif 1600w`} sizes="100vw" />
+      <source media={phone} type="image/webp" srcSet={base + (isChannel ? '-mobile.webp' : '-mobile-fallback.webp')} />
+      {isChannel ? (
+        // Use the original WebP on wide or high-density displays to retain fabric detail.
+        <source media="(max-width: 1200px) and (max-resolution: 1dppx)" type="image/avif" srcSet={base + '-1200.avif'} />
+      ) : (
+        <source type="image/avif" srcSet={`${base}-960.avif 960w, ${base}-1600.avif 1600w`} sizes="100vw" />
+      )}
       {/* The static export serves pre-compressed assets without an image optimization server. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={base + '-fallback.webp'}
+        src={base + (isChannel ? '-1920.webp' : '-fallback.webp')}
         alt={product === 'gccm' ? 'Crew installing Concrete Blanket along a drainage channel on a vegetated slope' : ''}
-        width={1200}
-        height={product === 'gccm' ? 678 : 675}
+        width={isChannel ? 1920 : 1200}
+        height={isChannel ? 1084 : 675}
         loading="eager"
         decoding="async"
         fetchPriority={active ? 'high' : 'low'}

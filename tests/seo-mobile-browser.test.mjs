@@ -205,7 +205,11 @@ try {
       // Chromium may reuse a larger cached candidate during viewport changes.
       // Exact sizes and transfer budgets are asserted separately with cache disabled.
       const allowed = width<=540?['mobile-480','mobile-800']:width<=960?['960','1600']:['1600']
-      assert.ok(allowed.some(candidate=>placement.source==='/images/banners/gccm-'+candidate+'.avif'))
+      const channel = width<=540?['mobile-480.avif','mobile-800.avif']:width<=1200?['1200.avif']:['1920.webp']
+      assert.ok(channel.some(file=>placement.source==='/images/banners/gccm-channel-'+file))
+      const aspect=width<=540?3/4:1920/1084
+      assert.ok(Math.abs(placement.photo[0]/placement.photo[1]-aspect)<0.005,'Preserve channel photo proportions')
+      if(width>1200) assert.deepEqual(placement.photo,[1920,1084,'cover'],'Full original resolution')
       assert.ok(allowed.some(candidate=>original.source==='/images/banners/geocell-'+candidate+'.avif'))
       assert.ok(placement.unobscured && Math.abs(placement.hero[2]-placement.viewport)<=1)
       assert.deepEqual(placement.hero,placement.image,'GCCM background fills hero')
@@ -245,7 +249,12 @@ try {
   // Measure cold responsive requests, background warm-up order and repeat-switch reuse.
   await cdp('Network.enable')
   await cdp('Network.setCacheDisabled',{cacheDisabled:true})
-  for (const [width,height,dpr,candidate,maxBytes] of [[390,844,2,'mobile-800',110000],[1440,900,1,'1600',200000]]) {
+  for (const [width,height,dpr,candidate,channelFile,channelLimit] of [
+    [390,844,2,'mobile-800','mobile-800.avif',125000],
+    [768,1024,1,'960','1200.avif',200000],
+    [1440,900,1,'1600','1920.webp',600000],
+    [1551,960,2,'1600','1920.webp',600000],
+  ]) {
     const mobile=width<1024
     await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:dpr,mobile})
     await cdp('Emulation.setTouchEmulationEnabled',{enabled:mobile})
@@ -262,7 +271,9 @@ try {
     assert.equal(downloads.entries.length,2,'Only selected format/size per product requested')
     for(const name of ['geocell','gccm']) {
       const asset=downloads.entries.find(x=>x.path.includes('/'+name+'-'))
-      assert.equal(asset.path,'/images/banners/'+name+'-'+candidate+'.avif')
+      const file=name==='gccm'?'gccm-channel-'+channelFile:'geocell-'+candidate+'.avif'
+      const maxBytes=name==='gccm'?channelLimit:(width<=540?110000:200000)
+      assert.equal(asset.path,'/images/banners/'+file)
       assert.ok(asset.bytes>0&&asset.bytes<=maxBytes,'Compressed asset byte budget')
     }
     assert.ok(downloads.secondaryStart>=downloads.primaryEnd-1,'Secondary transfer starts after primary finishes')
@@ -273,7 +284,7 @@ try {
     assert.equal(await evaluate('performance.getEntriesByType("resource").filter(e=>e.name.includes("/images/banners/")).length'),2,'No repeated banner download when switching')
   }
   await cdp('Network.setCacheDisabled',{cacheDisabled:false})
-  console.log('PASS: responsive AVIF, cold byte budgets, post-primary warmup and cached switching')
+  console.log('PASS: responsive AVIF/WebP, cold byte budgets, post-primary warmup and cached switching')
 
 
   for(const width of [360,390,430]) {
