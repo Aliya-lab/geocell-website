@@ -75,6 +75,8 @@ try {
   const products=[
     {slug:'geocell',heading:'PCA Geocell for Ground Stabilization',product:'PCA Geocell',application:'Road Subgrade',query:'product=geocell&application=Road+Subgrade'},
     {slug:'concrete-blanket',heading:'Concrete Blanket',product:'Concrete Blanket (GCCM)',application:'Channel Lining',query:'product=concrete-blanket&application=Channel+Lining'},
+    {slug:'geocell/road-base',heading:'Geocell for Road Base and Access Roads',product:'PCA Geocell',application:'Road Subgrade',query:'product=geocell&application=Road+Subgrade'},
+    {slug:'concrete-blanket/channel-lining',heading:'GCCM for Channel and Ditch Lining',product:'Concrete Blanket (GCCM)',application:'Channel Lining',query:'product=concrete-blanket&application=Channel+Lining'},
   ]
   for(const width of [360,390,430]) {
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true})
@@ -109,7 +111,7 @@ try {
       console.log('PASS',width+'px',item.slug,JSON.stringify({layout,selected,tapHeight:rect.height}))
     }
   }
-  console.log('PASS: six actual Chromium mobile viewport and quote prefill checks; no form submitted')
+  console.log('PASS: twelve actual Chromium mobile viewport and quote prefill checks; no form submitted')
 } finally {
   socket?.close()
   chrome.kill('SIGTERM')

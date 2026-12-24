@@ -7,6 +7,10 @@ const products = [
   { path: '/products/geocell', title: 'PCA Geocell Supplier for Road Stabilization', heading: /PCA Geocell for Ground Stabilization/, terms: [/cellular confinement system/i, /road base stabilization/i, /project designer/i], intent: '/contact?product=geocell&application=Road+Subgrade' },
   { path: '/products/concrete-blanket', title: 'GCCM Concrete Blanket for Channel Lining', heading: /Concrete Blanket.*standard uncoated GCCM/, terms: [/geosynthetic cementitious composite mat/i, /channel lining/i, /not a removable concrete curing or insulation blanket/i, /has no membrane/i], intent: '/contact?product=concrete-blanket&application=Channel+Lining' },
 ]
+const guides = [
+  { path: '/products/geocell/road-base', parent: '/products/geocell', title: 'Geocell for Road Base and Access Roads', heading: /Geocell for Road Base and Access Roads/, terms: [/Road geocell RFQ checklist/i, /destination ZIP code/i, /No project-specific design/i], intent: '/contact?product=geocell&application=Road+Subgrade' },
+  { path: '/products/concrete-blanket/channel-lining', parent: '/products/concrete-blanket', title: 'GCCM Channel and Ditch Lining Procurement Guide', heading: /GCCM for Channel and Ditch Lining/, terms: [/Channel lining RFQ checklist/i, /standard product has no membrane/i, /state and postcode/i], intent: '/contact?product=concrete-blanket&application=Channel+Lining' },
+]
 function html(path) {
   return readFileSync(path === '/' ? 'out/index.html' : 'out' + path + '.html', 'utf8')
 }
@@ -23,7 +27,7 @@ function tags(markup, tag) {
 function hrefs(markup) {
   return tags(withoutScripts(markup), 'a').map(tag => attr(tag, 'href')).filter(Boolean)
 }
-for (const product of products) {
+for (const product of [...products, ...guides]) {
   test(product.path + ' contains a single canonical, title, H1 and search-relevant visible content', () => {
     const raw = html(product.path)
     const markup = withoutScripts(raw)
@@ -43,7 +47,8 @@ for (const product of products) {
     assert.match(headings[0][1], product.heading)
     for (const term of product.terms) assert.match(markup, term)
     assert.ok(hrefs(raw).includes(product.intent), 'application-specific contact link')
-    assert.ok(hrefs(raw).includes('/products'), 'breadcrumb parent link')
+    assert.ok(hrefs(raw).includes('/products'), 'breadcrumb products link')
+    if (product.parent) assert.ok(hrefs(raw).includes(product.parent), 'application guide parent link')
     const breadcrumbs = [...raw.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
       .map(m => JSON.parse(m[1])).filter(x => x['@type'] === 'BreadcrumbList')
     assert.equal(breadcrumbs.length, 1)
@@ -60,6 +65,13 @@ test('all three navigation/entry pages link to both canonical products in static
   }
 })
 
+test('both application guides have direct crawlable links from their parent and application directory', () => {
+  for (const guide of guides) {
+    assert.ok(hrefs(html(guide.parent)).includes(guide.path), guide.parent + ' must link to ' + guide.path)
+    assert.ok(hrefs(html('/cases')).includes(guide.path), 'applications directory must link to ' + guide.path)
+  }
+})
+
 test('robots and sitemap retain indexable canonical product entries and exclude retired PDFs', () => {
   const robots = readFileSync('out/robots.txt', 'utf8')
   assert.match(robots, /User-Agent:\s*\*/i)
@@ -68,7 +80,7 @@ test('robots and sitemap retain indexable canonical product entries and exclude 
   const sitemap = readFileSync('out/sitemap.xml', 'utf8')
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(m => m[1])
   assert.equal(new Set(urls).size, urls.length)
-  assert.equal(urls.length, 9)
-  for (const product of products) assert.ok(urls.includes(base + product.path))
+  assert.equal(urls.length, 11)
+  for (const product of [...products, ...guides]) assert.ok(urls.includes(base + product.path))
   assert.ok(urls.every(url => url.startsWith(base) && !/\.pdf|[?#]|vercel\.app/i.test(url)))
 })
