@@ -3,6 +3,7 @@ import test from 'node:test'
 import { getInquiryContext, inquiryMessageHelp } from '../src/lib/inquiryContext.ts'
 
 test('application-specific links preselect only an allowlisted product and application', () => {
+  assert.deepEqual(getInquiryContext('?product=geocell&application=Slope+Protection'), { projectType: 'PCA Geocell', application: 'Slope Protection' })
   assert.deepEqual(getInquiryContext('?product=geocell&application=Road+Subgrade'), { projectType: 'PCA Geocell', application: 'Road Subgrade' })
   assert.deepEqual(getInquiryContext('?product=concrete-blanket&application=Channel+Lining'), { projectType: 'Concrete Blanket (GCCM)', application: 'Channel Lining' })
   assert.deepEqual(getInquiryContext('?product=concrete-blanket&application=Road+Subgrade'), { projectType: 'Concrete Blanket (GCCM)' })

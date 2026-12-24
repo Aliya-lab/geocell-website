@@ -4,10 +4,12 @@ import { readFileSync } from 'node:fs'
 
 const base = 'https://www.sylvageo.com'
 const products = [
-  { path: '/products/geocell', title: 'PCA Geocell Supplier for Road Stabilization', heading: /PCA Geocell for Ground Stabilization/, terms: [/cellular confinement system/i, /road base stabilization/i, /project designer/i], intent: '/contact?product=geocell&application=Road+Subgrade' },
-  { path: '/products/concrete-blanket', title: 'GCCM Concrete Blanket for Channel Lining', heading: /Concrete Blanket.*standard uncoated GCCM/, terms: [/geosynthetic cementitious composite mat/i, /channel lining/i, /not a removable concrete curing or insulation blanket/i, /has no membrane/i], intent: '/contact?product=concrete-blanket&application=Channel+Lining' },
+  { path: '/products/geocell', title: 'Geocell Supplier – PCA Cellular Confinement', heading: /PCA Geocell for Ground Stabilization/, terms: [/cellular confinement system/i, /road base stabilization/i, /project designer/i], intent: '/contact?product=geocell&application=Road+Subgrade' },
+  { path: '/products/concrete-blanket', title: 'GCCM Concrete Blanket Supplier for Civil Drainage', heading: /Concrete Blanket.*standard uncoated GCCM/, terms: [/geosynthetic cementitious composite mat/i, /channel lining/i, /not a removable concrete curing or insulation blanket/i, /has no membrane/i], intent: '/contact?product=concrete-blanket&application=Channel+Lining' },
 ]
 const guides = [
+  { path: '/products/geocell/slope-protection', parent: '/products/geocell', title: 'Geocell Erosion Control and Slope Protection', heading: /Geocell Erosion Control and Slope Protection/, terms: [/surface erosion control/i, /Net slope-face coverage/i, /No maximum slope angle/i], intent: '/contact?product=geocell&application=Slope+Protection' },
+  { path: '/products/geocell/specifications', parent: '/products/geocell', title: 'Geocell Specifications and Technical Submittals', heading: /Geocell Specifications and Technical Submittals/, terms: [/Reference dimensional tolerances/i, /±2.5%/, /ISO 13426-1 Method B/i, /not confirmed contractual tolerances/i], intent: '/contact?product=geocell&intent=documents' },
   { path: '/products/geocell/road-base', parent: '/products/geocell', title: 'Geocell for Road Base and Access Roads', heading: /Geocell for Road Base and Access Roads/, terms: [/Road geocell RFQ checklist/i, /destination ZIP code/i, /No project-specific design/i], intent: '/contact?product=geocell&application=Road+Subgrade' },
   { path: '/products/concrete-blanket/channel-lining', parent: '/products/concrete-blanket', title: 'GCCM Channel and Ditch Lining Procurement Guide', heading: /GCCM for Channel and Ditch Lining/, terms: [/Channel lining RFQ checklist/i, /standard product has no membrane/i, /state and postcode/i], intent: '/contact?product=concrete-blanket&application=Channel+Lining' },
 ]
@@ -65,7 +67,7 @@ test('all three navigation/entry pages link to both canonical products in static
   }
 })
 
-test('both application guides have direct crawlable links from their parent and application directory', () => {
+test('all guides have direct crawlable links from their parent and application directory', () => {
   for (const guide of guides) {
     assert.ok(hrefs(html(guide.parent)).includes(guide.path), guide.parent + ' must link to ' + guide.path)
     assert.ok(hrefs(html('/cases')).includes(guide.path), 'applications directory must link to ' + guide.path)
@@ -80,7 +82,22 @@ test('robots and sitemap retain indexable canonical product entries and exclude 
   const sitemap = readFileSync('out/sitemap.xml', 'utf8')
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(m => m[1])
   assert.equal(new Set(urls).size, urls.length)
-  assert.equal(urls.length, 11)
+  assert.equal(urls.length, 13)
   for (const product of [...products, ...guides]) assert.ok(urls.includes(base + product.path))
   assert.ok(urls.every(url => url.startsWith(base) && !/\.pdf|[?#]|vercel\.app/i.test(url)))
+})
+
+test('S10B product and guide content preserves scope and does not restore retired PDFs', () => {
+  const slope = withoutScripts(html('/products/geocell/slope-protection'))
+  const specs = withoutScripts(html('/products/geocell/specifications'))
+  const channel = withoutScripts(html('/products/concrete-blanket/channel-lining'))
+  assert.match(slope, /not a substitute for a geotechnical stability assessment/)
+  assert.match(specs, /material currently described on this website is PCA/)
+  assert.match(channel, /standard product has no membrane/)
+  assert.match(channel, /not a recommended allowance/)
+  assert.ok(hrefs(html('/support')).includes('/products/geocell/specifications'))
+  assert.ok(hrefs(html('/support')).includes('/products/geocell/slope-protection'))
+  for (const path of ['/products/geocell', '/products/geocell/slope-protection', '/products/geocell/specifications']) {
+    assert.ok(!hrefs(html(path)).some(href => href.startsWith('/downloads/') && href.endsWith('.pdf')))
+  }
 })

@@ -92,7 +92,7 @@ export function ConcreteBlanketPageClient() {
             GCCM
           </p>
           <h1 className="text-4xl font-heading font-bold text-white">{cbPage.title}</h1>
-          <p className="text-slate-rock-200 mt-3 max-w-xl mx-auto">For civil drainage, channel lining and surface erosion control · {cbPage.subtitle}</p>
+          <p className="text-slate-rock-200 mt-3 max-w-xl mx-auto">Geosynthetic cementitious composite mat for civil drainage, channel lining and surface erosion control · {cbPage.subtitle}</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
             <a
               href="#download-datasheet"
@@ -151,7 +151,7 @@ export function ConcreteBlanketPageClient() {
 
           <div className="mt-8 border border-slate-rock-100 bg-pearl-grey rounded-card p-5 md:p-6">
             <h3 className="font-heading font-semibold text-lg text-slate-rock-700">Preparing a channel lining or erosion-control inquiry</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-rock-600">For a quotation, share the application, estimated coverage area, specified thickness and roll size (if known), delivery destination and required date. Identify any separate membrane, fixing or documentation requirements from the project specification. For Australian projects, include the state or postcode and any site access or roll-handling constraints.</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-rock-600">For a quotation, share the application, measured lining area, specified thickness and roll size (if known), delivery destination and required date. Identify any separate membrane, fixing or documentation requirements. For Australian civil drainage projects, include the state or postcode and any remote site access or roll-handling constraints. The channel and ditch lining guide explains how to compare supplied roll quantities and quote scope.</p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-1 mt-3">
               <a href="/contact?product=concrete-blanket&amp;application=Channel+Lining" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Discuss a GCCM channel lining inquiry</a>
               <a href={cbEnquireHref} className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Request a Concrete Blanket quote</a>

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { ConcreteBlanketPageClient } from './ConcreteBlanketPageClient'
-const title = 'GCCM Concrete Blanket for Channel Lining'
+const title = 'GCCM Concrete Blanket Supplier for Civil Drainage'
 
 const description =
-  'Standard uncoated Concrete Blanket (GCCM) in 6, 10 and 15 mm for civil drainage, channel lining and erosion control. Review specifications and request a project quote.'
+  'Source standard uncoated geosynthetic cementitious composite mat (GCCM) in 6, 10 and 15 mm for channel and ditch lining. Compare specifications and request a quote.'
 
 export const metadata: Metadata = {
   title,
