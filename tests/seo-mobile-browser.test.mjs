@@ -83,7 +83,7 @@ try {
       const path='/products/'+item.slug
       const check = await fetch(origin+path)
       assert.equal(check.status,200,'static server route '+path)
-      assert.match(await check.text(),/<h1\\b/i,'actual static HTML '+path)
+      assert.ok((await check.text()).includes('<h1 '),'actual static HTML '+path)
       const navigation=await cdp('Page.navigate',{url:origin+path})
       assert.ok(!navigation.errorText,'navigation: '+navigation.errorText)
       try {
