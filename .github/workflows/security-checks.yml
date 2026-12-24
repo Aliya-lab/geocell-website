@@ -28,4 +28,5 @@ jobs:
           VERCEL_ENV: preview
           NEXT_TELEMETRY_DISABLED: '1'
       - run: node --test tests/seo-static-output.test.mjs
+      - run: node tests/seo-mobile-browser.test.mjs
       - run: npm run typecheck
