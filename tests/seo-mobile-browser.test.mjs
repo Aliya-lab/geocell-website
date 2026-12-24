@@ -15,7 +15,10 @@ const server = createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
     let file = resolve(out, '.' + pathname)
     if (file !== out && !file.startsWith(out + sep)) { res.writeHead(403).end(); return }
-    if (existsSync(file) && statSync(file).isDirectory()) file = join(file,'index.html')
+    // Next export can emit both route.html and a same-name folder with segment data.
+    // Serve the clean HTML URL first; do not substitute a missing folder index.
+    if (!extname(file) && existsSync(file+'.html')) file += '.html'
+    else if (existsSync(file) && statSync(file).isDirectory()) file = join(file,'index.html')
     if (!existsSync(file) && !extname(file)) file += '.html'
     if (!existsSync(file) || !statSync(file).isFile()) { res.writeHead(404).end(); return }
     res.writeHead(200, {'Content-Type':mime[extname(file)] || 'application/octet-stream'})
@@ -78,8 +81,17 @@ try {
     await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1})
     for(const item of products) {
       const path='/products/'+item.slug
-      await cdp('Page.navigate',{url:origin+path})
-      await until(()=>evaluate('location.pathname === '+JSON.stringify(path)+' && document.readyState === "complete" && !!document.querySelector("h1")'), 'product loaded '+path)
+      const check = await fetch(origin+path)
+      assert.equal(check.status,200,'static server route '+path)
+      assert.match(await check.text(),/<h1\\b/i,'actual static HTML '+path)
+      const navigation=await cdp('Page.navigate',{url:origin+path})
+      assert.ok(!navigation.errorText,'navigation: '+navigation.errorText)
+      try {
+        await until(()=>evaluate('location.pathname === '+JSON.stringify(path)+' && document.readyState !== "loading" && !!document.querySelector("h1")'), 'product loaded '+path)
+      } catch (error) {
+        console.error('Page state',await evaluate('({path:location.pathname,title:document.title,ready:document.readyState,body:document.body?.innerText.slice(0,160)})'))
+        throw error
+      }
       await evaluate('document.fonts.ready.then(()=>true)')
       const layout=await evaluate('(()=>{const h=document.querySelector("h1");return {viewport:innerWidth,document:document.documentElement.scrollWidth,h1:h.innerText,h1width:h.getBoundingClientRect().width,headingOverflow:h.scrollWidth>h.clientWidth+1}})()')
       assert.equal(layout.viewport,width)
