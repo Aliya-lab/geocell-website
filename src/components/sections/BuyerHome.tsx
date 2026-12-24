@@ -1,21 +1,10 @@
 import Image from 'next/image'
+import { BuyerHero } from './BuyerHero'
 
 export function BuyerHome() {
   return (
     <div className="buyer">
-      <section className="bh-hero">
-        <Image src="/images/hero-bg.webp" alt="" width={1920} height={1080} priority />
-        <div className="bh-wrap">
-          <p className="bh-label">Cellular confinement systems</p>
-          <h1>PCA Geocell for roads and slopes</h1>
-          <p className="bh-intro">Compare panel sizes and material grades for road base stabilization, access roads and slope protection.</p>
-          <div className="bh-actions">
-            <a className="bh-button" href="/contact?product=geocell">Request a geocell quote</a>
-            <a className="bh-button bh-outline" href="/products/geocell/specifications">View specifications</a>
-          </div>
-          <a className="bh-plain" href="/products/concrete-blanket">Concrete Blanket (GCCM) for drainage <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
+      <BuyerHero />
 
       <nav id="cases" aria-label="Geocell project guides" className="bh-wrap bh-routes">
         <a href="/products/geocell/road-base">

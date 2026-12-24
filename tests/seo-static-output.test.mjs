@@ -101,3 +101,17 @@ test('S10B product and guide content preserves scope and does not restore retire
     assert.ok(!hrefs(html(path)).some(href => href.startsWith('/downloads/') && href.endsWith('.pdf')))
   }
 })
+
+test('homepage keeps the Geocell H1, default banner, and crawlable product-specific CTAs', () => {
+  const markup = withoutScripts(html('/'))
+  assert.equal(tags(markup, 'h1').length, 1)
+  assert.match(markup, /<h1[^>]*>PCA Geocell for roads and slopes<\/h1>/)
+  assert.match(markup, /<h2[^>]*>Concrete Blanket \(GCCM\) for civil drainage<\/h2>/)
+  const buttons = tags(markup, 'button')
+  assert.ok(buttons.some(t => attr(t, 'aria-controls') === 'bh-geocell' && attr(t, 'aria-pressed') === 'true'))
+  assert.ok(buttons.some(t => attr(t, 'aria-controls') === 'bh-gccm' && attr(t, 'aria-pressed') === 'false'))
+  for (const target of ['/contact?product=geocell', '/products/geocell/specifications', '/contact?product=concrete-blanket&application=Channel+Lining', '/products/concrete-blanket#specifications']) {
+    assert.ok(hrefs(markup).includes(target), target)
+  }
+  assert.match(markup, /Application illustration/)
+})

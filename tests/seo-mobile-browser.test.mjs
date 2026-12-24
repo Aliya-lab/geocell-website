@@ -94,8 +94,8 @@ try {
       const first = await evaluate(`(()=>{
         const panel = document.querySelector('${notice}')
         const area = document.querySelector('main')
-        const selector = ${JSON.stringify(slug ? 'a[href^="/contact?"],a[href="#downloads"],a[href="#download-datasheet"],a[href="#specifications"]' : '.bh-hero a')}
-        const links = [...area.querySelectorAll(selector)].slice(0,3)
+        const selector = ${JSON.stringify(slug ? 'a[href^="/contact?"],a[href="#downloads"],a[href="#download-datasheet"],a[href="#specifications"]' : '.bh-switch button, .bh-slide[aria-hidden="false"] a')}
+        const links = [...area.querySelectorAll(selector)].slice(0,${slug ? 3 : 4})
         const targets = links.map(a=>{
           const r = a.getBoundingClientRect()
           const hit = document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)
@@ -106,7 +106,7 @@ try {
       console.log('First visit', width,path, JSON.stringify(first))
       assert.equal(first.scroll,0)
       assert.ok(first.width<=width+1 && first.noticeBottom<=first.mainTop)
-      assert.equal(first.targets.length,3)
+      assert.equal(first.targets.length, slug ? 3 : 4)
       assert.ok(first.targets.every(t=>t[2]), 'unobstructed first-screen actions '+path+' '+width)
       if (mobile) {
         await until(()=>evaluate(`(()=>{const menu=document.querySelector('dialog[aria-label="Main navigation"]');if(!menu.open)document.querySelector('button[aria-label="Open menu"]').click();return menu.open})()`),'open mobile menu')
@@ -133,6 +133,80 @@ try {
     }
   }
   console.log('PASS first view, product-aware menus, quote prefill and consent controls')
+
+  // Exercise native pointer/touch and keyboard input for the two product banners.
+  async function hitTarget(selector, width, height) {
+    const rect = await evaluate(`(()=>{
+      const el=document.querySelector(${JSON.stringify(selector)});
+      if(!el)return null;
+      const r=el.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
+      return {x,y,left:r.left,right:r.right,bottom:r.bottom,height:r.height,hit:el.contains(document.elementFromPoint(x,y))}
+    })()`)
+    assert.ok(rect && rect.hit && rect.height>=44 && rect.left>=-1 && rect.right<=width+1 && rect.bottom<=height+1, selector+' visible target '+JSON.stringify(rect))
+    return rect
+  }
+  async function tap(selector,width,height,mobile) {
+    const {x,y} = await hitTarget(selector,width,height)
+    if(mobile) {
+      await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
+      await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+    } else {
+      await cdp('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,x,y})
+      await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,x,y})
+    }
+  }
+  const bannerHeight = () => evaluate('document.querySelector(".bh-hero").getBoundingClientRect().height')
+  const bannerImage = (part) => until(()=>evaluate(`(()=>{const i=document.querySelector('.bh-hero > img');return i?.complete && i.naturalWidth>0 && i.getAttribute('src').includes(${JSON.stringify(part)})})()`),'banner image decoded '+part)
+  async function bannerState(selected,other) {
+    assert.equal(await evaluate(`document.querySelector('button[aria-controls="bh-${selected}"]').getAttribute('aria-pressed')`),'true')
+    assert.equal(await evaluate(`document.querySelector('#bh-${selected}').inert`),false)
+    assert.equal(await evaluate(`document.querySelector('#bh-${other}').inert && getComputedStyle(document.querySelector('#bh-${other}')).visibility==='hidden'`),true)
+  }
+  for (const [width,height] of [[360,800],[390,844],[430,932],[1440,900]]) {
+    const mobile = width < 1024
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile})
+    await cdp('Emulation.setTouchEmulationEnabled',{enabled:mobile})
+    for (const product of ['geocell','gccm']) {
+      await cdp('Page.navigate',{url:origin+'/'})
+      await until(()=>evaluate('location.pathname === "/" && document.readyState==="complete" && !!document.querySelector(".bh-switch")'),'hero loaded')
+      await evaluate('document.fonts.ready.then(()=>true)')
+      await bannerImage('hero-bg.webp')
+      await bannerState('geocell','gccm')
+      const before = await bannerHeight()
+      const selectGccm = 'button[aria-controls="bh-gccm"]'
+      const selectGeo = 'button[aria-controls="bh-geocell"]'
+      await tap(selectGccm,width,height,mobile)
+      await bannerImage('channel-lining-3.jpg')
+      await bannerState('gccm','geocell')
+      assert.ok(Math.abs((await bannerHeight())-before)<=1,'GCCM selection must not change hero height')
+      assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'GCCM banner horizontal overflow')
+      await hitTarget('#bh-gccm a[href="/products/concrete-blanket#specifications"]',width,height)
+      await hitTarget('#bh-gccm a[href^="/contact?product=concrete-blanket"]',width,height)
+      if(!mobile && product==='gccm') {
+        // Keyboard navigation advances from the switch to GCCM quote only.
+        await evaluate(`document.querySelector('${selectGccm}').focus()`)
+        await cdp('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9})
+        await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9})
+        assert.equal(await evaluate('document.activeElement.getAttribute("href")'),'/contact?product=concrete-blanket&application=Channel+Lining')
+        await pause(6500)
+        await bannerState('gccm','geocell')
+      }
+      if(product==='geocell') {
+        await tap(selectGeo,width,height,mobile)
+        await bannerImage('hero-bg.webp')
+        await bannerState('geocell','gccm')
+        assert.ok(Math.abs((await bannerHeight())-before)<=1,'returning to Geocell must not change hero height')
+        await hitTarget('#bh-geocell a[href="/products/geocell/specifications"]',width,height)
+      }
+      await tap('#bh-'+product+' a[href^="/contact?"]',width,height,mobile)
+      const expected = product==='geocell'?'PCA Geocell':'Concrete Blanket (GCCM)'
+      const application = product==='gccm'?'Channel Lining':''
+      await until(()=>evaluate(`location.pathname==="/contact" && document.querySelector("#projectType")?.value===${JSON.stringify(expected)} && document.querySelector("#application")?.value===${JSON.stringify(application)}`),'banner quote prefill '+product)
+      console.log('PASS manual banner',width+'px',product,'images, actions, stable height and quote prefill')
+    }
+  }
+  console.log('PASS: eight desktop/mobile banner journeys, keyboard focus and no automatic cycling')
+
   for(const width of [360,390,430]) {
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true})
     await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1})
