@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os'
 
 const out = resolve('out')
 assert.ok(existsSync(join(out, 'index.html')), 'Build the static export first')
-const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.txt':'text/plain','.woff2':'font/woff2','.woff':'font/woff','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'}
+const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.txt':'text/plain','.woff2':'font/woff2','.woff':'font/woff','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.ico':'image/x-icon'}
 const server = createServer((req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
@@ -156,10 +156,10 @@ try {
     }
   }
   const bannerHeight = () => evaluate('document.querySelector(".bh-hero").getBoundingClientRect().height')
-  const bannerImage = (part) => until(()=>evaluate(`(()=>{const i=document.querySelector('.bh-hero > img');return i?.complete && i.naturalWidth>0 && i.getAttribute('src').includes(${JSON.stringify(part)})})()`),'banner image decoded '+part)
+  const bannerImage = (part) => until(()=>evaluate(`(()=>{const i=document.querySelector('.bh-picture-active img');return i?.complete && i.naturalWidth>0 && i.currentSrc.includes(${JSON.stringify(part)})})()`),'banner image decoded '+part)
   const bannerLayout = () => evaluate(`(()=>{
     const hero = document.querySelector('.bh-hero')
-    const img = hero.querySelector(':scope > img')
+    const img = hero.querySelector('.bh-picture-active img')
     const panel = hero.querySelector('.bh-slide[aria-hidden="false"]')
     const heading = panel.querySelector('h1,h2')
     const button = panel.querySelector('.bh-button')
@@ -167,7 +167,7 @@ try {
     const style = el => getComputedStyle(el)
     return {
       viewport:document.documentElement.clientWidth, hero:rect(hero), image:rect(img), titleOrigin:rect(heading).slice(0,2),
-      photo:[img.naturalWidth,img.naturalHeight,style(img).objectFit],
+      photo:[img.naturalWidth,img.naturalHeight,style(img).objectFit], source:new URL(img.currentSrc).pathname,
       typography:[style(heading).fontFamily,style(heading).fontSize,style(heading).fontWeight,style(heading).lineHeight,style(heading).color],
       action:[style(button).fontSize,style(button).backgroundColor,style(button).color],
       overlay:getComputedStyle(hero,'::before').backgroundImage,
@@ -187,7 +187,7 @@ try {
       await cdp('Page.navigate',{url:origin+'/'})
       await until(()=>evaluate('location.pathname === "/" && document.readyState==="complete" && !!document.querySelector(".bh-switch")'),'hero loaded')
       await evaluate('document.fonts.ready.then(()=>true)')
-      await bannerImage('hero-bg.webp')
+      await bannerImage('/images/banners/geocell-')
       await bannerState('geocell','gccm')
       const before = await bannerHeight()
       const original = await bannerLayout()
@@ -195,13 +195,16 @@ try {
       const selectGccm = 'button[aria-controls="bh-gccm"]'
       const selectGeo = 'button[aria-controls="bh-geocell"]'
       await tap(selectGccm,width,height,mobile)
-      await bannerImage('/images/concrete-blanket/ditch.webp')
+      await bannerImage('/images/banners/gccm-')
       await bannerState('gccm','geocell')
       assert.ok(Math.abs((await bannerHeight())-before)<=1,'GCCM selection must not change hero height')
       assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'GCCM banner horizontal overflow')
       const placement = await bannerLayout()
       console.log('GCCM full-width background',width,JSON.stringify(placement))
-      assert.deepEqual(placement.photo,[1920,1080,'cover'])
+      assert.ok(placement.photo[0]>0 && placement.photo[1]>0 && placement.photo[2]==='cover')
+      const candidate = width<=540?'mobile-480':width<=960?'960':'1600'
+      assert.equal(placement.source,'/images/banners/gccm-'+candidate+'.avif')
+      assert.equal(original.source,'/images/banners/geocell-'+candidate+'.avif')
       assert.ok(placement.unobscured && Math.abs(placement.hero[2]-placement.viewport)<=1)
       assert.deepEqual(placement.hero,placement.image,'GCCM background fills hero')
       assert.deepEqual(placement.titleOrigin,original.titleOrigin,'Both headings have the same origin')
@@ -223,7 +226,7 @@ try {
       }
       if(product==='geocell') {
         await tap(selectGeo,width,height,mobile)
-        await bannerImage('hero-bg.webp')
+        await bannerImage('/images/banners/geocell-')
         await bannerState('geocell','gccm')
         assert.ok(Math.abs((await bannerHeight())-before)<=1,'returning to Geocell must not change hero height')
         await hitTarget('#bh-geocell a[href="/products/geocell/specifications"]',width,height)
@@ -236,6 +239,40 @@ try {
     }
   }
   console.log('PASS: fourteen desktop/mobile banner journeys, keyboard focus and no automatic cycling')
+
+  // Measure cold responsive requests, background warm-up order and repeat-switch reuse.
+  await cdp('Network.enable')
+  await cdp('Network.setCacheDisabled',{cacheDisabled:true})
+  for (const [width,height,dpr,candidate,maxBytes] of [[390,844,2,'mobile-800',110000],[1440,900,1,'1600',200000]]) {
+    const mobile=width<1024
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:dpr,mobile})
+    await cdp('Emulation.setTouchEmulationEnabled',{enabled:mobile})
+    await cdp('Page.navigate',{url:origin+'/'})
+    await until(()=>evaluate('location.pathname==="/" && document.readyState==="complete" && !!document.querySelector(".bh-picture-active")'),'speed check homepage')
+    await bannerImage('/images/banners/geocell-')
+    const downloads=await until(()=>evaluate(`(()=>{
+      const all=performance.getEntriesByType('resource').filter(e=>e.name.includes('/images/banners/'))
+      const a=all.find(e=>e.name.includes('/geocell-')),b=all.find(e=>e.name.includes('/gccm-'))
+      const ready=document.querySelector('.bh-picture-gccm img')
+      return a&&b&&ready?.complete&&ready.naturalWidth>0?{entries:all.map(e=>({path:new URL(e.name).pathname,bytes:e.encodedBodySize,start:e.startTime,end:e.responseEnd})),primaryEnd:a.responseEnd,secondaryStart:b.startTime}:null
+    })()`),'responsive secondary image warmed after primary')
+    console.log('Banner cold downloads',width,dpr,JSON.stringify(downloads))
+    assert.equal(downloads.entries.length,2,'Only selected format/size per product requested')
+    for(const name of ['geocell','gccm']) {
+      const asset=downloads.entries.find(x=>x.path.includes('/'+name+'-'))
+      assert.equal(asset.path,'/images/banners/'+name+'-'+candidate+'.avif')
+      assert.ok(asset.bytes>0&&asset.bytes<=maxBytes,'Compressed asset byte budget')
+    }
+    assert.ok(downloads.secondaryStart>=downloads.primaryEnd-1,'Secondary transfer starts after primary finishes')
+    await tap('button[aria-controls="bh-gccm"]',width,height,mobile)
+    await bannerImage('/images/banners/gccm-')
+    await tap('button[aria-controls="bh-geocell"]',width,height,mobile)
+    await bannerImage('/images/banners/geocell-')
+    assert.equal(await evaluate('performance.getEntriesByType("resource").filter(e=>e.name.includes("/images/banners/")).length'),2,'No repeated banner download when switching')
+  }
+  await cdp('Network.setCacheDisabled',{cacheDisabled:false})
+  console.log('PASS: responsive AVIF, cold byte budgets, post-primary warmup and cached switching')
+
 
   for(const width of [360,390,430]) {
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true})

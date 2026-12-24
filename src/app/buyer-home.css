@@ -2,7 +2,7 @@
 .buyer [id] { scroll-margin-top: 74px; }
 .buyer .bh-wrap { width: min(1152px, 100% - 48px); margin-inline: auto; }
 .buyer .bh-hero { position: relative; isolation: isolate; border-radius: 0; background: #263238; color: white; padding-block: clamp(56px, 6vw, 98px); }
-.bh-hero > img, .bh-hero::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; z-index: -2; }
+.bh-hero > .bh-picture, .bh-hero::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; z-index: -2; }
 /* Anchor the fade to the copy column; leave the right-hand application image unshaded. */
 .bh-hero::before {
   --bh-copy-edge: calc(max(24px, (100% - 1152px) / 2) + min(620px, 60vw));
@@ -11,7 +11,10 @@
   z-index: -1;
   pointer-events: none;
 }
-.bh-hero-gccm > img { object-position: 43% 25%; }
+.bh-picture { visibility: hidden; pointer-events: none; }
+.bh-picture-active { visibility: visible; }
+.bh-picture img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.bh-picture-gccm img { object-position: 43% 25%; }
 .bh-hero .bh-image-note { margin-top: 12px; font-size: 12px; color: #fff; }
 .buyer .bh-label { color: #28692e; display: flex; align-items: center; gap: 12px; text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
 .bh-label::before { content: ''; width: 28px; height: 2px; background: currentColor; }
@@ -63,7 +66,7 @@
   .buyer .bh-wrap { width: min(600px, 100% - 40px); }
   .bh-hero::before { background: linear-gradient(100deg, #101f23eb, #102324b8); }
   .bh-hero .bh-slide { max-width: 100%; }
-  .bh-hero-gccm > img { object-position: 43% center; }
+  .bh-picture-gccm img { object-position: 43% center; }
   .bh-routes, .bh-split, .bh-review { grid-template-columns: 1fr; }
   .bh-routes { padding-block: 8px; }
   .bh-routes a { border: 0; border-top: 1px solid #cfd8dc; padding: 19px 0; }
@@ -72,6 +75,7 @@
 }
 @media (max-width: 540px) {
   .buyer .bh-hero { padding-block: 26px; }
+  .bh-picture-gccm img { object-position: center; }
   .buyer h1, .buyer .bh-hero h2 { font-size: clamp(34px, 9vw, 45px); max-width: 16ch; }
   .bh-hero .bh-switch { margin-bottom: 18px; gap: 6px; flex-wrap: nowrap; }
   .bh-switch button { padding: 6px 9px; font-size: 12px; }

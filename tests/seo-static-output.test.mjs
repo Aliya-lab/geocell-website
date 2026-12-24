@@ -114,4 +114,14 @@ test('homepage keeps the Geocell H1, default banner, and crawlable product-speci
     assert.ok(hrefs(markup).includes(target), target)
   }
   assert.match(markup, /Application illustration/)
+  assert.match(markup, /geocell-mobile-480\.avif/)
+  assert.match(markup, /geocell-1600\.avif/)
+  assert.doesNotMatch(markup, /gccm-(?:mobile-)?\d+\.avif/)
+  assert.ok(tags(markup,'img').some(t=>attr(t,'src')==='/images/banners/geocell-fallback.webp' && attr(t,'fetchpriority')==='high'))
+  for (const product of ['geocell','gccm']) {
+    for (const [suffix,limit] of [['mobile-480.avif',60000],['mobile-800.avif',110000],['960.avif',100000],['1600.avif',200000]]) {
+      const bytes=readFileSync('out/images/banners/'+product+'-'+suffix)
+      assert.ok(bytes.length>0 && bytes.length<=limit, product+' '+suffix+' byte budget')
+    }
+  }
 })
