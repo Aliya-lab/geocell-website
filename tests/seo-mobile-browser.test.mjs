@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os'
 
 const out = resolve('out')
 assert.ok(existsSync(join(out, 'index.html')), 'Build the static export first')
-const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.txt':'text/plain','.woff2':'font/woff2','.woff':'font/woff','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'}
+const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.txt':'text/plain','.woff2':'font/woff2','.woff':'font/woff','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.ico':'image/x-icon'}
 const server = createServer((req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
@@ -80,6 +80,213 @@ try {
     {slug:'geocell/slope-protection',heading:'Geocell Erosion Control and Slope Protection',product:'PCA Geocell',application:'Slope Protection',query:'product=geocell&application=Slope+Protection'},
     {slug:'geocell/specifications',heading:'Geocell Specifications and Technical Submittals',product:'PCA Geocell',application:'',query:'product=geocell&intent=documents',message:'PCA Geocell technical document request'},
   ]
+  // Check the untouched viewport before any scrolling or preference choice.
+  const notice = 'section[aria-label="Analytics preferences"]'
+  for (const [width,height] of [[360,800],[390,844],[430,932],[1440,900]]) {
+    const mobile = width < 1024
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile})
+    await cdp('Emulation.setTouchEmulationEnabled',{enabled:mobile})
+    for (const slug of ['', 'geocell','concrete-blanket']) {
+      const path = slug ? '/products/'+slug : '/'
+      await cdp('Page.navigate',{url:origin+path})
+      await until(()=>evaluate('location.pathname === '+JSON.stringify(path)+' && document.readyState==="complete" && !!document.querySelector('+JSON.stringify(notice)+')'), 'first visit '+path)
+      await evaluate('document.fonts.ready.then(()=>true)')
+      const first = await evaluate(`(()=>{
+        const panel = document.querySelector('${notice}')
+        const area = document.querySelector('main')
+        const selector = ${JSON.stringify(slug ? 'a[href^="/contact?"],a[href="#downloads"],a[href="#download-datasheet"],a[href="#specifications"]' : '.bh-switch button, .bh-slide[aria-hidden="false"] a')}
+        const links = [...area.querySelectorAll(selector)].slice(0,${slug ? 3 : 4})
+        const targets = links.map(a=>{
+          const r = a.getBoundingClientRect()
+          const hit = document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)
+          return [a.getAttribute('href'),Math.round(r.bottom),r.height>=44 && r.bottom<=innerHeight+1 && a.contains(hit)]
+        })
+        return {targets,width:document.documentElement.scrollWidth,noticeBottom:panel.getBoundingClientRect().bottom,mainTop:area.getBoundingClientRect().top,scroll:scrollY}
+      })()`)
+      console.log('First visit', width,path, JSON.stringify(first))
+      assert.equal(first.scroll,0)
+      assert.ok(first.width<=width+1 && first.noticeBottom<=first.mainTop)
+      assert.equal(first.targets.length, slug ? 3 : 4)
+      assert.ok(first.targets.every(t=>t[2]), 'unobstructed first-screen actions '+path+' '+width)
+      if (mobile) {
+        await until(()=>evaluate(`(()=>{const menu=document.querySelector('dialog[aria-label="Main navigation"]');if(!menu.open)document.querySelector('button[aria-label="Open menu"]').click();return menu.open})()`),'open mobile menu')
+      }
+      const menu = mobile ? 'dialog[open] nav' : 'header nav'
+      const quote = slug ? '/contact?product='+slug : '/contact'
+      const spec = !slug ? '/support' : slug==='geocell' ? '/products/geocell/specifications' : '/products/concrete-blanket#specifications'
+      const links = await evaluate(`Array.from(document.querySelectorAll('${menu} a'),a=>a.getAttribute("href"))`)
+      assert.ok(links.includes(spec) && links.at(-1)===quote, 'contextual menu '+path)
+      if (mobile && !slug) await evaluate('document.querySelector(\'button[aria-label="Close menu"]\').click()')
+      if (slug) {
+        await evaluate(`document.querySelector('${menu} a[href="${quote}"]').click()`)
+        const product = slug==='geocell' ? 'PCA Geocell' : 'Concrete Blanket (GCCM)'
+        await until(()=>evaluate('location.pathname==="/contact" && document.querySelector("#projectType")?.value==='+JSON.stringify(product)), 'header prefill '+slug)
+      } else {
+        await until(()=>evaluate(`(()=>{const b=document.querySelector('${notice} button');b?.click();return !b})()`),'reject analytics')
+        await evaluate(`[...document.querySelectorAll('footer button')].find(b=>b.textContent.includes("Analytics preferences")).click()`)
+        await until(()=>evaluate(`document.activeElement.matches('${notice}') && scrollY===0`),'reopen preferences')
+        await evaluate(`document.querySelector('${notice} button:last-child').click()`)
+        await until(()=>evaluate(`document.activeElement.matches('footer button') && localStorage.getItem("sylvageo-analytics-consent-v1")==="accepted"`),'return to preferences control')
+        assert.equal(await evaluate('!!window.__sylvaAnalyticsGranted || !!document.querySelector(\'script[src*="googletagmanager"]\')'),false)
+        await evaluate('localStorage.removeItem("sylvageo-analytics-consent-v1")')
+      }
+    }
+  }
+  console.log('PASS first view, product-aware menus, quote prefill and consent controls')
+
+  // Exercise native pointer/touch and keyboard input for the two product banners.
+  async function hitTarget(selector, width, height) {
+    const rect = await evaluate(`(()=>{
+      const el=document.querySelector(${JSON.stringify(selector)});
+      if(!el)return null;
+      const r=el.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
+      return {x,y,left:r.left,right:r.right,bottom:r.bottom,height:r.height,hit:el.contains(document.elementFromPoint(x,y))}
+    })()`)
+    assert.ok(rect && rect.hit && rect.height>=44 && rect.left>=-1 && rect.right<=width+1 && rect.bottom<=height+1, selector+' visible target '+JSON.stringify(rect))
+    return rect
+  }
+  async function tap(selector,width,height,mobile) {
+    const {x,y} = await hitTarget(selector,width,height)
+    if(mobile) {
+      await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
+      await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+    } else {
+      await cdp('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,x,y})
+      await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,x,y})
+    }
+  }
+  const bannerHeight = () => evaluate('document.querySelector(".bh-hero").getBoundingClientRect().height')
+  const bannerImage = (part) => until(()=>evaluate(`(()=>{const i=document.querySelector('.bh-picture-active img');return i?.complete && i.naturalWidth>0 && i.currentSrc.includes(${JSON.stringify(part)})})()`),'banner image decoded '+part)
+  const bannerLayout = () => evaluate(`(()=>{
+    const hero = document.querySelector('.bh-hero')
+    const img = hero.querySelector('.bh-picture-active img')
+    const panel = hero.querySelector('.bh-slide[aria-hidden="false"]')
+    const heading = panel.querySelector('h1,h2')
+    const button = panel.querySelector('.bh-button')
+    const rect = el => { const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height] }
+    const style = el => getComputedStyle(el)
+    return {
+      viewport:document.documentElement.clientWidth, hero:rect(hero), image:rect(img), titleOrigin:rect(heading).slice(0,2),
+      photo:[img.naturalWidth,img.naturalHeight,style(img).objectFit], source:new URL(img.currentSrc).pathname,
+      typography:[style(heading).fontFamily,style(heading).fontSize,style(heading).fontWeight,style(heading).lineHeight,style(heading).color],
+      action:[style(button).fontSize,style(button).backgroundColor,style(button).color],
+      overlay:getComputedStyle(hero,'::before').backgroundImage,
+      unobscured:style(img).opacity==='1' && style(img).filter==='none'
+    }
+  })()`)
+  async function bannerState(selected,other) {
+    assert.equal(await evaluate(`document.querySelector('button[aria-controls="bh-${selected}"]').getAttribute('aria-pressed')`),'true')
+    assert.equal(await evaluate(`document.querySelector('#bh-${selected}').inert`),false)
+    assert.equal(await evaluate(`document.querySelector('#bh-${other}').inert && getComputedStyle(document.querySelector('#bh-${other}')).visibility==='hidden'`),true)
+  }
+  for (const [width,height] of [[360,800],[390,844],[430,932],[768,1024],[1024,900],[1440,900],[1894,960]]) {
+    const mobile = width < 1024
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile})
+    await cdp('Emulation.setTouchEmulationEnabled',{enabled:mobile})
+    for (const product of ['geocell','gccm']) {
+      await cdp('Page.navigate',{url:origin+'/'})
+      await until(()=>evaluate('location.pathname === "/" && document.readyState==="complete" && !!document.querySelector(".bh-switch")'),'hero loaded')
+      await evaluate('document.fonts.ready.then(()=>true)')
+      await bannerImage('/images/banners/geocell-')
+      await bannerState('geocell','gccm')
+      const before = await bannerHeight()
+      const original = await bannerLayout()
+      assert.deepEqual(original.hero,original.image,'Geocell background fills hero')
+      const selectGccm = 'button[aria-controls="bh-gccm"]'
+      const selectGeo = 'button[aria-controls="bh-geocell"]'
+      await tap(selectGccm,width,height,mobile)
+      await bannerImage('/images/banners/gccm-')
+      await bannerState('gccm','geocell')
+      assert.ok(Math.abs((await bannerHeight())-before)<=1,'GCCM selection must not change hero height')
+      assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'GCCM banner horizontal overflow')
+      const placement = await bannerLayout()
+      console.log('GCCM full-width background',width,JSON.stringify(placement))
+      assert.ok(placement.photo[0]>0 && placement.photo[1]>0 && placement.photo[2]==='cover')
+      // Chromium may reuse a larger cached candidate during viewport changes.
+      // Exact sizes and transfer budgets are asserted separately with cache disabled.
+      const allowed = width<=540?['mobile-480','mobile-800']:width<=960?['960','1600']:['1600']
+      const channel = width<=540?['mobile-480.avif','mobile-800.avif']:width<=1200?['1200.avif']:['1920.webp']
+      assert.ok(channel.some(file=>placement.source==='/images/banners/gccm-channel-'+file))
+      const aspect=width<=540?3/4:1920/1084
+      assert.ok(Math.abs(placement.photo[0]/placement.photo[1]-aspect)<0.005,'Preserve channel photo proportions')
+      if(width>1200) assert.deepEqual(placement.photo,[1920,1084,'cover'],'Full original resolution')
+      assert.ok(allowed.some(candidate=>original.source==='/images/banners/geocell-'+candidate+'.avif'))
+      assert.ok(placement.unobscured && Math.abs(placement.hero[2]-placement.viewport)<=1)
+      assert.deepEqual(placement.hero,placement.image,'GCCM background fills hero')
+      assert.deepEqual(placement.titleOrigin,original.titleOrigin,'Both headings have the same origin')
+      assert.deepEqual(placement.typography,original.typography,'Both headings use the same typography')
+      assert.deepEqual(placement.action,original.action,'Both quote buttons use the same styles')
+      assert.equal(placement.overlay,original.overlay,'Both banners share one overlay')
+      assert.match(placement.overlay,/linear-gradient/)
+      if(width>850) assert.match(placement.overlay,/rgba\(16, 35, 36, 0\)/,'Desktop right side fades to transparent')
+      await hitTarget('#bh-gccm a[href="/products/concrete-blanket#specifications"]',width,height)
+      await hitTarget('#bh-gccm a[href^="/contact?product=concrete-blanket"]',width,height)
+      if(width===1440 && product==='gccm') {
+        // Keyboard navigation advances from the switch to GCCM quote only.
+        await evaluate(`document.querySelector('${selectGccm}').focus()`)
+        await cdp('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9})
+        await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9})
+        assert.equal(await evaluate('document.activeElement.getAttribute("href")'),'/contact?product=concrete-blanket&application=Channel+Lining')
+        await pause(6500)
+        await bannerState('gccm','geocell')
+      }
+      if(product==='geocell') {
+        await tap(selectGeo,width,height,mobile)
+        await bannerImage('/images/banners/geocell-')
+        await bannerState('geocell','gccm')
+        assert.ok(Math.abs((await bannerHeight())-before)<=1,'returning to Geocell must not change hero height')
+        await hitTarget('#bh-geocell a[href="/products/geocell/specifications"]',width,height)
+      }
+      await tap('#bh-'+product+' a[href^="/contact?"]',width,height,mobile)
+      const expected = product==='geocell'?'PCA Geocell':'Concrete Blanket (GCCM)'
+      const application = product==='gccm'?'Channel Lining':''
+      await until(()=>evaluate(`location.pathname==="/contact" && document.querySelector("#projectType")?.value===${JSON.stringify(expected)} && document.querySelector("#application")?.value===${JSON.stringify(application)}`),'banner quote prefill '+product)
+      console.log('PASS manual banner',width+'px',product,'full-width images, unified styles, actions, stable height and quote prefill')
+    }
+  }
+  console.log('PASS: fourteen desktop/mobile banner journeys, keyboard focus and no automatic cycling')
+
+  // Measure cold responsive requests, background warm-up order and repeat-switch reuse.
+  await cdp('Network.enable')
+  await cdp('Network.setCacheDisabled',{cacheDisabled:true})
+  for (const [width,height,dpr,candidate,channelFile,channelLimit] of [
+    [390,844,2,'mobile-800','mobile-800.avif',125000],
+    [768,1024,1,'960','1200.avif',200000],
+    [1440,900,1,'1600','1920.webp',600000],
+    [1551,960,2,'1600','1920.webp',600000],
+  ]) {
+    const mobile=width<1024
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:dpr,mobile})
+    await cdp('Emulation.setTouchEmulationEnabled',{enabled:mobile})
+    await cdp('Page.navigate',{url:origin+'/'})
+    await until(()=>evaluate('location.pathname==="/" && document.readyState==="complete" && !!document.querySelector(".bh-picture-active")'),'speed check homepage')
+    await bannerImage('/images/banners/geocell-')
+    const downloads=await until(()=>evaluate(`(()=>{
+      const all=performance.getEntriesByType('resource').filter(e=>e.name.includes('/images/banners/'))
+      const a=all.find(e=>e.name.includes('/geocell-')),b=all.find(e=>e.name.includes('/gccm-'))
+      const ready=document.querySelector('.bh-picture-gccm img')
+      return a&&b&&ready?.complete&&ready.naturalWidth>0?{entries:all.map(e=>({path:new URL(e.name).pathname,bytes:e.encodedBodySize,start:e.startTime,end:e.responseEnd})),primaryEnd:a.responseEnd,secondaryStart:b.startTime}:null
+    })()`),'responsive secondary image warmed after primary')
+    console.log('Banner cold downloads',width,dpr,JSON.stringify(downloads))
+    assert.equal(downloads.entries.length,2,'Only selected format/size per product requested')
+    for(const name of ['geocell','gccm']) {
+      const asset=downloads.entries.find(x=>x.path.includes('/'+name+'-'))
+      const file=name==='gccm'?'gccm-channel-'+channelFile:'geocell-'+candidate+'.avif'
+      const maxBytes=name==='gccm'?channelLimit:(width<=540?110000:200000)
+      assert.equal(asset.path,'/images/banners/'+file)
+      assert.ok(asset.bytes>0&&asset.bytes<=maxBytes,'Compressed asset byte budget')
+    }
+    assert.ok(downloads.secondaryStart>=downloads.primaryEnd-1,'Secondary transfer starts after primary finishes')
+    await tap('button[aria-controls="bh-gccm"]',width,height,mobile)
+    await bannerImage('/images/banners/gccm-')
+    await tap('button[aria-controls="bh-geocell"]',width,height,mobile)
+    await bannerImage('/images/banners/geocell-')
+    assert.equal(await evaluate('performance.getEntriesByType("resource").filter(e=>e.name.includes("/images/banners/")).length'),2,'No repeated banner download when switching')
+  }
+  await cdp('Network.setCacheDisabled',{cacheDisabled:false})
+  console.log('PASS: responsive AVIF/WebP, cold byte budgets, post-primary warmup and cached switching')
+
+
   for(const width of [360,390,430]) {
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true})
     await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1})
@@ -114,6 +321,57 @@ try {
     }
   }
   console.log('PASS: eighteen actual Chromium mobile viewport and quote/technical-document prefill checks; no form submitted')
+  for (const width of [360,390,430,1440]) {
+    const mobile=width<1024, height=900
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile})
+    await cdp('Emulation.setTouchEmulationEnabled',{enabled:mobile})
+    const go = async (path,selector) => {
+      await cdp('Page.navigate',{url:origin+path})
+      await until(()=>evaluate('location.pathname==='+JSON.stringify(path)+' && document.readyState==="complete" && !!document.querySelector('+JSON.stringify(selector)+')'),path)
+      await evaluate('document.fonts.ready.then(()=>true)')
+      assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'), 'horizontal overflow '+path+' '+width)
+    }
+    const center = async selector => {
+      await evaluate('document.querySelector('+JSON.stringify(selector)+').scrollIntoView({behavior:"instant",block:"center"})')
+      await pause(120)
+    }
+    await go('/products/geocell','#quote-grade')
+    assert.ok(await evaluate('Array.from(document.querySelectorAll("#specifications [role=region], #specifications th, #specifications td")).every(e=>e.scrollWidth<=e.clientWidth+1)'), 'full grade and geometry data visible '+width)
+    await until(()=>evaluate(`(()=>{const g=document.querySelector('#quote-grade');g.value='C';g.dispatchEvent(new Event('change',{bubbles:true}));return !!document.querySelector('#specifications a[href*="grade=C"]')})()`),'grade selection')
+    const gradeLink='#specifications a[href*="grade=C"]'
+    await center(gradeLink)
+    await tap(gradeLink,width,height,mobile)
+    await until(()=>evaluate('location.pathname==="/contact" && document.querySelector("#message")?.value.includes("Type C.") && document.querySelector("#projectType")?.value==="PCA Geocell"'),'grade quote')
+    for (const slug of ['cost','installation','geocell-vs-geogrid']) {
+      await go('/products/geocell/'+slug,'article')
+      const link='main a[href^="/contact?product=geocell"]'
+      await center(link)
+      await tap(link,width,height,mobile)
+      await until(()=>evaluate('location.pathname==="/contact" && document.querySelector("#projectType")?.value==="PCA Geocell" && '+(slug==='cost'?'true':'document.querySelector("#message")?.value.includes("technical document")')),slug+' prefill')
+    }
+    await go('/products/geocell/calculator','#net-area')
+    const fill = async (id,value) => {
+      await evaluate('document.getElementById('+JSON.stringify(id)+').focus()')
+      await cdp('Input.insertText',{text:value})
+    }
+    await fill('net-area','1000')
+    await fill('panel-area','48')
+    await fill('panel-price','12.20')
+    await until(()=>evaluate('document.querySelector("#material-total")?.innerText.includes("$256.20")'),'material total')
+    assert.equal(await evaluate('document.querySelector("#panel-count").innerText'),'21 panels')
+    await evaluate('const unitsEl=document.querySelector("#area-unit");unitsEl.value="m";unitsEl.dispatchEvent(new Event("change",{bubbles:true}))')
+    await until(()=>evaluate('!document.querySelector("#review-estimate") && !document.querySelector("#net-area").value && !document.querySelector("#panel-price").value'),'unit reset')
+    await fill('net-area','10000')
+    await fill('panel-area','240')
+    await fill('panel-price','21.25')
+    await until(()=>evaluate('document.querySelector("#panel-count")?.innerText==="42 panels"'),'metric count')
+    assert.equal(await evaluate('document.querySelector("#review-estimate").getAttribute("href")'),'/contact?product=geocell#takeoff-m-10000-240')
+    await center('#review-estimate')
+    await tap('#review-estimate',width,height,mobile)
+    await until(()=>evaluate('location.pathname==="/contact" && document.querySelector("#projectType")?.value==="PCA Geocell" && document.querySelector("#message")?.value.includes("10000 m²") && document.querySelector("#message")?.value.includes("42 (area only)")'),'quantity prefill')
+    assert.equal(await evaluate('document.querySelector("#message").value.includes("21.25")'),false)
+    console.log('PASS Geocell grade, buyer resources, calculator and quote prefill',width)
+  }
 } finally {
   socket?.close()
   chrome.kill('SIGTERM')

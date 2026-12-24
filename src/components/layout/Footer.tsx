@@ -5,7 +5,8 @@ const quickLinks = [
   { label: 'PCA Geocell', href: '/products/geocell' },
   { label: 'Concrete Blanket (GCCM)', href: '/products/concrete-blanket' },
   { label: 'Applications', href: '/cases' },
-  { label: 'Tech Specs', href: '/products/geocell#specifications' },
+  { label: 'Geocell specifications', href: '/products/geocell/specifications' },
+  { label: 'GCCM specifications', href: '/products/concrete-blanket#specifications' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]

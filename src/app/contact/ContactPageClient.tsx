@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { trackSubmission } from '@/lib/trackSubmission'
 import { FORM_ENDPOINT, FORM_LIMITS, FORM_ERROR, PREVIEW_ERROR, SPAM_ERROR, validEmail, tooLong, isLiveForm, postInquiry, submissionError } from '@/lib/postInquiry'
 
+import { estimateMessage } from '@/lib/geocellEstimate'
 import { projectTypes, applications, getInquiryContext, inquiryMessageHelp } from '@/lib/inquiryContext'
 
 interface FormState {
@@ -44,11 +45,13 @@ export function ContactPageClient({ live = false }: { live?: boolean }) {
   useEffect(() => {
     const context = getInquiryContext(window.location.search)
     if (!context.projectType) return
+    const estimate = context.projectType === 'PCA Geocell' && !context.application
+      ? estimateMessage(window.location.hash) : ''
     setForm(prev => ({
       ...prev,
       projectType: prev.projectType || context.projectType || '',
       application: prev.application || context.application || '',
-      message: prev.message || context.message || '',
+      message: prev.message || context.message || estimate || '',
     }))
   }, [])
 

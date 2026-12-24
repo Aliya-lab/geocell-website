@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const MEASUREMENT_ID = 'G-PX107W9NQP'
 const KEY = 'sylvageo-analytics-consent-v1'
@@ -54,19 +54,28 @@ function enableAnalytics(production: boolean) {
 }
 
 export function AnalyticsPreferencesButton() {
-  return <button type="button" className="text-slate-rock-400 hover:text-slate-rock-200 underline" onClick={() => window.dispatchEvent(new Event(PREFERENCES_EVENT))}>Analytics preferences</button>
+  return <button type="button" className="text-slate-rock-400 hover:text-slate-rock-200 underline" onClick={(event) => window.dispatchEvent(new CustomEvent(PREFERENCES_EVENT, { detail: event.currentTarget }))}>Analytics preferences</button>
 }
 
 export function AnalyticsConsent({ production }: { production: boolean }) {
   const [choice, setChoice] = useState<Choice | null>(null)
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(true)
+  const panel = useRef<HTMLElement>(null)
+  const opener = useRef<HTMLButtonElement | null>(null)
   useEffect(() => {
     let stored: string | null = null
     try { stored = localStorage.getItem(KEY) } catch { /* storage blocked: default off */ }
-    if (stored === 'accepted') { setChoice(stored); enableAnalytics(production) }
-    else if (stored === 'rejected') { setChoice(stored); disableAnalytics() }
+    if (stored === 'accepted') { setOpen(false); setChoice(stored); enableAnalytics(production) }
+    else if (stored === 'rejected') { setOpen(false); setChoice(stored); disableAnalytics() }
     else { disableAnalytics(); setOpen(true) }
-    const show = () => setOpen(true)
+    const show = (event: Event) => {
+      opener.current = (event as CustomEvent<HTMLButtonElement>).detail
+      setOpen(true)
+      requestAnimationFrame(() => {
+        panel.current?.focus({ preventScroll: true })
+        panel.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
+      })
+    }
     window.addEventListener(PREFERENCES_EVENT, show)
     return () => window.removeEventListener(PREFERENCES_EVENT, show)
   }, [production])
@@ -76,16 +85,25 @@ export function AnalyticsConsent({ production }: { production: boolean }) {
     else disableAnalytics()
     setChoice(value)
     setOpen(false)
+    const button = opener.current
+    opener.current = null
+    if (button) requestAnimationFrame(() => {
+      button.focus({ preventScroll: true })
+      button.scrollIntoView({ block: 'center', behavior: 'instant' })
+    })
   }
   if (!open) return null
   return (
-    <section aria-label="Analytics preferences" className="fixed z-[110] bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 max-w-[420px] mx-auto border border-slate-rock-200 shadow-card-hover rounded-card bg-white p-4 sm:p-5">
-      <h2 className="font-heading font-semibold text-slate-rock-700 text-base">Analytics preferences</h2>
-      <p className="text-sm text-slate-rock-600 leading-relaxed mt-2">We use optional analytics to understand website use. You can reject analytics and still browse products, request documents and send inquiries. <a href="/privacy" className="underline text-eco-forest-800">Privacy Policy</a>.</p>
-      {choice && <p className="mt-2 text-xs text-slate-rock-600">Current selection: {choice === 'accepted' ? 'Analytics accepted' : 'Analytics rejected'}</p>}
-      <div className="flex flex-wrap gap-2 mt-3">
-        <button type="button" onClick={() => decide('rejected')} className="flex-1 min-h-[44px] border border-eco-forest-800 text-eco-forest-800 rounded-btn px-3 text-sm font-medium focus:ring-2 focus:ring-eco-forest">Reject analytics</button>
-        <button type="button" onClick={() => decide('accepted')} className="flex-1 min-h-[44px] border border-eco-forest-800 text-eco-forest-800 rounded-btn px-3 text-sm font-medium focus:ring-2 focus:ring-eco-forest">Accept analytics</button>
+    <section ref={panel} tabIndex={-1} aria-label="Analytics preferences" className="border-b border-slate-rock-100 bg-white">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2">
+        <div className="text-sm text-slate-rock-700">
+          <p>Optional analytics help us improve this site. <a href="/privacy" className="underline text-eco-forest-800">Privacy Policy</a></p>
+          {choice && <p>Current selection: {choice === 'accepted' ? 'Analytics accepted' : 'Analytics rejected'}</p>}
+        </div>
+        <div className="flex shrink-0 gap-2">
+          <button type="button" onClick={() => decide('rejected')} className="flex-1 md:flex-none min-h-[44px] border border-eco-forest-800 text-eco-forest-800 rounded-btn px-2 sm:px-4 text-sm font-medium">Reject analytics</button>
+          <button type="button" onClick={() => decide('accepted')} className="flex-1 md:flex-none min-h-[44px] border border-eco-forest-800 text-eco-forest-800 rounded-btn px-2 sm:px-4 text-sm font-medium">Accept analytics</button>
+        </div>
       </div>
     </section>
   )

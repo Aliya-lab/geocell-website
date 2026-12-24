@@ -7,6 +7,12 @@ const products = [
   { path: '/products/geocell', title: 'Geocell Supplier – PCA Cellular Confinement', heading: /PCA Geocell for Ground Stabilization/, terms: [/cellular confinement system/i, /road base stabilization/i, /project designer/i], intent: '/contact?product=geocell&application=Road+Subgrade' },
   { path: '/products/concrete-blanket', title: 'GCCM Concrete Blanket Supplier for Civil Drainage', heading: /Concrete Blanket.*standard uncoated GCCM/, terms: [/geosynthetic cementitious composite mat/i, /channel lining/i, /not a removable concrete curing or insulation blanket/i, /has no membrane/i], intent: '/contact?product=concrete-blanket&application=Channel+Lining' },
 ]
+const resources = [
+  { path: '/products/geocell/cost', parent: '/products/geocell', title: 'Geocell Cost per Square Foot and per m²', heading: /Geocell Cost per Square Foot and per m²/, terms: [/Delivered cost per project area/i, /10,080 ft²/i], intent: '/contact?product=geocell' },
+  { path: '/products/geocell/calculator', parent: '/products/geocell', title: 'Geocell Calculator for Panel Quantity and Cost', heading: /Geocell Calculator for Panel Quantity and Cost/, terms: [/How many panels do I need/i, /1,008 m²/i], intent: '/contact?product=geocell' },
+  { path: '/products/geocell/installation', parent: '/products/geocell', title: 'Geocell Installation for Roads and Slopes', heading: /Geocell Installation for Roads and Slopes/, terms: [/Panel layout/i, /Slope protection installation/i], intent: '/contact?product=geocell&intent=documents' },
+  { path: '/products/geocell/geocell-vs-geogrid', parent: '/products/geocell', title: 'Geocell vs Geogrid for Road Base Stabilization', heading: /Geocell vs Geogrid for Road Base Stabilization/, terms: [/planar grid/i, /designer/i], intent: '/contact?product=geocell&intent=documents' },
+]
 const guides = [
   { path: '/products/geocell/slope-protection', parent: '/products/geocell', title: 'Geocell Erosion Control and Slope Protection', heading: /Geocell Erosion Control and Slope Protection/, terms: [/surface erosion control/i, /Net slope-face coverage/i, /No maximum slope angle/i], intent: '/contact?product=geocell&application=Slope+Protection' },
   { path: '/products/geocell/specifications', parent: '/products/geocell', title: 'Geocell Specifications and Technical Submittals', heading: /Geocell Specifications and Technical Submittals/, terms: [/Reference dimensional tolerances/i, /±2.5%/, /ISO 13426-1 Method B/i, /not confirmed contractual tolerances/i], intent: '/contact?product=geocell&intent=documents' },
@@ -29,7 +35,7 @@ function tags(markup, tag) {
 function hrefs(markup) {
   return tags(withoutScripts(markup), 'a').map(tag => attr(tag, 'href')).filter(Boolean)
 }
-for (const product of [...products, ...guides]) {
+for (const product of [...products, ...guides, ...resources]) {
   test(product.path + ' contains a single canonical, title, H1 and search-relevant visible content', () => {
     const raw = html(product.path)
     const markup = withoutScripts(raw)
@@ -82,8 +88,8 @@ test('robots and sitemap retain indexable canonical product entries and exclude 
   const sitemap = readFileSync('out/sitemap.xml', 'utf8')
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(m => m[1])
   assert.equal(new Set(urls).size, urls.length)
-  assert.equal(urls.length, 13)
-  for (const product of [...products, ...guides]) assert.ok(urls.includes(base + product.path))
+  assert.equal(urls.length, 17)
+  for (const product of [...products, ...guides, ...resources]) assert.ok(urls.includes(base + product.path))
   assert.ok(urls.every(url => url.startsWith(base) && !/\.pdf|[?#]|vercel\.app/i.test(url)))
 })
 
@@ -100,4 +106,44 @@ test('S10B product and guide content preserves scope and does not restore retire
   for (const path of ['/products/geocell', '/products/geocell/slope-protection', '/products/geocell/specifications']) {
     assert.ok(!hrefs(html(path)).some(href => href.startsWith('/downloads/') && href.endsWith('.pdf')))
   }
+})
+
+test('homepage keeps the Geocell H1, default banner, and crawlable product-specific CTAs', () => {
+  const markup = withoutScripts(html('/'))
+  assert.equal(tags(markup, 'h1').length, 1)
+  assert.match(markup, /<h1[^>]*>PCA Geocell for roads and slopes<\/h1>/)
+  assert.match(markup, /<h2[^>]*>Concrete Blanket \(GCCM\) for civil drainage<\/h2>/)
+  const buttons = tags(markup, 'button')
+  assert.ok(buttons.some(t => attr(t, 'aria-controls') === 'bh-geocell' && attr(t, 'aria-pressed') === 'true'))
+  assert.ok(buttons.some(t => attr(t, 'aria-controls') === 'bh-gccm' && attr(t, 'aria-pressed') === 'false'))
+  for (const target of ['/contact?product=geocell', '/products/geocell/specifications', '/contact?product=concrete-blanket&application=Channel+Lining', '/products/concrete-blanket#specifications']) {
+    assert.ok(hrefs(markup).includes(target), target)
+  }
+  assert.match(markup, /Application illustration/)
+  assert.match(markup, /geocell-mobile-480\.avif/)
+  assert.match(markup, /geocell-1600\.avif/)
+  assert.doesNotMatch(markup, /\/images\/banners\/gccm-/)
+  assert.ok(tags(markup,'img').some(t=>attr(t,'src')==='/images/banners/geocell-fallback.webp' && attr(t,'fetchpriority')==='high'))
+  const budgets = {
+    geocell: {'mobile-480.avif':60000,'mobile-800.avif':110000,'960.avif':100000,'1600.avif':200000},
+    'gccm-channel': {'mobile-480.avif':60000,'mobile-800.avif':125000,'mobile.webp':300000,'1200.avif':200000,'1920.webp':600000},
+  }
+  for (const [product,files] of Object.entries(budgets)) {
+    for (const [suffix,limit] of Object.entries(files)) {
+      const bytes=readFileSync('out/images/banners/'+product+'-'+suffix)
+      assert.ok(bytes.length>0 && bytes.length<=limit, product+' '+suffix+' byte budget')
+    }
+  }
+})
+
+test('Geocell buyer resources are discoverable without JavaScript and preserve grade data', () => {
+  const markup = withoutScripts(html('/products/geocell'))
+  for (const { path } of resources) {
+    for (const origin of ['/products/geocell','/support']) assert.ok(hrefs(html(origin)).includes(path), origin + ' to ' + path)
+  }
+  assert.ok(hrefs(html('/')).includes('/products/geocell/calculator'))
+  assert.ok(hrefs(markup).includes('/contact?product=geocell&application=Slope+Protection'))
+  assert.equal((markup.match(/aria-label="PCA grade comparison"/g) || []).length, 1)
+  for (const value of ['≥15.5','≥16.5','≥33','±7%','3.94 in','7.87 in','520 × 448']) assert.ok(markup.includes(value),value)
+  assert.doesNotMatch(markup, /product-type-[abcd]\.webp/)
 })

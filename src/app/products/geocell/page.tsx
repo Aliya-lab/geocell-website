@@ -44,11 +44,6 @@ export default function GeocellPage() {
       </nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <GeocellPageClient />
-      <section className="max-w-[1200px] mx-auto px-6 pb-16">
-        <h2 className="text-2xl font-heading font-bold text-slate-rock-700">Request a geocell quote</h2>
-        <p className="my-4 text-slate-rock-600">Include your application, project area, specified cell dimensions and delivery location if available. For US projects, specify the units used in your drawings and the destination ZIP code, if known.</p>
-        <a className="text-eco-forest-800 font-medium underline" href="/contact?product=geocell">Send a PCA Geocell inquiry</a>
-      </section>
     </>
   )
 }

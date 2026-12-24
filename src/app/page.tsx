@@ -1,10 +1,6 @@
 import type { Metadata } from 'next'
-import { HeroSection } from '@/components/sections/HeroSection'
-import { FeaturesSection } from '@/components/sections/FeaturesSection'
-import { ProductShowcaseSection } from '@/components/sections/ProductShowcaseSection'
-import { ConcreteBlanketEntrySection } from '@/components/sections/ConcreteBlanketEntrySection'
-import { CasesPreviewSection } from '@/components/sections/CasesPreviewSection'
-import { CTABannerSection } from '@/components/sections/CTABannerSection'
+import { BuyerHome } from '@/components/sections/BuyerHome'
+import './buyer-home.css'
 
 const title = 'PCA Geocell & Concrete Blanket Supplier | SylvaGeo'
 const description = 'Compare PCA geocell specifications and uncoated Concrete Blanket (GCCM) thicknesses. Request technical documents or a project quote from SylvaGeo.'
@@ -45,12 +41,7 @@ export default function HomePage() {
           }),
         }}
       />
-      <HeroSection />
-      <FeaturesSection />
-      <ProductShowcaseSection />
-      <ConcreteBlanketEntrySection />
-      <CasesPreviewSection />
-      <CTABannerSection />
+      <BuyerHome />
     </>
   )
 }

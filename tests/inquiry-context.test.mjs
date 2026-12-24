@@ -29,3 +29,32 @@ test('technical document intent is explicit and product guidance is relevant', (
   assert.match(inquiryMessageHelp('Concrete Blanket (GCCM)'), /thickness/)
   assert.match(inquiryMessageHelp('Not sure yet'), /estimated quantity/)
 })
+
+test('only Geocell A–D grades prefill a quote, technical requests take priority', () => {
+  for (const grade of ['A','B','C','D']) {
+    assert.ok(getInquiryContext('?product=geocell&grade='+grade).message.includes('Type '+grade+'.'))
+  }
+  for (const invalid of ['Z', 'A+Test', 'a', '%3Cscript%3E']) {
+    assert.equal(getInquiryContext('?product=geocell&grade='+invalid).message, undefined)
+  }
+  assert.equal(getInquiryContext('?product=concrete-blanket&grade=A').message, undefined)
+  assert.match(getInquiryContext('?product=geocell&grade=A&intent=documents').message, /technical document/)
+})
+
+import { estimatePanels, estimateMessage } from '../src/lib/geocellEstimate.ts'
+
+test('estimate whole panels with exact hundredths, no automatic waste or price assumptions', () => {
+  assert.deepEqual(estimatePanels('1000','48','12.20'),{count:21,area:1000,coverage:48,supplied:1008,subtotal:256.2})
+  assert.equal(estimatePanels('0.14','0.01').count,14)
+  assert.equal(estimatePanels('10000','240').count,42)
+  assert.equal(estimatePanels('1','4').subtotal,null)
+  for(const raw of ['0','-1','1e4','1,000','1.033','Infinity','invalid','123456789']) {
+    assert.equal(estimatePanels(raw,'10'), null)
+    assert.equal(estimatePanels('10',raw), null)
+    assert.equal(estimatePanels('10','10',raw), null)
+  }
+  assert.equal(estimatePanels('99999999','0.01','99999999'),null)
+  assert.match(estimateMessage('#takeoff-m-1000-48'),/1000 m²[\s\S]*21 \(area only\)/)
+  assert.match(estimateMessage('#takeoff-ft-10000-240'),/10000 ft²[\s\S]*42 \(area only\)/)
+  for(const bad of ['#takeoff-ft-1-0','#takeoff-ft-2-3-extra','#takeoff-m-..-1','#takeoff-invalid-4-2']) assert.equal(estimateMessage(bad),'')
+})

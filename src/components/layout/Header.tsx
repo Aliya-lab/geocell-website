@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
 
@@ -9,16 +10,28 @@ const productLinks = [
   { label: 'Concrete Blanket (GCCM)', href: '/products/concrete-blanket' },
 ]
 
-const navLinks = [
-  { label: 'Applications', href: '/cases' },
-  { label: 'Tech Specs', href: '/products/geocell#specifications' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-]
-
 export function Header() {
+  const path = usePathname()
+  const product = productLinks.find(link => path === link.href || path.startsWith(link.href + '/'))
+  const blanket = product?.href === '/products/concrete-blanket'
+  const navLinks = [
+    { label: 'Applications', href: product ? '/cases#' + (blanket ? 'gccm' : 'geocell') + '-applications' : '/cases' },
+    product
+      ? { label: 'Tech Specs', href: blanket ? '/products/concrete-blanket#specifications' : '/products/geocell/specifications' }
+      : { label: 'Support', href: '/support' },
+    { label: 'About', href: '/about' },
+    { label: 'Contact', href: '/contact' },
+  ]
+  const quote = product ? '/contact?product=' + (blanket ? 'concrete-blanket' : 'geocell') : '/contact'
+  const drawer = useRef<HTMLDialogElement>(null)
+  const closeMenu = () => drawer.current?.close()
   const [scrolled, setScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const onResize = () => { if (desktop.matches) drawer.current?.close() }
+    desktop.addEventListener('change', onResize)
+    return () => desktop.removeEventListener('change', onResize)
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 100)
@@ -47,11 +60,11 @@ export function Header() {
             </Link>
 
             {/* Desktop Nav */}
-            <nav className="hidden md:flex items-center gap-8">
+            <nav className="hidden lg:flex items-center gap-8">
               <div className="relative group">
                 <Link
                   href="/products"
-                  className="text-white text-sm font-medium hover:text-eco-forest-400 transition-colors duration-150 inline-flex items-center gap-1"
+                  className="text-white text-sm font-medium hover:text-eco-forest-400 transition-colors duration-150 inline-flex items-center gap-1 min-h-[44px] min-w-[44px] flex items-center justify-center"
                 >
                   Products
                   <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -81,15 +94,15 @@ export function Header() {
                   {link.label}
                 </Link>
               ))}
-              <Button variant="primary" href="/contact" className="text-sm px-4 py-2">
+              <Button variant="primary" href={quote} className="text-sm px-4 py-2">
                 Get Quote
               </Button>
             </nav>
 
             {/* Mobile Hamburger */}
             <button
-              onClick={() => setMobileOpen(true)}
-              className="md:hidden flex flex-col gap-1.5 p-2 focus:outline-none focus:ring-2 focus:ring-eco-forest"
+              onClick={() => drawer.current?.showModal()}
+              className="lg:hidden min-h-[44px] min-w-[44px] flex justify-center flex-col gap-1.5 p-2 focus:outline-none focus:ring-2 focus:ring-eco-forest"
               aria-label="Open menu"
             >
               <span className="block w-6 h-0.5 bg-white" />
@@ -101,21 +114,16 @@ export function Header() {
       </header>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-[100] flex">
-          {/* Backdrop */}
-          <div
-            className="flex-1 bg-black/50"
-            onClick={() => setMobileOpen(false)}
-          />
-
-          {/* Drawer */}
-          <div className="w-72 bg-slate-rock-800 h-full flex flex-col">
+      <dialog ref={drawer} aria-label="Main navigation"
+        className="m-0 ml-auto h-dvh max-h-none w-72 max-w-full overflow-y-auto overscroll-contain bg-slate-rock-800 p-0 backdrop:bg-black/50"
+        onClick={event => { if (event.target === event.currentTarget) closeMenu() }}
+      >
+          <div className="min-h-full flex flex-col">
             <div className="flex items-center justify-between p-6 border-b border-slate-rock-600">
               <span className="font-heading font-bold text-white text-lg">Menu</span>
               <button
-                onClick={() => setMobileOpen(false)}
-                className="text-slate-rock-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-eco-forest p-1"
+                onClick={closeMenu}
+                className="text-slate-rock-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-eco-forest p-1 min-h-[44px] min-w-[44px] flex items-center justify-center"
                 aria-label="Close menu"
               >
                 <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -126,8 +134,8 @@ export function Header() {
             <nav className="flex flex-col p-6 gap-4">
               <Link
                 href="/products"
-                onClick={() => setMobileOpen(false)}
-                className="text-white text-base font-medium hover:text-eco-forest-400 transition-colors py-2"
+                onClick={closeMenu}
+                className="text-white text-base font-medium hover:text-eco-forest-400 transition-colors py-2 min-h-[44px] flex items-center"
               >
                 Products
               </Link>
@@ -136,8 +144,8 @@ export function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="text-slate-rock-200 text-sm font-medium hover:text-eco-forest-400 transition-colors py-2"
+                    onClick={closeMenu}
+                    className="text-slate-rock-200 text-sm font-medium hover:text-eco-forest-400 transition-colors py-2 min-h-[44px] flex items-center"
                   >
                     {link.label}
                   </Link>
@@ -147,21 +155,20 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="text-white text-base font-medium hover:text-eco-forest-400 transition-colors py-2"
+                  onClick={closeMenu}
+                  className="text-white text-base font-medium hover:text-eco-forest-400 transition-colors py-2 min-h-[44px] flex items-center"
                 >
                   {link.label}
                 </Link>
               ))}
               <div className="pt-4 border-t border-slate-rock-600">
-                <Button variant="primary" href="/contact" fullWidth>
+                <Link href={quote} onClick={closeMenu} className="flex min-h-[48px] w-full justify-center items-center bg-eco-forest-800 text-white font-medium rounded-btn">
                   Get Quote
-                </Button>
+                </Link>
               </div>
             </nav>
           </div>
-        </div>
-      )}
+      </dialog>
     </>
   )
 }

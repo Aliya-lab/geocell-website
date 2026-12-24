@@ -122,6 +122,10 @@ export function SupportPageClient() {
             <Link href="/products/geocell/specifications" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Specifications, dimensional tolerances and technical submittals</Link>
             <Link href="/products/geocell/slope-protection" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Erosion control and slope protection procurement guide</Link>
             <Link href="/products/geocell/road-base" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Road base and access road procurement guide</Link>
+            <Link href="/products/geocell/cost" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Geocell cost per square foot and per m²</Link>
+            <Link href="/products/geocell/calculator" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Geocell quantity and cost calculator</Link>
+            <Link href="/products/geocell/installation" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Geocell installation checklist</Link>
+            <Link href="/products/geocell/geocell-vs-geogrid" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Geocell vs geogrid for road base</Link>
           </div>
         </section>
 
