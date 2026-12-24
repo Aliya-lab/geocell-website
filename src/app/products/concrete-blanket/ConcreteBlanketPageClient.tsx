@@ -155,6 +155,7 @@ export function ConcreteBlanketPageClient() {
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-1 mt-3">
               <a href="/contact?product=concrete-blanket&amp;application=Channel+Lining" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Discuss a GCCM channel lining inquiry</a>
               <a href={cbEnquireHref} className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Request a Concrete Blanket quote</a>
+              <Link href="/products/concrete-blanket/channel-lining" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Channel and ditch lining procurement guide</Link>
               <Link href="/cases#gccm-applications" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Review application inquiry details</Link>
             </div>
           </div>

@@ -45,6 +45,7 @@ export function CasesPageClient() {
         <p className="max-w-3xl mt-3 mb-3 text-slate-rock-600">For a material inquiry, review the reference grades and panel geometry separately. The designer determines the final specification, infill and anchorage.</p>
         <div className="flex flex-wrap gap-x-6 mb-5">
           <Link href="/products/geocell" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">PCA geocell specifications for road and slope projects</Link>
+          <Link href="/products/geocell/road-base" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Road base and access road geocell procurement guide</Link>
           <Link href="/support#project-brief" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Prepare a geocell project brief</Link>
         </div>
         <ApplicationCards items={geocellApplications} product="geocell" />
@@ -55,6 +56,7 @@ export function CasesPageClient() {
         <p className="max-w-3xl mt-3 mb-3 text-slate-rock-600">Review the standard uncoated 6, 10 and 15 mm range for channel, ditch, slope and bank protection. The standard product has no membrane; any impermeability requirement must be specified separately. The designer confirms suitability and fixing.</p>
         <div className="flex flex-wrap gap-x-6 mb-5">
           <Link href="/products/concrete-blanket" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">GCCM sizes and specifications for channel lining</Link>
+          <Link href="/products/concrete-blanket/channel-lining" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">GCCM channel and ditch lining procurement guide</Link>
           <Link href="/products/concrete-blanket#download-installation-guide" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Request the installation guide</Link>
         </div>
         <ApplicationCards items={blanketApplications} product="concrete-blanket" />

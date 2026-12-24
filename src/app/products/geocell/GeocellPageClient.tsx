@@ -223,6 +223,7 @@ export function GeocellPageClient() {
           <p className="mb-4">For road subgrades and access roads, provide the subgrade test results, expected traffic loading, available aggregate and proposed pavement section. For slopes and channels, also identify the geometry, runoff, infill and anchorage requirements. The project designer should confirm the final specification; a material grade alone does not establish the pavement or slope design.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <a className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4" href="/contact?product=geocell&amp;application=Road+Subgrade">Discuss a road base geocell inquiry</a>
+            <a className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4" href="/products/geocell/road-base">Road base and access road procurement guide</a>
             <Button variant="text" href="/cases#geocell-applications">See geocell application requirements →</Button>
           </div>
           <a href="/support#project-brief" className="block mt-3 text-eco-forest-800 underline">Prepare a project inquiry</a>
