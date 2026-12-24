@@ -166,7 +166,7 @@ try {
     const rect = el => { const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height] }
     const style = el => getComputedStyle(el)
     return {
-      hero:rect(hero), image:rect(img), titleOrigin:rect(heading).slice(0,2),
+      viewport:document.documentElement.clientWidth, hero:rect(hero), image:rect(img), titleOrigin:rect(heading).slice(0,2),
       photo:[img.naturalWidth,img.naturalHeight,style(img).objectFit],
       typography:[style(heading).fontFamily,style(heading).fontSize,style(heading).fontWeight,style(heading).lineHeight,style(heading).color],
       action:[style(button).fontSize,style(button).backgroundColor,style(button).color],
@@ -202,7 +202,7 @@ try {
       const placement = await bannerLayout()
       console.log('GCCM full-width background',width,JSON.stringify(placement))
       assert.deepEqual(placement.photo,[1920,1080,'cover'])
-      assert.ok(placement.unobscured && placement.hero[2]>=width-1)
+      assert.ok(placement.unobscured && Math.abs(placement.hero[2]-placement.viewport)<=1)
       assert.deepEqual(placement.hero,placement.image,'GCCM background fills hero')
       assert.deepEqual(placement.titleOrigin,original.titleOrigin,'Both headings have the same origin')
       assert.deepEqual(placement.typography,original.typography,'Both headings use the same typography')
