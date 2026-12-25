@@ -196,8 +196,8 @@ test('bulk buying and delivered cost routes are visible before hydration',()=>{
 
 test('cost evidence is crawlable and distinguishes US purchasing and engineering assumptions',()=>{
   const content=withoutScripts(html('/products/geocell/cost'))
-  for (const term of ['AGT-GS100','$2,474.80','$5,444.56','37.5%','931 yd²','561-2','62P01','$3,257','per cubic yard']) assert.ok(content.includes(term),term)
-  for (const host of ['www.agtec.com','www.homedepot.com','www.codot.gov','apps.dot.illinois.gov','www.nrcs.usda.gov','centraltexasmaterials.com','atlas-recycling.com','www.terrabaymaterials.com','www.vanderlinderecycling.com']) {
+  for (const term of ['AGT-GS100','$2,474.80','$5,444.56','37.5%','931 yd²','27,875 ft²','$5,575','561-2','62P01','$3,257','per cubic yard']) assert.ok(content.includes(term),term)
+  for (const host of ['maritimefare.com','www.5688.cn','www.agtec.com','www.homedepot.com','www.codot.gov','apps.dot.illinois.gov','www.nrcs.usda.gov','centraltexasmaterials.com','atlas-recycling.com','www.terrabaymaterials.com','www.vanderlinderecycling.com']) {
     assert.ok(hrefs(content).some(h=>h.startsWith('https://'+host+'/')),host)
   }
 })
