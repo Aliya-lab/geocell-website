@@ -120,10 +120,10 @@ test('project, distributor and delivered cost links use distinct editable reques
 })
 
 test('road budgets match all three published subtotals and freight can reverse the result',()=>{
-  const rows=budgetExamples.map(item=>compareBudget(item.values))
+  const rows=['retail','separate','shared'].map(id=>compareBudget(budgetExamples.find(item=>item.id===id).values))
   assert.deepEqual(rows.map(r=>r.withGeocell),[1932813,1762400,1582400])
   assert.ok(rows.every(r=>r.conventional===1600000 && r.panelLimit===480000))
-  const shared=budgetExamples[2].values
+  const shared=budgetExamples.find(item=>item.id==='shared').values
   assert.equal(rows[2].difference,-17600)
   assert.equal(rows[2].shippingLimit,177600)
   assert.equal(compareBudget({...shared,shipping:'1,776'}).difference,0)
@@ -132,4 +132,17 @@ test('road budgets match all three published subtotals and freight can reverse t
   assert.equal(compareBudget({...shared,baseline:'0.50',rate:'0.01'}).conventional,1)
   assert.equal(compareBudget(emptyBudget),null)
   for(const bad of ['','-1','NaN','1e5','1,0','1.111','10000001']) assert.equal(compareBudget({...shared,work:bad}),null)
+})
+
+test('equal tons and the two Texas trucking bills change the comparison',()=>{
+  const tx=budgetExamples.find(i=>i.id==='texas').values
+  const equal=budgetExamples.find(i=>i.id==='equal').values
+  assert.equal(compareBudget(equal).difference,582400)
+  const r=compareBudget(tx)
+  assert.equal(r.conventional,(400*24+20*119)*100)
+  assert.equal(r.withGeocell,(250*24+12*119+95+4624+1200)*100)
+  assert.equal(r.panelLimit,325700)
+  assert.equal(r.difference,136700)
+  for (const v of ['', '1.001', '-50']) assert.equal(compareBudget({...tx,cellHaul:v}),null)
+  assert.equal(compareBudget({...tx,baseHaul:'0',cellHaul:'0'}).difference,222400)
 })

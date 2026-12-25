@@ -362,6 +362,25 @@ try {
       const selector='a[href*="intent='+intent+'"]'
       if (intent==='delivered-cost') {
         await go('/products/geocell/cost','#budget-shared')
+        assert.ok(await evaluate(`(()=>{
+          const box=document.querySelector('#ocean-freight')
+          const note=box.querySelector('#freight-validity')
+          const table=box.querySelector('table')
+          return box.querySelectorAll('tbody time').length===4 &&
+            !!document.querySelector('#compare-costs a[href="#ocean-freight"]') &&
+            note.innerText.includes('expiry date') && note.offsetHeight>0 &&
+            note.getBoundingClientRect().bottom<=table.getBoundingClientRect().top &&
+            table.getBoundingClientRect().right<=innerWidth+1 && box.scrollWidth<=box.clientWidth+1
+        })()`),'visible historical freight notice and dated port table '+width)
+        for (const [id,total] of [['equal','$5,824.00 more'],['texas','$1,367.00 more']]) {
+          await center('#budget-'+id)
+          await tap('#budget-'+id,width,height,mobile)
+          await until(()=>evaluate('document.querySelector("#budget-result")?.innerText.includes('+JSON.stringify(total)+')'),'local freight '+id)
+        }
+        assert.ok(await evaluate('document.querySelector("#budget-itemized").checked && document.querySelector("#budget-baseHaul").value==="2380" && document.querySelector("#budget-cellHaul").value==="1523" && document.documentElement.scrollWidth<=innerWidth+1'))
+        await center('#budget-itemized')
+        await evaluate('document.querySelector("#budget-itemized").click()')
+        await until(()=>evaluate('!document.querySelector("#budget-baseHaul") && !document.querySelector("#budget-result") && !document.querySelector("#budget-rate").value'), 'prevent haul double counting')
         for (const [id,total] of [['retail','$19,328.13'],['separate','$17,624.00'],['shared','$176.00 less']]) {
           await center('#budget-'+id)
           await tap('#budget-'+id,width,height,mobile)
