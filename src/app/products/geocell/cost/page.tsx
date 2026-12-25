@@ -19,7 +19,7 @@ const guide: ApplicationGuideData = {
   intro: 'A price per panel only makes sense when you know how much area the panel covers. Use the expanded dimensions and a consistent delivery basis to compare offers.',
   inquiryHref: '/contact?product=geocell',
   inquiryLabel: 'Request a geocell quote',
-  quickLink: { href: '/products/geocell/calculator', label: 'Calculate panel quantities →' },
+  quickLink: { href: '#compare-costs', label: 'Compare gravel and geocell costs →' },
   sections: [
     {
       heading: 'How to compare geocell prices',
@@ -41,6 +41,7 @@ const guide: ApplicationGuideData = {
   ],
   boundary: 'Actual prices, panel coverage, availability and shipping terms depend on the offer for your project. The project designer confirms the required system and layout.',
   links: [
+    { href: '/products/geocell#bulk-orders', label: 'Project bids and distributor bulk orders' },
     { href: '/products/geocell#specifications', label: 'Compare PCA grades and cell dimensions' },
     { href: '/products/geocell/calculator', label: 'Calculate geocell panel quantities' },
     { href: '/products/geocell/road-base', label: 'Road base and access road procurement' },

@@ -358,6 +358,34 @@ try {
       await until(()=>evaluate('location.pathname==="/contact" && document.querySelector("#projectType")?.value==="PCA Geocell" && document.querySelector("#message")?.value.includes('+JSON.stringify(phrase)+')'), 'field inquiry '+ref)
     }
     console.log('PASS field photos, captions and field inquiries',width)
+    for (const [intent,phrase] of [['project-bid','project bid'],['distributor','trial order'],['delivered-cost','delivered panel costs']]) {
+      const selector='a[href*="intent='+intent+'"]'
+      if (intent==='delivered-cost') {
+        await go('/products/geocell/cost','#budget-shared')
+        for (const [id,total] of [['retail','$19,328.13'],['separate','$17,624.00'],['shared','$176.00 less']]) {
+          await center('#budget-'+id)
+          await tap('#budget-'+id,width,height,mobile)
+          await until(()=>evaluate('document.querySelector("#budget-result")?.innerText.includes('+JSON.stringify(total)+')'), 'budget '+id)
+        }
+        await evaluate(`(()=>{const el=document.querySelector('#budget-shipping');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,'1800');el.dispatchEvent(new Event('input',{bubbles:true}));return true})()`)
+        await until(()=>evaluate('document.querySelector("#budget-result")?.innerText.includes("$24.00 more")'), 'freight reversal')
+        assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'), 'budget result overflow '+width)
+        await center('#budget-reset')
+        await tap('#budget-reset',width,height,mobile)
+        await until(()=>evaluate('!document.querySelector("#budget-result") && !document.querySelector("#budget-shipping").value'), 'clear costs')
+        await center('#budget-shared')
+        await tap('#budget-shared',width,height,mobile)
+        await until(()=>evaluate('!!document.querySelector("#budget-result")'),'reload example')
+      } else {
+        await go('/products/geocell',selector)
+      }
+      await center(selector)
+      await tap(selector,width,height,mobile)
+      await until(()=>evaluate('location.pathname==="/contact" && document.querySelector("#projectType")?.value==="PCA Geocell" && document.querySelector("#message")?.value.includes('+JSON.stringify(phrase)+')'), 'RFQ prefill '+intent)
+      assert.equal(await evaluate('location.search+location.hash'),'?product=geocell&intent='+intent)
+      assert.ok(await evaluate('!document.querySelector("#message").readOnly && !/3024|1600|4624/.test(document.querySelector("#message").value)'))
+    }
+    console.log('PASS project bid, distributor, cost comparisons and price-free RFQs',width)
     await go('/products/geocell','#quote-grade')
     assert.ok(await evaluate('Array.from(document.querySelectorAll("#specifications [role=region], #specifications th, #specifications td")).every(e=>e.scrollWidth<=e.clientWidth+1)'), 'full grade and geometry data visible '+width)
     await until(()=>evaluate(`(()=>{const g=document.querySelector('#quote-grade');g.value='C';g.dispatchEvent(new Event('change',{bubbles:true}));return !!document.querySelector('#specifications a[href*="grade=C"]')})()`),'grade selection')

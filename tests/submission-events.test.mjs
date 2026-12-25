@@ -54,3 +54,28 @@ test('calculator review respects consent and carries no project inputs or lead e
     assert.doesNotMatch(JSON.stringify(calls),/80x10|generate_lead/)
   } finally {delete globalThis.window}
 })
+
+import { trackGeocellQuote } from '../src/lib/trackSubmission.ts'
+test('RFQ starts are opt-in and omit entered costs, contact data and conversion events', () => {
+  const calls = []
+  globalThis.window = {location:{hostname:'preview.vercel.app',search:'?price=4624'},gtag:(...args)=>calls.push(args)}
+  try {
+    window.__sylvaAnalyticsGranted=true
+    trackGeocellQuote('project-bid')
+    window.location.hostname='www.sylvageo.com'
+    window.__sylvaAnalyticsGranted=false
+    trackGeocellQuote('distributor')
+    assert.equal(calls.length,0)
+    window.__sylvaAnalyticsGranted=true
+    for (const intent of ['project-bid','distributor','delivered-cost']) {
+      trackGeocellQuote(intent)
+      const [[command,name,data]]=calls.splice(0)
+      assert.equal(command,'event')
+      assert.equal(name,'geocell_quote_start')
+      assert.equal(data.quote_intent,intent)
+      assert.doesNotMatch(JSON.stringify(data),/4624|price|generate_lead/)
+    }
+    window.gtag=()=>{throw Error('blocked')}
+    trackGeocellQuote('delivered-cost')
+  } finally { delete globalThis.window }
+})

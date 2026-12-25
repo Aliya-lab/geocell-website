@@ -61,6 +61,7 @@ const guide: ApplicationGuideData = {
   ],
   boundary: 'Reference values and named test methods do not establish certification, agency approval, contractual acceptance criteria, a particular service life or equivalent performance to another material. The project designer and buyer determine the required specification and applicable evidence.',
   links: [
+    { href: '/products/geocell#bulk-orders', label: 'Project bids and distributor bulk orders' },
     { href: '/products/geocell/cost', label: 'Geocell cost per square foot and per m²' },
     { href: '/products/geocell/installation', label: 'Geocell installation checklist' },
     { href: '/products/geocell#specifications', label: 'Compare A–D reference grade values and panel geometry' },

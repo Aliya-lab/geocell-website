@@ -38,3 +38,16 @@ export function trackGeocellReview(mode: 'project' | 'quote') {
     })
   } catch { /* Navigation must still work. */ }
 }
+
+// Distinguish the three RFQ entry points without recording prices or declaring a lead.
+export function trackGeocellQuote(intent: 'project-bid' | 'distributor' | 'delivered-cost') {
+  if (typeof window === 'undefined' || window.location.hostname !== 'www.sylvageo.com') return
+  const analytics = window as AnalyticsWindow
+  if (analytics.__sylvaAnalyticsGranted !== true) return
+  try {
+    analytics.gtag?.('event', 'geocell_quote_start', {
+      send_to: 'G-PX107W9NQP', product_line: 'geocell', quote_intent: intent,
+      page_location: 'https://www.sylvageo.com/products/geocell' + (intent === 'delivered-cost' ? '/cost' : ''),
+    })
+  } catch { /* A blocked tag must not interrupt navigation. */ }
+}
