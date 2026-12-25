@@ -15,6 +15,19 @@ export function getInquiryContext(search: string): InquiryContext {
   const allowedApplications = product === 'geocell' ? applications : ['Slope Protection', 'Channel Lining', 'Other']
   if (allowedApplications.includes(application)) context.application = application
 
+  if (product === 'geocell' && !application && !params.has('intent') && !params.has('grade')) {
+    switch (params.get('field')) {
+      case 'packing':
+        return { ...context, message: 'Please confirm panels per bundle, packed dimensions and gross weight for my geocell order. Delivery ZIP code or port and estimated area:' }
+      case 'face':
+        return { ...context, application: 'Retaining Wall', message: 'I am reviewing a layered geocell face. Please confirm which cross sections and course dimensions you need for a material quote.' }
+      case 'bend':
+        return { ...context, application: 'Channel Lining', message: 'I am comparing geocell options for a channel bend. Please advise which bank measurements and lining details you need.' }
+      case 'edge':
+        return { ...context, application: 'Slope Protection', message: 'I am reviewing geocell for bank protection at the waterline. Please confirm which site details you need to review the material requirements.' }
+    }
+  }
+
   // Preserve the existing project brief's complete, allowlisted Geocell payload.
   if (product === 'geocell') {
     const grade = params.get('grade') ?? ''

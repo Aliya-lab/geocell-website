@@ -76,3 +76,20 @@ test('drawing takeoff uses true slope length and only rounds after summing secti
   assert.doesNotMatch(draft.message,/58.24|\$/)
   for(const f of ['#measure-face-m-0-1-4x0','#measure-road-ft-9-0-4x2','#measure-rise-ft-1-1-2x2','#measure-face-m-0-0-2x2x3','#measure-area-m-0-0-1e4','#measure-__proto__-ft-0-0-2x2','#measure-area-ft-0-1-'+Array(11).fill('2').join('-')]) assert.equal(projectInquiry(f),null)
 })
+
+test('field examples prefill only the matching geocell request', () => {
+  for (const [field, application, phrase] of [
+    ['face','Retaining Wall','layered geocell face'],
+    ['edge','Slope Protection','waterline'],
+    ['bend','Channel Lining','channel bend'],
+    ['packing',undefined,'packed dimensions'],
+  ]) {
+    const q=getInquiryContext('?product=geocell&field='+field)
+    assert.equal(q.application, application)
+    assert.ok(q.message.includes(phrase))
+    assert.equal(getInquiryContext('?product=concrete-blanket&field='+field).message, undefined)
+  }
+  assert.equal(getInquiryContext('?product=geocell&field=__proto__').message, undefined)
+  assert.equal(getInquiryContext('?product=geocell&field=bend&application=Road+Subgrade').message, undefined)
+  assert.match(getInquiryContext('?product=geocell&intent=documents&field=packing').message,/technical document/)
+})

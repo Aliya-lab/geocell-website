@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ArchivePhoto } from '@/components/sections/GeocellField'
 import { ApplicationGuide, type ApplicationGuideData } from '@/components/sections/ApplicationGuide'
 
 const path = '/products/geocell/road-base'
@@ -57,5 +58,14 @@ const guide: ApplicationGuideData = {
 }
 
 export default function RoadBaseGuidePage() {
-  return <ApplicationGuide guide={guide} />
+  return <ApplicationGuide guide={guide}>
+    <section className="mb-8 grid sm:grid-cols-2 items-center gap-6">
+      <ArchivePhoto name="aggregate" />
+      <div>
+        <h2 className="text-2xl font-heading font-bold text-slate-rock-700">Separate panel area from stone quantity</h2>
+        <p className="mt-3 leading-relaxed text-slate-rock-600">The exposed edge shows where the cells end. Measure road length and width for panel coverage. Use the approved cross section to price the fill inside the cells and any cover above them separately.</p>
+        <a href="/products/geocell/calculator#estimate" className="mt-3 inline-flex items-center min-h-[44px] underline underline-offset-4 text-eco-forest-800">Estimate coverage from road dimensions →</a>
+      </div>
+    </section>
+  </ApplicationGuide>
 }

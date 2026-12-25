@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ArchivePhoto } from '@/components/sections/GeocellField'
 import { ApplicationGuide, type ApplicationGuideData } from '@/components/sections/ApplicationGuide'
 
 const path = '/products/geocell/installation'
@@ -64,5 +65,14 @@ const guide: ApplicationGuideData = {
 export default function GuidePage() {
   return <ApplicationGuide guide={guide}>
     <aside className="mb-7 text-slate-rock-600 leading-relaxed">Scope checked December 25, 2026 against the <a className="underline" href="https://store.astm.org/d8269-21.html">ASTM D8269 guide scope</a>, <a className="underline" href="https://dot.ca.gov/programs/design/lap-erosion-control-design/tool-1-lap-erosion-control-toolbox/tool-1v-22-cellular-confinement">Caltrans slope guidance</a> and <a className="underline" href="https://xfer.services.ncdot.gov/dsplan/2026%20Highway%20Letting/03-17-26/Plans%20and%20Proposals/MECKLENBURG_HL-0025_C205013/Project%20Proposal%20Addendum1.pdf#page=103">NCDOT HL-0025</a>. That contract specifies approved products and seeded compost. Review each tender separately. These sources do not establish SylvaGeo approval.</aside>
+    <section id="field-details" className="mb-4 scroll-mt-24">
+      <h2 className="text-2xl font-heading font-bold text-slate-rock-700">Geocell installation details in the field</h2>
+      <div className="grid sm:grid-cols-2 gap-6 my-5">
+        <ArchivePhoto name="cells" />
+        <ArchivePhoto name="pin" />
+      </div>
+      <p className="leading-relaxed text-slate-rock-600">When requesting components, specify wall perforation separately from cell height. List pins for securing panels and connectors for joining adjacent panels as separate items. Use the approved fixing schedule for size, spacing and quantity.</p>
+    </section>
+    <a href="/cases#field-bend" className="inline-flex items-center min-h-[44px] mb-6 underline underline-offset-4 text-eco-forest-800">See how to measure each bank at a channel bend →</a>
   </ApplicationGuide>
 }

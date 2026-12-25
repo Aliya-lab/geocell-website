@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
+import { FieldPhoto, ArchivePhoto } from '@/components/sections/GeocellField'
 import { SpecTable } from '@/components/ui/SpecTable'
 import { Button } from '@/components/ui/Button'
 import { geocellProducts } from '@/data/geocell'
@@ -15,6 +16,7 @@ const subNavLinks = [
 ]
 const applicationGuides = [
   {
+    photo: 'aggregate' as const,
     heading: 'Road base and access roads',
     description: 'For civil roads, construction access and industrial vehicle routes. Share the subgrade assessment, traffic loads, aggregate and pavement section.',
     href: '/products/geocell/road-base',
@@ -22,6 +24,7 @@ const applicationGuides = [
     inquiryLabel: 'Request a road geocell quote',
   },
   {
+    photo: 'slope' as const,
     heading: 'Slope protection and erosion control',
     description: 'For engineered embankments and surface protection. Share the slope-face geometry, runoff, infill, anchorage and edge details.',
     href: '/products/geocell/slope-protection',
@@ -168,12 +171,21 @@ export function GeocellPageClient() {
           <div className="grid md:grid-cols-2 gap-4">
             {applicationGuides.map(item => (
               <article key={item.href} className="p-5 sm:p-6 border border-slate-rock-100 rounded-card bg-white shadow-card flex flex-col">
-                <h3 className="font-heading text-xl font-semibold text-slate-rock-700">{item.heading}</h3>
+                <ArchivePhoto name={item.photo} />
+                <h3 className="mt-4 font-heading text-xl font-semibold text-slate-rock-700">{item.heading}</h3>
                 <p className="text-slate-rock-600 mt-3 flex-1 leading-relaxed">{item.description}</p>
                 <a className={textLink + ' mt-3'} href={item.href}>{item.heading.startsWith('Road') ? 'Road procurement guide →' : 'Slope procurement guide →'}</a>
                 <Button variant="secondary" href={item.inquiryHref} className="min-h-[48px] mt-2 self-start">{item.inquiryLabel}</Button>
               </article>
             ))}
+          </div>
+          <div className="grid md:grid-cols-[2fr_3fr] gap-5 md:gap-8 items-center mt-8" id="field-notes">
+            <FieldPhoto example="face" />
+            <div>
+              <h3 className="text-xl font-heading font-semibold text-slate-rock-700">Which area should you measure for a geocell quote?</h3>
+              <p className="mt-3 leading-relaxed text-slate-rock-600">For a single layer on a slope, measure along the ground from crest to toe. For a layered face like this one, include a cross section showing how far each layer extends into the fill. A front view leaves that depth hidden.</p>
+              <a className={textLink + ' mt-2'} href="/cases#geocell-field">See field photos and measurement notes →</a>
+            </div>
           </div>
           <p className="text-sm text-slate-rock-600 mt-5">For channels, mining routes, riverbanks and retaining structures, share the engineering requirements specific to the site.</p>
           <div className="flex flex-wrap gap-x-6">
@@ -200,7 +212,15 @@ export function GeocellPageClient() {
           </div>
           <h3 className="mt-6 text-xl font-semibold text-slate-rock-700">From the panel drawing to delivery</h3>
           <p className="mt-3 text-slate-rock-600">A cell opening is only one pocket in the expanded panel. Our dimensional schedule covers 24 reference configurations. For example, a 712 mm weld spacing and 100 mm height entry lists a 520 × 448 mm cell and a 5.20 × 11.20 m panel. Confirm the expansion dimensions on the current drawing before ordering.</p>
-          <p className="mt-3 text-slate-rock-600">Panels are bundled and strapped for transport. For a freight comparison, request the bundle count, packed dimensions, gross weight and identification against the proposed order. Share the destination ZIP code or port and any space available in an existing shipment.</p>
+          <div id="packing" className="grid mt-6 md:grid-cols-[2fr_3fr] items-center gap-5 md:gap-8 scroll-mt-32">
+            <ArchivePhoto name="packing" />
+            <div className="space-y-3 text-slate-rock-600 leading-relaxed">
+              <h3 className="text-xl font-semibold text-slate-rock-700">How are geocell panels packed for delivery?</h3>
+              <p>Panels are bundled and strapped for transport. Expanded coverage tells you how much ground a panel covers. For a freight quote, ask for the packed dimensions, panels per bundle, bundle count and gross weight for your order.</p>
+              <p>Send the destination ZIP code or port and any space available in an existing shipment. At receipt, compare the bundle count and labels with the packing list. Photograph damaged edges or broken straps before unpacking.</p>
+              <a className={textLink} href="/contact?product=geocell&amp;field=packing">Request packing and freight details →</a>
+            </div>
+          </div>
           <p className="mt-3 text-sm text-slate-rock-600">Reference basis: SylvaGeo model schedule and packaging instructions reviewed December 25, 2026. Ask for the applicable drawing revision and test documentation for your specification.</p>
           <p className="mt-3 text-sm text-slate-rock-600">Online reference values do not constitute current batch results, certification or project approval. Request the applicable documents rather than relying on obsolete copies.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-5">
