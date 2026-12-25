@@ -1,5 +1,6 @@
 'use client'
 
+import { SourceNote } from '@/components/sections/SourceNote'
 import { trackGeocellQuote } from '@/lib/trackSubmission'
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
@@ -164,6 +165,14 @@ export function GeocellPageClient() {
             <Button href={'/contact?product=geocell' + (grade ? '&grade=' + grade : '')} className="min-h-[48px]">{grade ? 'Request a Type ' + grade + ' quote' : 'Request pricing'}</Button>
             <a href="/products/geocell/specifications" className={textLink}>Review tolerances and test methods →</a>
           </div>
+          <SourceNote
+            path="/products/geocell"
+            title="PCA geocell grades and dimensions"
+            summary="Grades A–D describe material and weld properties. Nominal heights of 100, 120, 150 and 200 mm are separate choices. Confirm the combination on the order drawing."
+            source="Geocell Specification, p. 1 (grade columns) and Geocell Models, p. 1 (nominal geometry)."
+            href="/products/geocell/specifications#reference"
+            label="Check methods and tolerances"
+          />
         </section>
 
         <section id="applications" className={sectionClass}>

@@ -1,3 +1,4 @@
+import { SourceNote } from '@/components/sections/SourceNote'
 import { ProjectTakeoff } from './ProjectTakeoff'
 import type { Metadata } from 'next'
 import { ApplicationGuide, type ApplicationGuideData } from '@/components/sections/ApplicationGuide'
@@ -53,5 +54,16 @@ const guide: ApplicationGuideData = {
 }
 
 export default function GuidePage() {
-  return <ApplicationGuide guide={guide}><ProjectTakeoff /><PanelCalculator /></ApplicationGuide>
+  return <ApplicationGuide guide={guide}>
+    <ProjectTakeoff />
+    <PanelCalculator />
+    <SourceNote
+      path="/products/geocell/calculator"
+      title="Panel count by area"
+      summary="Divide net installation area by the expanded coverage of one quoted panel in the same units. Round up once. Check cuts and layout separately before ordering."
+      source="SylvaGeo area calculation. The sample uses 5.20 × 11.20 m from Geocell Models, p. 1. This example does not specify a panel for your site."
+      href="/products/geocell#reference"
+      label="Check the geometry reference"
+    />
+  </ApplicationGuide>
 }

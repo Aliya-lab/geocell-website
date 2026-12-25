@@ -1,3 +1,4 @@
+import { SourceNote } from '@/components/sections/SourceNote'
 import Link from 'next/link'
 import { GeocellFieldGallery } from '@/components/sections/GeocellField'
 
@@ -52,6 +53,14 @@ export function CasesPageClient() {
           <Link href="/support#project-brief" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Prepare a geocell project brief</Link>
         </div>
         <GeocellFieldGallery />
+        <SourceNote
+          path="/cases"
+          title="What the field photos show"
+          summary="The photos show visible features such as layered faces and the edges of channel linings. Use a drawing to establish dimensions, quantities and design requirements."
+          source="SylvaGeo application archive. The photographs are anonymous and do not establish who supplied the materials or how they performed."
+          href="/cases#geocell-field"
+          label="View photos and measurement notes"
+        />
         <h3 className="mb-5 font-heading text-2xl font-bold text-slate-rock-700">What to include in a geocell inquiry</h3>
         <ApplicationCards items={geocellApplications} product="geocell" />
       </section>
