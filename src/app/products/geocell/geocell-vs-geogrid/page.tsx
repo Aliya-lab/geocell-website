@@ -18,7 +18,17 @@ const guide: ApplicationGuideData = {
   intro: 'Geocell expands into three-dimensional cells that hold infill. Geogrid forms a planar grid with open apertures. Start by checking the function and layer position shown on the pavement section.',
   inquiryHref: '/contact?product=geocell&intent=documents',
   inquiryLabel: 'Request geocell documentation',
+  quickLink: { href: '/products/geocell/calculator', label: 'Estimate the geocell area →' },
   sections: [
+    {
+      heading: 'Reading a US contractor’s takeoff',
+      paragraphs: ['Suppose a 500 ft × 20 ft access road shows a geogrid layer under the base and geocell in a separate layer. Each full-width layer has 10,000 ft² of net coverage. Keep the two quantities separate. One does not offset the other.'],
+      items: [
+        { name: 'Planar grid line item', detail: 'Request roll width and length, permitted direction, overlap schedule and required junction or tensile test criteria. Price the rolls and any specified installation items.' },
+        { name: 'Cellular confinement line item', detail: 'Request expanded panel dimensions, cell height, weld tests, connections and any edge treatment. Price infill, cover and placement separately when excluded from supply.' },
+        { name: 'If the bid only says “ground grid”', detail: 'Request the drawing detail, material specification and accepted products before comparing a retail driveway grid with an engineered road system.' },
+      ],
+    },
     {
       heading: 'How the two systems differ',
       paragraphs: ['The distinction matters when an estimate simply lists “stabilization grid.” Ask for a section detail before counting panels or rolls.'],

@@ -40,3 +40,17 @@ test('submission analytics handles unavailable tags, origin and successful respo
     delete globalThis.window
   }
 })
+
+import {trackGeocellReview} from '../src/lib/trackSubmission.ts'
+test('calculator review respects consent and carries no project inputs or lead event',()=>{
+  const calls=[]
+  globalThis.window={location:{hostname:'www.sylvageo.com',hash:'#measure-road-ft-0-1-80x10'},gtag:(...args)=>calls.push(args)}
+  try {
+    trackGeocellReview('project')
+    assert.equal(calls.length,0)
+    window.__sylvaAnalyticsGranted=true
+    trackGeocellReview('project')
+    assert.equal(calls[0][1],'geocell_review_inquiry')
+    assert.doesNotMatch(JSON.stringify(calls),/80x10|generate_lead/)
+  } finally {delete globalThis.window}
+})

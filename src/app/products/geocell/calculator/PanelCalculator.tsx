@@ -1,5 +1,6 @@
 'use client'
 
+import { trackGeocellReview } from '@/lib/trackSubmission'
 import { useState } from 'react'
 import { estimatePanels } from '@/lib/geocellEstimate'
 
@@ -25,8 +26,8 @@ export function PanelCalculator() {
     { id: 'panel-price', label: 'Your price per panel in USD (optional)', value: price, set: setPrice },
   ]
   return (
-    <section id="estimate" aria-labelledby="estimate-heading" className="mb-10 scroll-mt-24">
-      <h2 id="estimate-heading" className="text-2xl font-heading font-bold text-slate-rock-700">How many panels do I need?</h2>
+    <section id="quoted-panel" aria-labelledby="estimate-heading" className="mb-10 scroll-mt-24">
+      <h2 id="estimate-heading" className="text-2xl font-heading font-bold text-slate-rock-700">How many panels do I need with a quoted panel size?</h2>
       <p className="mt-3 mb-5 text-slate-rock-600">Use the net surface area and the expanded coverage of one panel from your drawing or quote. Changing units clears the inputs.</p>
       <div className="grid md:grid-cols-2 border border-slate-rock-100 rounded-card overflow-hidden">
         <div className="bg-white p-5 sm:p-6 space-y-4">
@@ -59,7 +60,7 @@ export function PanelCalculator() {
           </div>
           <p className="mt-5 text-sm leading-relaxed text-slate-rock-100">The count rounds up by area only. Check cuts, curves, joints and other allowances against the layout. Pricing uses your own input and excludes accessories, freight, tax and installation.</p>
           {result && <>
-            <a id="review-estimate" className="inline-flex items-center mt-6 min-h-[48px] px-4 py-3 bg-white rounded-btn text-eco-forest-900 font-semibold hover:bg-eco-forest-50"
+            <a onClick={()=>trackGeocellReview('quote')} id="review-estimate" className="inline-flex items-center mt-6 min-h-[48px] px-4 py-3 bg-white rounded-btn text-eco-forest-900 font-semibold hover:bg-eco-forest-50"
               href={'/contact?product=geocell#takeoff-' + unit + '-' + result.area + '-' + result.coverage}>Review quantities in inquiry →</a>
             <p className="text-sm mt-3 text-slate-rock-100">The link carries the areas into an editable inquiry. Your price stays on this page.</p>
           </>}

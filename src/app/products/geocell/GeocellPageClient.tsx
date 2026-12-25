@@ -113,7 +113,7 @@ export function GeocellPageClient() {
             </dl>
             <p className="mt-3 text-sm text-slate-rock-600">Reference grades and dimensions are independent order parameters. Confirm your required configuration and availability before purchase.</p>
             <a className={textLink + ' mt-2'} href="/products/geocell/specifications">Technical specifications and tolerances →</a>
-            <a className={textLink + ' sm:ml-5'} href="/products/geocell/calculator">Panel calculator →</a>
+            <a className={textLink + ' sm:ml-5'} href="/products/geocell/calculator">Estimate from road or slope dimensions →</a>
           </div>
           <figure className="min-w-0">
             <Image src="/images/product-hero.webp" alt="Expanded geocell panels showing the cellular product form" width={1280} height={720} className="w-full h-auto rounded-card border border-slate-rock-100" />
@@ -140,7 +140,7 @@ export function GeocellPageClient() {
               <p className="text-sm text-slate-rock-600 mt-4">Not a grade-to-size mapping. Confirm order-specific drawings, tolerances, finish and perforation.</p>
             </div>
             <div>
-              <h3 className="text-xl font-heading font-semibold text-slate-rock-700 mb-3">Reference nominal panel geometry</h3>
+              <h3 className="text-xl font-heading font-semibold text-slate-rock-700 mb-3">Nominal cell dimensions by weld spacing</h3>
               <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Reference panel geometry">
                 <table className="w-full text-sm text-left">
                   <thead className="bg-slate-rock-700 text-white"><tr><th scope="col" className="p-3">Weld spacing (mm)</th><th scope="col" className="p-3">Nominal cell dimensions (mm)</th></tr></thead>
@@ -198,6 +198,10 @@ export function GeocellPageClient() {
               </div>
             ))}
           </div>
+          <h3 className="mt-6 text-xl font-semibold text-slate-rock-700">From the panel drawing to delivery</h3>
+          <p className="mt-3 text-slate-rock-600">A cell opening is only one pocket in the expanded panel. Our dimensional schedule covers 24 reference configurations. For example, a 712 mm weld spacing and 100 mm height entry lists a 520 × 448 mm cell and a 5.20 × 11.20 m panel. Confirm the expansion dimensions on the current drawing before ordering.</p>
+          <p className="mt-3 text-slate-rock-600">Panels are bundled and strapped for transport. For a freight comparison, request the bundle count, packed dimensions, gross weight and identification against the proposed order. Share the destination ZIP code or port and any space available in an existing shipment.</p>
+          <p className="mt-3 text-sm text-slate-rock-600">Reference basis: SylvaGeo model schedule and packaging instructions reviewed December 25, 2026. Ask for the applicable drawing revision and test documentation for your specification.</p>
           <p className="mt-3 text-sm text-slate-rock-600">Online reference values do not constitute current batch results, certification or project approval. Request the applicable documents rather than relying on obsolete copies.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-5">
             <Button href="/contact?product=geocell&amp;intent=documents" className="min-h-[48px]">Request geocell technical documents</Button>
