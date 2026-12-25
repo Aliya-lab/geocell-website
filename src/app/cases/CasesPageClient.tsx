@@ -35,7 +35,7 @@ export function CasesPageClient() {
   return (
     <div className="max-w-[1200px] mx-auto px-6 py-12 md:py-16">
       <h1 className="text-3xl md:text-4xl font-heading font-bold text-slate-rock-700">Geocell and Concrete Blanket Applications</h1>
-      <p className="mt-4 mb-8 max-w-3xl">Review geocell field photos and prepare a material inquiry for a road, slope, channel or erosion-control project. Choose the application closest to your drawings.</p>
+      <p className="mt-4 mb-8 max-w-3xl">Use these anonymous field photos to identify panel layouts and measurements for your inquiry. The photos do not verify a project location, completion date, customer, supplier or performance result.</p>
       <nav aria-label="Application groups" className="flex flex-wrap gap-x-6 gap-y-2 mb-10 text-eco-forest-800 font-medium">
         <a href="#geocell-applications" className="inline-flex min-h-[44px] items-center underline underline-offset-4">PCA Geocell applications</a>
         <a href="#gccm-applications" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Concrete Blanket (GCCM) applications</a>

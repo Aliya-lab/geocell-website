@@ -89,7 +89,7 @@ export function GeocellPageClient() {
             PCA Geocell for Ground Stabilization and Erosion Control
           </h1>
           <p className="text-slate-rock-200 text-center mt-3 max-w-xl mx-auto">
-            Cellular confinement panels for road base stabilization, slope protection and channel lining. Compare material grades, panel geometry and procurement requirements.
+            Cellular confinement panels for road base stabilization, slope protection and channel lining. Grades A–D describe material and weld properties. Specify cell height and weld spacing separately.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-5 md:mt-7">
             <Button variant="primary" href="/contact?product=geocell" className="min-h-[48px]">
@@ -115,7 +115,7 @@ export function GeocellPageClient() {
               <div className="grid grid-cols-[1fr_1.2fr] gap-2 py-3"><dt className="font-semibold">Nominal cell heights</dt><dd>100, 120, 150, 200 mm</dd></div>
               <div className="grid grid-cols-[1fr_1.2fr] gap-2 py-3"><dt className="font-semibold">Nominal weld spacings</dt><dd>330, 356, 445, 600, 660, 712 mm</dd></div>
             </dl>
-            <p className="mt-3 text-sm text-slate-rock-600">Reference grades and dimensions are independent order parameters. Confirm your required configuration and availability before purchase.</p>
+            <p className="mt-3 text-sm text-slate-rock-600">Which cell height goes with Type A? The grade alone does not determine height. Choose the required geometry from the project drawing and confirm availability for that grade.</p>
             <a className={textLink + ' mt-2'} href="/products/geocell/specifications">Technical specifications and tolerances →</a>
             <a className={textLink + ' sm:ml-5'} href="/products/geocell/calculator">Estimate from road or slope dimensions →</a>
           </div>
@@ -223,7 +223,7 @@ export function GeocellPageClient() {
             </div>
           </div>
           <p className="mt-3 text-sm text-slate-rock-600">Reference basis: SylvaGeo model schedule and packaging instructions reviewed December 25, 2026. Ask for the applicable drawing revision and test documentation for your specification.</p>
-          <p className="mt-3 text-sm text-slate-rock-600">Online reference values do not constitute current batch results, certification or project approval. Request the applicable documents rather than relying on obsolete copies.</p>
+          <p className="mt-3 text-sm text-slate-rock-600">Online reference values do not constitute current batch results, certification or project approval. If an older sheet pairs each grade with one height, use the separate grade and geometry tables above and request a current drawing for your order.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-5">
             <Button href="/contact?product=geocell&amp;intent=documents" className="min-h-[48px]">Request geocell technical documents</Button>
             <a href="/products/geocell/specifications" className={textLink}>Technical submittal checklist →</a>
