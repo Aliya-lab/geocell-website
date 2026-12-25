@@ -4,7 +4,7 @@ import { ApplicationGuide, type ApplicationGuideData } from '@/components/sectio
 
 const path = '/products/geocell/road-base'
 const title = 'Geocell for Road Base and Access Roads'
-const description = 'Estimate geocell for gravel access roads and driveways in square feet or square yards. Compare panel coverage, aggregate and delivery for a contractor quote.'
+const description = 'Estimate geocell for gravel access roads and temporary construction roads over weak subgrade. Check bid quantities, test data and quote scope.'
 
 export const metadata: Metadata = {
   title, description,
@@ -21,6 +21,14 @@ const guide: ApplicationGuideData = {
   inquiryLabel: 'Request a road geocell quote',
   quickLink: { href: '/products/geocell/calculator#estimate', label: 'Calculate road coverage →' },
   sections: [
+    {
+      heading: 'What changes on a weak subgrade?',
+      paragraphs: [
+        'Mark soft or wet stretches by station on the plan. For each stretch, send available soil test results, moisture conditions, loaded axle weights, expected passes and turning areas. If you have a CBR value, identify the sampling depth and whether the test was soaked. Ask the designer which sections require cellular confinement.',
+        'For a temporary haul road, separate initial supply from maintenance, removal and reinstatement. Show the stabilized construction entrance as its own detail. Check the sediment track-out requirements before counting any entrance area as road panels.',
+        'A working platform for a crane or piling rig needs a separate engineering assessment for the equipment and operating conditions. A haul-road takeoff cannot establish platform bearing capacity.',
+      ],
+    },
     {
       heading: 'How much geocell does a gravel access road need?',
       paragraphs: [
@@ -83,6 +91,24 @@ export default function RoadBaseGuidePage() {
         <p className="mt-3 leading-relaxed text-slate-rock-600">The exposed edge shows where the cells end. Measure road length and width for panel coverage. Use the approved cross section to price the fill inside the cells and any cover above them separately.</p>
         <a href="/products/geocell/calculator#estimate" className="mt-3 inline-flex items-center min-h-[44px] underline underline-offset-4 text-eco-forest-800">Estimate coverage from road dimensions →</a>
       </div>
+    </section>
+    <section id="construction-road" className="mb-8 scroll-mt-28 rounded-card bg-white p-5 sm:p-7 border border-slate-rock-100">
+      <h2 className="text-2xl font-heading font-bold text-slate-rock-700">How much geocell goes under a temporary construction road?</h2>
+      <p className="mt-3 leading-relaxed">Suppose the drawing calls for panels along 270 ft of a 12 ft lane. One 45 ft stretch widens to 20 ft for trucks to pass. Count only the extra width there.</p>
+      <dl className="my-4 divide-y divide-slate-rock-100 text-slate-rock-700">
+        <div className="flex flex-wrap justify-between gap-2 py-3"><dt>Lane · 270 × 12 ft</dt><dd>3,240 ft²</dd></div>
+        <div className="flex flex-wrap justify-between gap-2 py-3"><dt>Extra width · 45 × (20 − 12) ft</dt><dd>360 ft²</dd></div>
+        <div className="flex flex-wrap justify-between gap-2 py-3 font-semibold"><dt>Net area for one layer</dt><dd>3,600 ft² = 400 SY</dd></div>
+      </dl>
+      <p className="leading-relaxed">If the bid sheet already includes the widening, enter 400 SY once under Known net area. Check the cutting layout and the separate aggregate quantity before ordering.</p>
+      <a href="/products/geocell/calculator#estimate" className="inline-flex min-h-[44px] items-center underline underline-offset-4 text-eco-forest-800 font-medium">Check the bid area in the calculator →</a>
+    </section>
+    <section id="bid-evidence" className="mb-8 scroll-mt-28">
+      <h2 className="text-2xl font-heading font-bold text-slate-rock-700">What evidence does a cellular confinement bid require?</h2>
+      <p className="mt-3 leading-relaxed">Ask which manufacturer documents, test reports and drawings must accompany the bid. If the specification gives seam peel as a force in pounds, check how the sample was tested. SylvaGeo lists peel force per unit width in kN/m. Confirm the test procedure, specimen width and pull configuration before comparing results.</p>
+      <p className="mt-3 leading-relaxed">For a stabilized entrance, identify the separate plan item for sediment control. The US EPA describes measures such as gravel pads and vehicle wash stations. A road panel quantity alone does not address mud carried onto public roads.</p>
+      <a href="https://www.epa.gov/system/files/documents/2021-11/bmp-construction-track-out-controls.pdf#page=1" className="inline-flex min-h-[44px] items-center underline underline-offset-4 text-eco-forest-800 font-medium">US EPA · Construction track-out controls (PDF) ↗</a>
+      <p className="text-sm leading-relaxed text-slate-rock-600">The EPA guidance concerns sediment control. It gives no SylvaGeo approval or geocell design.</p>
     </section>
   </ApplicationGuide>
 }
