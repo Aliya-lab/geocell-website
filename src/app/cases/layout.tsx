@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Engineering Case Studies',
-  description: 'Real-world geocell engineering case studies across slope protection, road subgrade, channel lining, and mining applications worldwide.',
+  title: 'Geocell and Concrete Blanket Applications',
+  description: 'Review geocell field photographs, measurement notes and procurement checklists for geocell and concrete blanket applications.',
   alternates: { canonical: 'https://www.sylvageo.com/cases' },
 }
 

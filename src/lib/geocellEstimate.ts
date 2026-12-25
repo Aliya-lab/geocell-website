@@ -33,3 +33,61 @@ export function estimateMessage(fragment: string) {
     'Please confirm the actual panel configuration, layout allowance and pricing.',
   ].join('\n')
 }
+
+// Reference panel from the 24-row dimensional schedule, 712 mm weld spacing,
+// 100 mm height. The footprint is for quantity illustration only.
+export const referenceArea = 58.24
+export type Shape = 'road' | 'face' | 'rise' | 'area'
+export type Segment = { length: string; width: string; rise: string }
+export const useNames = { road: 'Road or access lane', face: 'Measured slope face', rise: 'Slope by horizontal run and rise', area: 'Known net area' }
+export const siteNotes = ['Conditions to confirm', 'Soft or wet ground', 'Heavy vehicle traffic', 'Surface erosion', 'Seasonal runoff']
+export const shippingNotes = ['Shipping to confirm', 'Separate shipment', 'Can consolidate with other imports', 'Local supply comparison']
+
+export function projectEstimate(shape: Shape, unit: string, parts: Segment[]) {
+  if (!Object.hasOwn(useNames, shape) || !['ft','m'].includes(unit) || !parts.length || parts.length > 10) return null
+  let area = 0
+  for (const part of parts) {
+    const a = hundredths(part.length)
+    const b = shape === 'area' ? 100 : hundredths(part.width)
+    const c = shape === 'rise' ? hundredths(part.rise) : 0
+    if (!a || !b || c === null) return null
+    area += Math.hypot(a,c) * b / 10000
+  }
+  if (area < 0.01 || area > 99999999) return null
+  const metric = unit === 'ft' ? area * 0.09290304 : area
+  const ratio = metric / referenceArea
+  const count = Math.ceil(ratio - Number.EPSILON * 8 * ratio)
+  return { area, metric, count, small: metric <= 100 + 1e-10 }
+}
+
+export function projectHash(shape: Shape, unit: string, parts: Segment[], site: number, shipping: number) {
+  const segments = parts.map(p => [p.length, ...(shape === 'area' ? [] : [p.width]), ...(shape === 'rise' ? [p.rise] : [])].join('x'))
+  return ['#measure',shape,unit,site,shipping,...segments].join('-')
+}
+
+export function projectInquiry(hash: string) {
+  if (hash.length > 410) return null
+  const [tag,kind,unit,s,h,...data] = hash.split('-')
+  if (tag !== '#measure' || !Object.hasOwn(useNames,kind) || !/^[0-4]$/.test(s) || !/^[0-3]$/.test(h)) return null
+  const shape = kind as Shape
+  const arity = shape === 'area' ? 1 : shape === 'rise' ? 3 : 2
+  if (data.some(line => line.split('x').length !== arity)) return null
+  const parts = data.map(line => {
+    const [length,width,rise] = line.split('x')
+    return { length,width,rise }
+  })
+  const result = projectEstimate(shape,unit,parts)
+  if (!result) return null
+  return {
+    application: shape === 'road' ? 'Road Subgrade' : shape === 'area' ? '' : 'Slope Protection',
+    message: [
+      'PCA Geocell pricing — ' + useNames[shape],
+      (shape === 'rise' ? 'Run × width × rise' : shape === 'area' ? 'Areas' : 'Length × width') +
+        ' (' + unit + (shape === 'area' ? '²' : '') + '): ' + data.join(', '),
+      'Net area: ' + Number(result.area.toFixed(4)) + ' ' + unit + '²',
+      siteNotes[Number(s)] + '. ' + shippingNotes[Number(h)] + '.',
+      'Please check the layout, panel size, order minimum and delivered cost.',
+      'Destination ZIP or port and required date: '
+    ].join('\n')
+  }
+}

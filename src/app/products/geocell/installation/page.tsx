@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ArchivePhoto } from '@/components/sections/GeocellField'
 import { ApplicationGuide, type ApplicationGuideData } from '@/components/sections/ApplicationGuide'
 
 const path = '/products/geocell/installation'
@@ -18,7 +19,17 @@ const guide: ApplicationGuideData = {
   intro: 'Use this checklist to coordinate the installer, designer and supplier before materials arrive. Check the current instructions for the exact panel and connection system on the project.',
   inquiryHref: '/contact?product=geocell&intent=documents',
   inquiryLabel: 'Request geocell documentation',
+  quickLink: { href: '/products/geocell/calculator', label: 'Estimate coverage from dimensions →' },
   sections: [
+    {
+      heading: 'Before delivery: read the bid item and the detail together',
+      paragraphs: ['Check whether the bill measures square feet, square yards or square metres. A bid quantity of 800 yd² means 7,200 ft². It does not establish how many panels to buy. Check the limits of payment, slope measurement basis, overlaps and whether accessories, infill and placement are included.'],
+      items: [
+        { name: 'Receiving', detail: 'Compare the bundle tags with the approved model, order quantity and drawing revision. Photograph any torn straps, damaged walls or suspect welds before separating affected bundles for review.' },
+        { name: 'First expanded panel', detail: 'Record the measured overall length, width and orientation beside the drawing dimensions. A matching cell height alone does not verify coverage. Confirm connection and edge details before repeating the layout.' },
+        { name: 'Before concealment', detail: 'Keep dated photos of joints, edge restraints and any specified anchor or tendon connections. Record the location, approved detail and any variations for the inspector.' },
+      ],
+    },
     {
       heading: 'What to verify before installation',
       paragraphs: ['Match the drawing revision to the delivered panels. Record the material identification, cell height, weld spacing, expanded dimensions and connection details before accepting a substitution.'],
@@ -52,5 +63,16 @@ const guide: ApplicationGuideData = {
 }
 
 export default function GuidePage() {
-  return <ApplicationGuide guide={guide} />
+  return <ApplicationGuide guide={guide}>
+    <aside className="mb-7 text-slate-rock-600 leading-relaxed">Scope checked December 25, 2026 against the <a className="underline" href="https://store.astm.org/d8269-21.html">ASTM D8269 guide scope</a>, <a className="underline" href="https://dot.ca.gov/programs/design/lap-erosion-control-design/tool-1-lap-erosion-control-toolbox/tool-1v-22-cellular-confinement">Caltrans slope guidance</a> and <a className="underline" href="https://xfer.services.ncdot.gov/dsplan/2026%20Highway%20Letting/03-17-26/Plans%20and%20Proposals/MECKLENBURG_HL-0025_C205013/Project%20Proposal%20Addendum1.pdf#page=103">NCDOT HL-0025</a>. That contract specifies approved products and seeded compost. Review each tender separately. These sources do not establish SylvaGeo approval.</aside>
+    <section id="field-details" className="mb-4 scroll-mt-24">
+      <h2 className="text-2xl font-heading font-bold text-slate-rock-700">Geocell installation details in the field</h2>
+      <div className="grid sm:grid-cols-2 gap-6 my-5">
+        <ArchivePhoto name="cells" />
+        <ArchivePhoto name="pin" />
+      </div>
+      <p className="leading-relaxed text-slate-rock-600">When requesting components, specify wall perforation separately from cell height. List pins for securing panels and connectors for joining adjacent panels as separate items. Use the approved fixing schedule for size, spacing and quantity.</p>
+    </section>
+    <a href="/cases#field-bend" className="inline-flex items-center min-h-[44px] mb-6 underline underline-offset-4 text-eco-forest-800">See how to measure each bank at a channel bend →</a>
+  </ApplicationGuide>
 }

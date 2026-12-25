@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { GeocellFieldGallery } from '@/components/sections/GeocellField'
 
 const geocellApplications = [
   ['Road subgrades', 'Subgrade test results, traffic loading, available aggregate and the proposed pavement section.', 'Road Subgrade'],
@@ -34,7 +35,7 @@ export function CasesPageClient() {
   return (
     <div className="max-w-[1200px] mx-auto px-6 py-12 md:py-16">
       <h1 className="text-3xl md:text-4xl font-heading font-bold text-slate-rock-700">Geocell and Concrete Blanket Applications</h1>
-      <p className="mt-4 mb-8 max-w-3xl">Prepare an inquiry for a road, slope, channel or erosion-control project. These are typical applications and procurement considerations, not completed SylvaGeo projects or project designs.</p>
+      <p className="mt-4 mb-8 max-w-3xl">Review geocell field photos and prepare a material inquiry for a road, slope, channel or erosion-control project. Choose the application closest to your drawings.</p>
       <nav aria-label="Application groups" className="flex flex-wrap gap-x-6 gap-y-2 mb-10 text-eco-forest-800 font-medium">
         <a href="#geocell-applications" className="inline-flex min-h-[44px] items-center underline underline-offset-4">PCA Geocell applications</a>
         <a href="#gccm-applications" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Concrete Blanket (GCCM) applications</a>
@@ -50,6 +51,8 @@ export function CasesPageClient() {
           <Link href="/products/geocell/specifications" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Geocell technical specifications and submittals</Link>
           <Link href="/support#project-brief" className="inline-flex min-h-[44px] items-center text-eco-forest-800 font-medium underline underline-offset-4">Prepare a geocell project brief</Link>
         </div>
+        <GeocellFieldGallery />
+        <h3 className="mb-5 font-heading text-2xl font-bold text-slate-rock-700">What to include in a geocell inquiry</h3>
         <ApplicationCards items={geocellApplications} product="geocell" />
       </section>
 

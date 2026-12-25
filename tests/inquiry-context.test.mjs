@@ -58,3 +58,38 @@ test('estimate whole panels with exact hundredths, no automatic waste or price a
   assert.match(estimateMessage('#takeoff-ft-10000-240'),/10000 ft²[\s\S]*42 \(area only\)/)
   for(const bad of ['#takeoff-ft-1-0','#takeoff-ft-2-3-extra','#takeoff-m-..-1','#takeoff-invalid-4-2']) assert.equal(estimateMessage(bad),'')
 })
+
+import { projectInquiry, projectHash, projectEstimate } from '../src/lib/geocellEstimate.ts'
+
+test('drawing takeoff uses true slope length and only rounds after summing sections', () => {
+  const face={length:'4',width:'20',rise:'3'}
+  const result=projectEstimate('rise','m',[face])
+  assert.deepEqual(result,{area:100,metric:100,count:2,small:true})
+  assert.equal(projectEstimate('face','m',[face]).area,80)
+  assert.equal(projectEstimate('area','ft',[{length:'1000'}]).metric,92.90304)
+  assert.equal(projectEstimate('road','m',[{length:'5.2',width:'11.2'}]).count,1)
+  assert.equal(projectEstimate('road','m',[{length:'5.2',width:'11.21'}]).count,2)
+  assert.equal(projectEstimate('road','m',[{length:'4',width:'6'},{length:'4',width:'6'}]).count,1)
+  const draft=projectInquiry(projectHash('rise','m',[face],3,2))
+  assert.equal(draft.application,'Slope Protection')
+  assert.match(draft.message,/100 m²[\s\S]*Surface erosion[\s\S]*consolidate/)
+  assert.doesNotMatch(draft.message,/58.24|\$/)
+  for(const f of ['#measure-face-m-0-1-4x0','#measure-road-ft-9-0-4x2','#measure-rise-ft-1-1-2x2','#measure-face-m-0-0-2x2x3','#measure-area-m-0-0-1e4','#measure-__proto__-ft-0-0-2x2','#measure-area-ft-0-1-'+Array(11).fill('2').join('-')]) assert.equal(projectInquiry(f),null)
+})
+
+test('field examples prefill only the matching geocell request', () => {
+  for (const [field, application, phrase] of [
+    ['face','Retaining Wall','layered geocell face'],
+    ['edge','Slope Protection','waterline'],
+    ['bend','Channel Lining','channel bend'],
+    ['packing',undefined,'packed dimensions'],
+  ]) {
+    const q=getInquiryContext('?product=geocell&field='+field)
+    assert.equal(q.application, application)
+    assert.ok(q.message.includes(phrase))
+    assert.equal(getInquiryContext('?product=concrete-blanket&field='+field).message, undefined)
+  }
+  assert.equal(getInquiryContext('?product=geocell&field=__proto__').message, undefined)
+  assert.equal(getInquiryContext('?product=geocell&field=bend&application=Road+Subgrade').message, undefined)
+  assert.match(getInquiryContext('?product=geocell&intent=documents&field=packing').message,/technical document/)
+})

@@ -335,6 +335,29 @@ try {
       await evaluate('document.querySelector('+JSON.stringify(selector)+').scrollIntoView({behavior:"instant",block:"center"})')
       await pause(120)
     }
+    for(const [path,count] of [['/cases',3],['/products/geocell',4],['/products/geocell/installation',2],['/products/geocell/road-base',1],['/products/geocell/slope-protection',1]]) {
+      await go(path, 'figure[itemscope] img')
+      assert.equal(await evaluate('document.querySelectorAll("figure[itemscope] img").length'), count)
+      await until(()=>evaluate(`(async()=>{
+        const photos=Array.from(document.querySelectorAll('figure[itemscope] img'))
+        for(const img of photos) {
+          img.loading='eager'
+          await img.decode()
+          const box=img.getBoundingClientRect()
+          if(img.naturalWidth<=0 || box.width<100 || box.right>innerWidth+1 || box.left<0 ||
+            Math.abs(box.width/box.height-4/3)>0.01 || !img.closest('figure').querySelector('figcaption')?.innerText) return false
+        }
+        return true
+      })()`), 'field images decode and keep proportions '+path+' '+width)
+    }
+    for(const [ref,phrase] of [['packing','packed dimensions'],['bend','channel bend']]) {
+      const selector='a[href*="field='+ref+'"]'
+      await go(ref==='packing'?'/products/geocell':'/cases',selector)
+      await center(selector)
+      await tap(selector,width,height,mobile)
+      await until(()=>evaluate('location.pathname==="/contact" && document.querySelector("#projectType")?.value==="PCA Geocell" && document.querySelector("#message")?.value.includes('+JSON.stringify(phrase)+')'), 'field inquiry '+ref)
+    }
+    console.log('PASS field photos, captions and field inquiries',width)
     await go('/products/geocell','#quote-grade')
     assert.ok(await evaluate('Array.from(document.querySelectorAll("#specifications [role=region], #specifications th, #specifications td")).every(e=>e.scrollWidth<=e.clientWidth+1)'), 'full grade and geometry data visible '+width)
     await until(()=>evaluate(`(()=>{const g=document.querySelector('#quote-grade');g.value='C';g.dispatchEvent(new Event('change',{bubbles:true}));return !!document.querySelector('#specifications a[href*="grade=C"]')})()`),'grade selection')
@@ -354,6 +377,14 @@ try {
       await evaluate('document.getElementById('+JSON.stringify(id)+').focus()')
       await cdp('Input.insertText',{text:value})
     }
+    await fill('section-0-length','100')
+    await fill('section-0-width','10')
+    await until(()=>evaluate('document.querySelector("#project-area")?.innerText.includes("1,000 ft²")'),'drawing area')
+    assert.equal(await evaluate('document.querySelector("#reference-count").innerText'),'2 panels by area')
+    await center('#review-project')
+    await tap('#review-project',width,height,mobile)
+    await until(()=>evaluate('location.pathname==="/contact" && document.querySelector("#application")?.value==="Road Subgrade" && document.querySelector("#message")?.value.includes("1000 ft²")'),'drawing RFQ')
+    await go('/products/geocell/calculator','#net-area')
     await fill('net-area','1000')
     await fill('panel-area','48')
     await fill('panel-price','12.20')

@@ -25,3 +25,16 @@ export function trackSubmission(response: Pick<Response, 'ok'>, kind: Submission
     // A blocked tag must never cause the visitor to resubmit an accepted form.
   }
 }
+
+// Intent only. Do not send project inputs, location fragments or quoted prices.
+export function trackGeocellReview(mode: 'project' | 'quote') {
+  if (typeof window === 'undefined' || window.location.hostname !== 'www.sylvageo.com') return
+  const analytics = window as AnalyticsWindow
+  if (analytics.__sylvaAnalyticsGranted !== true) return
+  try {
+    analytics.gtag?.('event', 'geocell_review_inquiry', {
+      send_to: 'G-PX107W9NQP', product_line: 'geocell', estimate_mode: mode,
+      page_location: 'https://www.sylvageo.com/products/geocell/calculator',
+    })
+  } catch { /* Navigation must still work. */ }
+}

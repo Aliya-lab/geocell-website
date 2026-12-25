@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ArchivePhoto } from '@/components/sections/GeocellField'
 import { ApplicationGuide, type ApplicationGuideData } from '@/components/sections/ApplicationGuide'
 
 const path = '/products/geocell/slope-protection'
@@ -62,5 +63,14 @@ const guide: ApplicationGuideData = {
 }
 
 export default function SlopeProtectionGuidePage() {
-  return <ApplicationGuide guide={guide} />
+  return <ApplicationGuide guide={guide}>
+    <section className="mb-8 grid sm:grid-cols-2 items-center gap-6">
+      <ArchivePhoto name="bank" />
+      <div>
+        <h2 className="text-2xl font-heading font-bold text-slate-rock-700">Where does bank protection start and end?</h2>
+        <p className="mt-3 leading-relaxed text-slate-rock-600">A site photo helps explain the bank profile. Mark the crest, toe and proposed coverage limits on a section. Include high and low water levels if the slope meets water.</p>
+        <a href="/cases#field-edge" className="mt-3 inline-flex items-center min-h-[44px] underline underline-offset-4 text-eco-forest-800">Review the waterline example →</a>
+      </div>
+    </section>
+  </ApplicationGuide>
 }

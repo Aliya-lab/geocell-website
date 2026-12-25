@@ -147,3 +147,36 @@ test('Geocell buyer resources are discoverable without JavaScript and preserve g
   for (const value of ['≥15.5','≥16.5','≥33','±7%','3.94 in','7.87 in','520 × 448']) assert.ok(markup.includes(value),value)
   assert.doesNotMatch(markup, /product-type-[abcd]\.webp/)
 })
+
+test('field evidence has visible captions, dimensions, working references and bounded web assets', () => {
+  const root='/products/geocell'
+  const gallery=withoutScripts(html('/cases'))
+  for(const ref of ['face','bend','edge']) {
+    assert.ok(gallery.includes('id="field-'+ref+'"'))
+    assert.ok(hrefs(gallery).includes('/contact?product=geocell&field='+ref))
+  }
+  assert.ok(hrefs(html(root)).includes('/cases#geocell-field'))
+  assert.ok(hrefs(html(root)).includes('/contact?product=geocell&field=packing'))
+  for(const [path, count] of [['/cases',3],[root,4],[root+'/road-base',1],[root+'/slope-protection',1],[root+'/installation',2]]) {
+    const markup=withoutScripts(html(path))
+    const photos=tags(markup,'img').filter(t=>/^\/images\/(geocell-field\/|case-)/.test(attr(t,'src')))
+    assert.equal(photos.length,count,path)
+    assert.equal(tags(markup,'figcaption').filter(t=>attr(t,'itemprop')==='caption').length,count,path)
+    for (const photo of photos) {
+      assert.ok(attr(photo,'alt').length>35)
+      assert.equal(attr(photo,'loading'),'lazy')
+      assert.equal(Number(attr(photo,'width'))/Number(attr(photo,'height')),4/3)
+      assert.ok(markup.includes('>'+attr(photo,'alt')+'</figcaption>'))
+      const src=attr(photo,'src')
+      const candidates=attr(photo,'srcset') || src
+      for (const variant of candidates.split(',')) {
+        const file=variant.trim().split(' ')[0]
+        const bytes=readFileSync('out'+file)
+        assert.ok(bytes.length>0 && bytes.length <= (file.endsWith('-480.webp') ? 80000 : 245000))
+        if (file.includes('geocell-field/')) {
+          for(const key of ['EXIF','XMP ']) assert.equal(bytes.includes(key),false)
+        }
+      }
+    }
+  }
+})

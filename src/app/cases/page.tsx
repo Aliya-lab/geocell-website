@@ -3,11 +3,11 @@ import { CasesPageClient } from './CasesPageClient'
 
 export const metadata: Metadata = {
   title: 'Geocell and Concrete Blanket Applications',
-  description: 'Plan a PCA geocell inquiry for road subgrades and slopes, or a Concrete Blanket (GCCM) inquiry for channel lining and erosion control.',
+  description: 'View geocell field photos of layered faces and channel banks. Compare measurement needs and prepare a geocell or Concrete Blanket inquiry.',
   alternates: { canonical: 'https://www.sylvageo.com/cases' },
   openGraph: {
     title: 'Geocell and Concrete Blanket Applications | SylvaGeo',
-    description: 'Plan a PCA geocell inquiry for road subgrades and slopes, or a Concrete Blanket (GCCM) inquiry for channel lining and erosion control.',
+    description: 'View geocell field photos of layered faces and channel banks. Compare measurement needs and prepare a geocell or Concrete Blanket inquiry.',
     url: 'https://www.sylvageo.com/cases',
   },
 }

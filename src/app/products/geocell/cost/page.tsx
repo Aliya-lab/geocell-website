@@ -1,9 +1,10 @@
+import { BudgetExample } from './BudgetExample'
 import type { Metadata } from 'next'
 import { ApplicationGuide, type ApplicationGuideData } from '@/components/sections/ApplicationGuide'
 
 const path = '/products/geocell/cost'
 const title = 'Geocell Cost per Square Foot and per m²'
-const description = 'Compare geocell panel prices by expanded coverage, check freight and accessory costs, and prepare a quotation request for road or slope projects.'
+const description = 'Compare US geocell prices per square foot, local aggregate and import freight with a worked road budget and a delivered panel break-even calculation.'
 
 export const metadata: Metadata = {
   title, description,
@@ -30,10 +31,6 @@ const guide: ApplicationGuideData = {
       ],
     },
     {
-      heading: 'Worked example for a road takeoff',
-      paragraphs: ['Suppose a drawing shows 10,000 ft² and an offered panel covers 240 ft² when expanded. Dividing gives 41.67 panels, rounded up to 42, or 10,080 ft² supplied. If each panel costs P, the panel subtotal is 42 × P. Divide this subtotal by 10,000 for the material cost per project square foot. The 80 ft² difference comes from rounding alone. These are illustrative quantities, with no allowance for the actual layout.'],
-    },
-    {
       heading: 'What to send for a project price',
       paragraphs: ['Include your application, drawing units, area, grade or material specification, cell height, weld spacing, required accessories and delivery date. List the destination ZIP code or port and any documentation or origin requirements. If the design is preliminary, identify the assumptions you want priced separately.'],
       items: [
@@ -53,5 +50,5 @@ const guide: ApplicationGuideData = {
 }
 
 export default function GuidePage() {
-  return <ApplicationGuide guide={guide} />
+  return <ApplicationGuide guide={guide}><BudgetExample /></ApplicationGuide>
 }
