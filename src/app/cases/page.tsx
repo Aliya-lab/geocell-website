@@ -3,11 +3,11 @@ import { CasesPageClient } from './CasesPageClient'
 
 export const metadata: Metadata = {
   title: 'Geocell and Concrete Blanket Applications',
-  description: 'View geocell field photos of layered faces and channel banks. Compare measurement needs and prepare a geocell or Concrete Blanket inquiry.',
+  description: 'View anonymous geocell field photos and measurement notes. Use these examples to prepare a geocell or Concrete Blanket inquiry for your own site.',
   alternates: { canonical: 'https://www.sylvageo.com/cases' },
   openGraph: {
     title: 'Geocell and Concrete Blanket Applications | SylvaGeo',
-    description: 'View geocell field photos of layered faces and channel banks. Compare measurement needs and prepare a geocell or Concrete Blanket inquiry.',
+    description: 'View anonymous geocell field photos and measurement notes. Use these examples to prepare a geocell or Concrete Blanket inquiry for your own site.',
     url: 'https://www.sylvageo.com/cases',
   },
 }

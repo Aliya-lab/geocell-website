@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { GeocellPageClient } from './GeocellPageClient'
 
 const title = 'Geocell Supplier – PCA Cellular Confinement'
-const description = 'Source PCA geocell cellular confinement panels for road base stabilization, slope protection and erosion control. Review reference specifications and request a commercial quote.'
+const description = 'Compare SylvaGeo PCA geocell material grades A–D. Specify cell height and weld spacing separately for road base or slope protection. Request a project quote.'
 
 export const metadata: Metadata = {
   title,

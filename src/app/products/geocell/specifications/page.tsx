@@ -1,3 +1,4 @@
+import { SourceNote } from '@/components/sections/SourceNote'
 import type { Metadata } from 'next'
 import { ApplicationGuide, type ApplicationGuideData } from '@/components/sections/ApplicationGuide'
 
@@ -72,5 +73,14 @@ const guide: ApplicationGuideData = {
 }
 
 export default function GeocellSpecificationsPage() {
-  return <ApplicationGuide guide={guide} />
+  return <ApplicationGuide guide={guide}>
+    <SourceNote
+      path="/products/geocell/specifications"
+      title="How to read the test data"
+      summary="Compare tensile yield in MPa and weld peel in kN/m. Match the pull configuration and method before comparing weld values. Ask for a report that covers the proposed material."
+      source="Geocell Specification, p. 1 (tests) and Geocell Dimension, p. 1 (dimensional tolerances). These references do not certify a batch."
+      href="/products/geocell#specifications"
+      label="View the grade and geometry tables"
+    />
+  </ApplicationGuide>
 }
