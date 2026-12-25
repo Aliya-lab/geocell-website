@@ -1,5 +1,6 @@
 'use client'
 
+import { SourceNote } from '@/components/sections/SourceNote'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -308,6 +309,14 @@ export function ConcreteBlanketPageClient() {
             Reference specification
           </h3>
           <p className="text-sm text-slate-rock-600 leading-relaxed">{cbPage.referenceSpec}</p>
+          <SourceNote
+            path="/products/concrete-blanket"
+            title="Standard Concrete Blanket (GCCM)"
+            summary="The standard 6, 10 and 15 mm mats are uncoated and have no membrane. A membrane-backed option requires its own specification and data sheet."
+            source="SylvaGeo Technical Data Sheet V1.0 (1 December 2026), based on source TDS Issue 1.3 (20 November 2026)."
+            href="/products/concrete-blanket#download-datasheet"
+            label="Request the technical data sheet"
+          />
         </section>
 
         <section id="buyer-faq" className="py-16 border-t border-slate-rock-100 scroll-mt-32">

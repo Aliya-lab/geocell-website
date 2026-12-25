@@ -214,3 +214,34 @@ test('freight snapshots carry a sample date per port and a separate validity war
     assert.ok(row?.includes('2026-12-'+day) && row.includes(amount),port)
   }
 })
+
+
+test('source notes are linkable, visible before hydration and dated consistently', () => {
+  const map = readFileSync('out/sitemap.xml', 'utf8')
+  const items = map.split('<url>').slice(1).map(entry => entry.split('</url>')[0])
+  for (const [path, scope] of [
+    ['/products/geocell', /material and weld properties/],
+    ['/products/geocell/specifications', /tensile yield in MPa/],
+    ['/products/geocell/calculator', /Round up once/],
+    ['/products/concrete-blanket', /uncoated and have no membrane/],
+    ['/cases', /visible features/],
+  ]) {
+    const raw = html(path)
+    const visible = withoutScripts(raw)
+    const url = base + path + '#reference'
+    assert.equal((visible.match(/ id="reference"/g) || []).length, 1)
+    const data = [...raw.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
+      .map(m => JSON.parse(m[1])).filter(d => d['@type'] === 'WebPageElement')
+    assert.equal(data.length, 1)
+    const [note] = data
+    assert.equal(note.url, url)
+    assert.ok(hrefs(raw).includes(url))
+    assert.match(note.description, scope)
+    assert.ok(visible.includes(note.description))
+    assert.ok(visible.includes(note.dateModified))
+    assert.ok(items.find(x => x.includes('<loc>' + base + path + '</loc>'))?.includes('<lastmod>' + note.dateModified))
+    assert.doesNotMatch(visible, /Type A\s*50|Heilongjiang|Highway Embankment Protection|Mine Haul Road Construction/i)
+  }
+  assert.match(withoutScripts(html('/products/concrete-blanket')), /TDS Issue 1\.3/)
+  assert.match(withoutScripts(html('/cases')), /do not verify a project location/)
+})
