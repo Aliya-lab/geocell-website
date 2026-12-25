@@ -362,6 +362,15 @@ try {
       const selector='a[href*="intent='+intent+'"]'
       if (intent==='delivered-cost') {
         await go('/products/geocell/cost','#budget-shared')
+        for (const [id,total] of [['equal','$5,824.00 more'],['texas','$1,367.00 more']]) {
+          await center('#budget-'+id)
+          await tap('#budget-'+id,width,height,mobile)
+          await until(()=>evaluate('document.querySelector("#budget-result")?.innerText.includes('+JSON.stringify(total)+')'),'local freight '+id)
+        }
+        assert.ok(await evaluate('document.querySelector("#budget-itemized").checked && document.querySelector("#budget-baseHaul").value==="2380" && document.querySelector("#budget-cellHaul").value==="1523" && document.documentElement.scrollWidth<=innerWidth+1'))
+        await center('#budget-itemized')
+        await evaluate('document.querySelector("#budget-itemized").click()')
+        await until(()=>evaluate('!document.querySelector("#budget-baseHaul") && !document.querySelector("#budget-result") && !document.querySelector("#budget-rate").value'), 'prevent haul double counting')
         for (const [id,total] of [['retail','$19,328.13'],['separate','$17,624.00'],['shared','$176.00 less']]) {
           await center('#budget-'+id)
           await tap('#budget-'+id,width,height,mobile)
