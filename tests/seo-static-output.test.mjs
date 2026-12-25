@@ -180,3 +180,16 @@ test('field evidence has visible captions, dimensions, working references and bo
     }
   }
 })
+
+test('bulk buying and delivered cost routes are visible before hydration',()=>{
+  const main=withoutScripts(html('/products/geocell'))
+  const cost=withoutScripts(html('/products/geocell/cost'))
+  assert.match(main,/id="bulk-orders"/)
+  assert.match(main,/trial order/)
+  assert.match(main,/origin restrictions/)
+  for(const intent of ['project-bid','distributor']) assert.ok(hrefs(main).includes('/contact?product=geocell&intent='+intent))
+  assert.match(cost,/Geocell vs. gravel cost calculator/)
+  assert.ok(hrefs(cost).includes('/contact?product=geocell&intent=delivered-cost'))
+  assert.ok(hrefs(cost).includes('#compare-costs'))
+  for (const slug of ['cost','specifications','road-base']) assert.ok(hrefs(html('/products/geocell/'+slug)).includes('/products/geocell#bulk-orders'))
+})

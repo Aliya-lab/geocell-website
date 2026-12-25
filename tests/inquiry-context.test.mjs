@@ -105,3 +105,31 @@ test('bid areas in SY agree with lane plus two turnouts and reject mixed dimensi
   assert.match(projectInquiry('#measure-area-yd-0-0-800').message,/800 yd²/)
   for(const bad of ['#measure-road-yd-0-0-20x30','#measure-face-yd-0-0-30x20','#measure-area-sy-0-0-2']) assert.equal(projectInquiry(bad),null)
 })
+
+import { budgetExamples, compareBudget, emptyBudget } from '../src/lib/geocellBudget.ts'
+
+test('project, distributor and delivered cost links use distinct editable requests', () => {
+  for(const [intent, phrase] of [['project-bid','project bid'],['distributor','trial order'],['delivered-cost','delivered panel costs']]) {
+    const search='&intent='+intent+'&price=4624&message=untrusted'
+    const draft=getInquiryContext('?product=geocell'+search)
+    assert.equal(draft.projectType,'PCA Geocell')
+    assert.ok(draft.message.includes(phrase))
+    assert.doesNotMatch(draft.message,/4624|untrusted/)
+    assert.equal(getInquiryContext('?product=concrete-blanket'+search).message,undefined)
+  }
+})
+
+test('road budgets match all three published subtotals and freight can reverse the result',()=>{
+  const rows=budgetExamples.map(item=>compareBudget(item.values))
+  assert.deepEqual(rows.map(r=>r.withGeocell),[1932813,1762400,1582400])
+  assert.ok(rows.every(r=>r.conventional===1600000 && r.panelLimit===480000))
+  const shared=budgetExamples[2].values
+  assert.equal(rows[2].difference,-17600)
+  assert.equal(rows[2].shippingLimit,177600)
+  assert.equal(compareBudget({...shared,shipping:'1,776'}).difference,0)
+  assert.equal(compareBudget({...shared,shipping:'1800'}).difference,2400)
+  assert.equal(compareBudget({...shared,confined:'400'}).panelLimit,-120000)
+  assert.equal(compareBudget({...shared,baseline:'0.50',rate:'0.01'}).conventional,1)
+  assert.equal(compareBudget(emptyBudget),null)
+  for(const bad of ['','-1','NaN','1e5','1,0','1.111','10000001']) assert.equal(compareBudget({...shared,work:bad}),null)
+})

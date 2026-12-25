@@ -43,6 +43,7 @@ const guide: ApplicationGuideData = {
   ],
   boundary: 'This area estimate excludes cutting allowances, fastening quantities, fill volume and design checks. Verify the final order quantity against an approved layout.',
   links: [
+    { href: '/products/geocell/cost#compare-costs', label: 'Compare gravel and geocell road budgets' },
     { href: '/products/geocell/road-base', label: 'Measure a gravel access road with turnouts' },
     { href: '/products/geocell#specifications', label: 'Compare PCA grades and cell dimensions' },
     { href: '/products/geocell/cost', label: 'Compare geocell cost per square foot and per square metre' },

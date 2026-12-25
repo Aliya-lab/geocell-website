@@ -1,3 +1,5 @@
+import { CostComparison } from './CostComparison'
+
 const rows = [
   ['Aggregate only', '$16,000', '—', '—', '$16,000', '$1.60'],
   ['US retail panels', '$10,000', '$8,128.13', '$1,200', '$19,328.13', '$1.93'],
@@ -30,6 +32,7 @@ export function BudgetExample() {
     <p>Import exercise: 42 hypothetical 240 ft² panels supply 10,080 ft². At a fictional $72 each, the goods total $3,024. Add an illustrative $500 for border and clearance costs, $700 inland delivery and either $2,200 separate ocean freight or $400 incremental shared freight. Replace all allowances with current quotes, including actual duties, insurance, handling and packing where applicable.</p>
     <h3 className="text-xl font-semibold text-slate-rock-700">When would the numbers favor geocell?</h3>
     <p>The assumed stone difference frees $6,000. After $1,200 extra work, delivered panels must cost less than $4,800 to beat this baseline. The shared shipment clears that threshold by just $176. A $200 cost increase reverses the outcome. With equal stone quantities, all three panel options add initial cost in this exercise.</p>
+    <CostComparison />
     <h3 className="text-xl font-semibold text-slate-rock-700">Local stock or direct import?</h3>
     <p>For 50 or 100 m² (about 538 or 1,076 ft²), check a local distributor first. At the 165 ft² retail coverage above, four or seven units cost $513.32 or $898.31 before delivery and tax. These sizes are examples, not order minimums.</p>
     <p>Ask for the factory minimum for your configuration separately from the economical shipping quantity. Send the ZIP code, area, deadline, required origin and whether you already have cargo shipping from China. Compare the extra cost of adding the panels to that shipment with a separate delivered quote. Check space, weight and timing before combining orders.</p>

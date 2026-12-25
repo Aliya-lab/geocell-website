@@ -1,5 +1,6 @@
 'use client'
 
+import { trackGeocellQuote } from '@/lib/trackSubmission'
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { FieldPhoto, ArchivePhoto } from '@/components/sections/GeocellField'
@@ -232,7 +233,22 @@ export function GeocellPageClient() {
 
         <section id="pricing" className="scroll-mt-32 bg-pearl-grey border border-slate-rock-100 rounded-card p-5 sm:p-8">
           <h2 className={sectionTitle}>Request a geocell price and delivery quote</h2>
-          <p className="mt-3 text-slate-rock-600 max-w-3xl">For comparable pricing, include the application, estimated area with units, specified grade and panel dimensions, delivery destination and required date. For US projects, include your drawing units and destination ZIP code if known.</p>
+          <p className="mt-3 text-slate-rock-600 max-w-3xl">For a first estimate, send the application, approximate dimensions or a drawing, destination and required date. We can review the configuration with you if panel sizes are still open.</p>
+          <div id="bulk-orders" className="scroll-mt-36 mt-6 grid gap-4 md:grid-cols-2">
+            <article className="bg-white rounded-card p-5 flex flex-col gap-3">
+              <h3 className="text-xl font-heading font-bold text-slate-rock-700">Contractors · project bid</h3>
+              <p>Start with the bid deadline, delivery ZIP code and quantity in ft², yd² or m². If the work is phased, show the area needed for each delivery.</p>
+              <p>Flag origin restrictions, approved products and any substitution deadline before pricing. If HDPE is specified, confirm that the owner will consider PCA before including it in a bid.</p>
+              <a className={textLink + ' mt-auto py-2'} href="/contact?product=geocell&amp;intent=project-bid" onClick={() => trackGeocellQuote('project-bid')}>Request a project bid quote →</a>
+            </article>
+            <article className="bg-white rounded-card p-5 flex flex-col gap-3">
+              <h3 className="text-xl font-heading font-bold text-slate-rock-700">Distributors · bulk geocell orders</h3>
+              <p>Separate the trial order from expected repeat volume for each size. Include your warehouse ZIP code or receiving port and the next shipment you could share.</p>
+              <p>Ask for the minimum order by configuration, price breaks, packed dimensions, weight and lead time. Compare landed cost per usable ft² at each quantity, including local delivery and storage.</p>
+              <a className={textLink + ' mt-auto py-2'} href="/contact?product=geocell&amp;intent=distributor" onClick={() => trackGeocellQuote('distributor')}>Check bulk pricing and minimums →</a>
+            </article>
+          </div>
+          <p className="mt-4 text-sm text-slate-rock-600">SylvaGeo supplies from China. Confirm origin eligibility, freight terms and timing for each order. For 50–100 m², compare local stock first. A factory minimum and the quantity that makes freight economical can differ.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 mt-5 items-center">
             <Button href="/contact?product=geocell" className="min-h-[48px]">Send a PCA Geocell inquiry</Button>
             <a href="/products/geocell/cost" className={textLink}>Compare geocell costs →</a>
