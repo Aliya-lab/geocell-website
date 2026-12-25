@@ -161,7 +161,7 @@ test('field evidence has visible captions, dimensions, working references and bo
     const markup=withoutScripts(html(path))
     const photos=tags(markup,'img').filter(t=>/^\/images\/(geocell-field\/|case-)/.test(attr(t,'src')))
     assert.equal(photos.length,count,path)
-    assert.equal(tags(markup,'figcaption').length,count,path)
+    assert.equal(tags(markup,'figcaption').filter(t=>attr(t,'itemprop')==='caption').length,count,path)
     for (const photo of photos) {
       assert.ok(attr(photo,'alt').length>35)
       assert.equal(attr(photo,'loading'),'lazy')

@@ -336,10 +336,10 @@ try {
       await pause(120)
     }
     for(const [path,count] of [['/cases',3],['/products/geocell',4],['/products/geocell/installation',2],['/products/geocell/road-base',1],['/products/geocell/slope-protection',1]]) {
-      await go(path, 'figure img')
-      assert.equal(await evaluate('document.querySelectorAll("figure img").length'), count)
+      await go(path, 'figure[itemscope] img')
+      assert.equal(await evaluate('document.querySelectorAll("figure[itemscope] img").length'), count)
       await until(()=>evaluate(`(async()=>{
-        const photos=Array.from(document.querySelectorAll('figure img'))
+        const photos=Array.from(document.querySelectorAll('figure[itemscope] img'))
         for(const img of photos) {
           img.loading='eager'
           await img.decode()
