@@ -4,7 +4,7 @@ import { ApplicationGuide, type ApplicationGuideData } from '@/components/sectio
 
 const path = '/products/geocell/slope-protection'
 const title = 'Geocell Erosion Control and Slope Protection'
-const description = 'Source PCA geocell for surface erosion control on engineered slopes and embankments. Review infill, anchorage, panel specifications and procurement requirements.'
+const description = 'Price geocell slope protection for embankment repairs. Check the measured face area, infill, anchors and installation scope against a public bid example.'
 
 export const metadata: Metadata = {
   title, description,
@@ -71,6 +71,13 @@ export default function SlopeProtectionGuidePage() {
         <p className="mt-3 leading-relaxed text-slate-rock-600">A site photo helps explain the bank profile. Mark the crest, toe and proposed coverage limits on a section. Include high and low water levels if the slope meets water.</p>
         <a href="/cases#field-edge" className="mt-3 inline-flex items-center min-h-[44px] underline underline-offset-4 text-eco-forest-800">Review the waterline example →</a>
       </div>
+    </section>
+    <section id="embankment-bid" className="mb-8 scroll-mt-28 rounded-card border border-slate-rock-100 bg-white p-5 sm:p-7">
+      <h2 className="text-2xl font-heading font-bold text-slate-rock-700">How do I price geocell for an embankment slope repair?</h2>
+      <p className="mt-3 leading-relaxed">The City of Clarkston, Georgia, listed 150 ft² for geocell supply and installation on the Norman Road dam embankment. A separate item listed 150 ft² of vegetative blanket. The geocell line still covers only 150 ft².</p>
+      <p className="mt-3 leading-relaxed">Keep the bid unit on your request. Ask the supplier to break out panels, connections, anchors and freight. Check who provides infill and labor before comparing a materials quote with an installed unit rate. Use the engineer’s slope detail to check treatment limits and anchorage.</p>
+      <a href="https://www.clarkstonga.gov/sites/default/files/uploads/rfp/city-of-clarkston-dam-repairs-request-for-quotes.pdf-for-submiital-for-quotes.pdf#page=17" className="inline-flex min-h-[44px] items-center underline underline-offset-4 text-eco-forest-800 font-medium">City of Clarkston bid schedule, items 3 and 4 (PDF) ↗</a>
+      <p className="text-sm leading-relaxed text-slate-rock-600">This example illustrates scope and units only. It provides no evidence of SylvaGeo involvement, product approval or suitability for dam works.</p>
     </section>
   </ApplicationGuide>
 }
