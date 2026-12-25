@@ -9,14 +9,14 @@ const products = [
 ]
 const resources = [
   { path: '/products/geocell/cost', parent: '/products/geocell', title: 'Geocell Cost per Square Foot and per m²', heading: /Geocell Cost per Square Foot and per m²/, terms: [/Delivered cost per project area/i, /10,080 ft²/i], intent: '/contact?product=geocell' },
-  { path: '/products/geocell/calculator', parent: '/products/geocell', title: 'Geocell Calculator for Panel Quantity and Cost', heading: /Geocell Calculator for Panel Quantity and Cost/, terms: [/How many panels do I need/i, /1,008 m²/i], intent: '/contact?product=geocell' },
+  { path: '/products/geocell/calculator', parent: '/products/geocell', title: 'Geocell Calculator for Panel Quantity and Cost', heading: /Geocell Calculator for Panel Quantity and Cost/, terms: [/800 SY covers 7,200 ft²/i, /How many panels do I need/i, /1,008 m²/i], intent: '/contact?product=geocell' },
   { path: '/products/geocell/installation', parent: '/products/geocell', title: 'Geocell Installation for Roads and Slopes', heading: /Geocell Installation for Roads and Slopes/, terms: [/Panel layout/i, /Slope protection installation/i], intent: '/contact?product=geocell&intent=documents' },
   { path: '/products/geocell/geocell-vs-geogrid', parent: '/products/geocell', title: 'Geocell vs Geogrid for Road Base Stabilization', heading: /Geocell vs Geogrid for Road Base Stabilization/, terms: [/planar grid/i, /designer/i], intent: '/contact?product=geocell&intent=documents' },
 ]
 const guides = [
   { path: '/products/geocell/slope-protection', parent: '/products/geocell', title: 'Geocell Erosion Control and Slope Protection', heading: /Geocell Erosion Control and Slope Protection/, terms: [/surface erosion control/i, /Net slope-face coverage/i, /No maximum slope angle/i], intent: '/contact?product=geocell&application=Slope+Protection' },
   { path: '/products/geocell/specifications', parent: '/products/geocell', title: 'Geocell Specifications and Technical Submittals', heading: /Geocell Specifications and Technical Submittals/, terms: [/Reference dimensional tolerances/i, /±2.5%/, /ISO 13426-1 Method B/i, /not confirmed contractual tolerances/i], intent: '/contact?product=geocell&intent=documents' },
-  { path: '/products/geocell/road-base', parent: '/products/geocell', title: 'Geocell for Road Base and Access Roads', heading: /Geocell for Road Base and Access Roads/, terms: [/Road geocell RFQ checklist/i, /destination ZIP code/i, /No project-specific design/i], intent: '/contact?product=geocell&application=Road+Subgrade' },
+  { path: '/products/geocell/road-base', parent: '/products/geocell', title: 'Geocell for Road Base and Access Roads', heading: /Geocell for Road Base and Access Roads/, terms: [/gravel access road/i, /800 square yards/i, /gravel driveway/i, /Road geocell RFQ checklist/i, /destination ZIP code/i, /No project-specific design/i], intent: '/contact?product=geocell&application=Road+Subgrade' },
   { path: '/products/concrete-blanket/channel-lining', parent: '/products/concrete-blanket', title: 'GCCM Channel and Ditch Lining Procurement Guide', heading: /GCCM for Channel and Ditch Lining/, terms: [/Channel lining RFQ checklist/i, /standard product has no membrane/i, /state and postcode/i], intent: '/contact?product=concrete-blanket&application=Channel+Lining' },
 ]
 function html(path) {

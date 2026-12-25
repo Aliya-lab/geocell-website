@@ -20,17 +20,19 @@ export function ProjectTakeoff() {
   const measure = unit + (shape === 'area' ? '²' : '')
   return <section id="estimate" aria-labelledby="project-heading" className="mb-10 scroll-mt-24">
     <h2 id="project-heading" className="text-2xl font-heading font-bold text-slate-rock-700">Estimate from your drawing</h2>
-    <p className="mt-2 mb-5 text-slate-rock-600">Use one row per rectangular section. Exclude overlaps. Changing units or measurement method clears dimensions.</p>
+    <p className="mt-2 mb-5 text-slate-rock-600">Enter dimensions or select Known net area for a bid in square yards. Use one row per section. Exclude overlaps. Changing units or measurement method clears dimensions.</p>
     <div className="grid md:grid-cols-[1.25fr_1fr] border border-slate-rock-100 rounded-card overflow-hidden">
       <div className="min-w-0 p-5 space-y-4 bg-white text-slate-rock-700">
         <label className="block font-medium">Measurement method
-          <select id="project-shape" className={field} value={shape} onChange={e=>{setShape(e.target.value as Shape);setParts([empty])}}>
+          <select id="project-shape" className={field} value={shape} onChange={e=>{setShape(e.target.value as Shape);if(unit==='yd')setUnit('ft');setParts([empty])}}>
             {Object.entries(useNames).map(([v,n])=><option key={v} value={v}>{n}</option>)}
           </select>
         </label>
-        <label className="block font-medium">Drawing units
+        <label className="block font-medium">{shape === 'area' ? 'Area units' : 'Drawing units'}
           <select id="drawing-unit" className={field} value={unit} onChange={e=>{setUnit(e.target.value);setParts([empty])}}>
-            <option value="ft">Feet</option><option value="m">Metres</option>
+            <option value="ft">{shape === 'area' ? 'Square feet' : 'Feet'}</option>
+            {shape === 'area' && <option value="yd">Square yards (SY)</option>}
+            <option value="m">{shape === 'area' ? 'Square metres' : 'Metres'}</option>
           </select>
         </label>
         {parts.map((p,i)=><fieldset className="min-w-0 border-t border-slate-rock-100 pt-2" key={i}>
@@ -56,7 +58,10 @@ export function ProjectTakeoff() {
         <div role="status" aria-live="polite" className="space-y-3 break-words">
           {result ? <>
             <p id="project-area" className="font-heading text-3xl font-bold">{fmt.format(result.area)} {unit}²</p>
-            <p>{unit==='ft'?fmt.format(result.metric)+' m²':fmt.format(result.area/0.09290304)+' ft²'}</p>
+            <p id="converted-area">{unit === 'yd'
+              ? fmt.format(result.area * 9) + ' ft² · ' + fmt.format(result.metric) + ' m²'
+              : unit === 'ft' ? fmt.format(result.area / 9) + ' yd² · ' + fmt.format(result.metric) + ' m²'
+              : fmt.format(result.area / 0.09290304) + ' ft² · ' + fmt.format(result.area / 0.83612736) + ' yd²'}</p>
             <p className="border-t border-slate-rock-600 pt-4">Illustrative count at 5.20 × 11.20 m per panel</p>
             <p id="reference-count" className="text-xl font-semibold">{fmt.format(result.count)} {result.count===1?'panel':'panels'} by area</p>
             <p className="text-sm">This reference footprint illustrates rounding only. The approved size, cut plan and connections determine the order.</p>

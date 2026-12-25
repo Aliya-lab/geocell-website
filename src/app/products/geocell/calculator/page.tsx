@@ -5,7 +5,7 @@ import { PanelCalculator } from './PanelCalculator'
 
 const path = '/products/geocell/calculator'
 const title = 'Geocell Calculator for Panel Quantity and Cost'
-const description = 'Estimate geocell coverage from road length, width or slope measurements. Review a sample panel count and send your dimensions for a quote.'
+const description = 'Estimate geocell coverage from road or slope dimensions, or enter square yards from a bid. See a sample panel count and request pricing.'
 
 export const metadata: Metadata = {
   title, description,
@@ -22,6 +22,10 @@ const guide: ApplicationGuideData = {
   inquiryLabel: 'Request a geocell quote',
   quickLink: { href: '#estimate', label: 'Go to calculator ↓' },
   sections: [
+    {
+      heading: 'How do I convert a geocell bid from square yards to square feet?',
+      paragraphs: ['One square yard (SY) equals 9 square feet. Select Known net area and Square yards to check a bid item. For example, 800 SY covers 7,200 ft², or about 668.9 m². Use the specified installation area, excluding any duplicate sections. Check cutting and layout allowances separately.'],
+    },
     { heading: 'What does the reference count mean?', paragraphs: ['A 60 m × 5 m access road has 300 m² of net area. At an illustrative expanded footprint of 5.20 × 11.20 m (58.24 m²), 300 ÷ 58.24 rounds up to six panels by area. The panel may need cutting even when the area is sufficient. This example uses the 712 mm spacing, 100 mm height row of our model schedule solely for arithmetic. It makes no grade, load or availability recommendation.', 'For a straight uniform slope, use measured face length or the square root of horizontal run squared plus vertical rise squared. Multiply by width along the contour. Measure benches, transitions and returns separately. For example, a 3 m rise and 4 m run give a 5 m face, so 20 m of width covers 100 m².'] },
     {
       heading: 'How the geocell calculator works',
@@ -39,6 +43,7 @@ const guide: ApplicationGuideData = {
   ],
   boundary: 'This area estimate excludes cutting allowances, fastening quantities, fill volume and design checks. Verify the final order quantity against an approved layout.',
   links: [
+    { href: '/products/geocell/road-base', label: 'Measure a gravel access road with turnouts' },
     { href: '/products/geocell#specifications', label: 'Compare PCA grades and cell dimensions' },
     { href: '/products/geocell/cost', label: 'Compare geocell cost per square foot and per square metre' },
     { href: '/products/geocell/installation', label: 'Check geocell installation requirements' },

@@ -44,7 +44,8 @@ export const siteNotes = ['Conditions to confirm', 'Soft or wet ground', 'Heavy 
 export const shippingNotes = ['Shipping to confirm', 'Separate shipment', 'Can consolidate with other imports', 'Local supply comparison']
 
 export function projectEstimate(shape: Shape, unit: string, parts: Segment[]) {
-  if (!Object.hasOwn(useNames, shape) || !['ft','m'].includes(unit) || !parts.length || parts.length > 10) return null
+  if (!Object.hasOwn(useNames, shape) || !parts.length || parts.length > 10) return null
+  if (unit !== 'ft' && unit !== 'm' && !(unit === 'yd' && shape === 'area')) return null
   let area = 0
   for (const part of parts) {
     const a = hundredths(part.length)
@@ -54,7 +55,7 @@ export function projectEstimate(shape: Shape, unit: string, parts: Segment[]) {
     area += Math.hypot(a,c) * b / 10000
   }
   if (area < 0.01 || area > 99999999) return null
-  const metric = unit === 'ft' ? area * 0.09290304 : area
+  const metric = unit === 'm' ? area : (unit === 'yd' ? area * 9 : area) * 0.09290304
   const ratio = metric / referenceArea
   const count = Math.ceil(ratio - Number.EPSILON * 8 * ratio)
   return { area, metric, count, small: metric <= 100 + 1e-10 }

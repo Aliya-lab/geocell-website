@@ -93,3 +93,15 @@ test('field examples prefill only the matching geocell request', () => {
   assert.equal(getInquiryContext('?product=geocell&field=bend&application=Road+Subgrade').message, undefined)
   assert.match(getInquiryContext('?product=geocell&intent=documents&field=packing').message,/technical document/)
 })
+
+test('bid areas in SY agree with lane plus two turnouts and reject mixed dimension units', () => {
+  const bid = projectEstimate('area','yd',[{length:'800'}])
+  const road = projectEstimate('road','ft',[{length:'500',width:'12'},{length:'60',width:'10'},{length:'60',width:'10'}])
+  assert.equal(road.area,7200)
+  assert.equal(bid.metric,road.metric)
+  assert.equal(bid.count,12)
+  assert.equal(bid.small,false)
+  assert.equal(projectEstimate('area','yd',[{length:'100'}]).small,true)
+  assert.match(projectInquiry('#measure-area-yd-0-0-800').message,/800 yd²/)
+  for(const bad of ['#measure-road-yd-0-0-20x30','#measure-face-yd-0-0-30x20','#measure-area-sy-0-0-2']) assert.equal(projectInquiry(bad),null)
+})
