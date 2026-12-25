@@ -201,3 +201,16 @@ test('cost evidence is crawlable and distinguishes US purchasing and engineering
     assert.ok(hrefs(content).some(h=>h.startsWith('https://'+host+'/')),host)
   }
 })
+
+test('freight snapshots carry a sample date per port and a separate validity warning',()=>{
+  const htmlText=withoutScripts(html('/products/geocell/cost'))
+  assert.ok(hrefs(htmlText).includes('#ocean-freight'))
+  assert.match(htmlText,/Historical rates for budgeting only/)
+  assert.match(htmlText,/quote expiry before booking/)
+  assert.match(htmlText,/December 1–31, 2026 only/)
+  const table=htmlText.match(/<table[^>]*aria-describedby="freight-validity"[\s\S]*?<\/table>/)?.[0] || ''
+  for(const [port,day,amount] of [['los-angeles','24','$5,575'],['new-york','25','$7,150'],['savannah','25','$7,500'],['houston','17','$9,455']]){
+    const row=table.split('</tr>').find(line=>line.includes('qingdao-to-'+port+'"'))
+    assert.ok(row?.includes('2026-12-'+day) && row.includes(amount),port)
+  }
+})

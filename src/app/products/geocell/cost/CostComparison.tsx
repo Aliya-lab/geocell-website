@@ -61,6 +61,7 @@ export function CostComparison() {
         </div>
       })}
     </div>
+    <p className="text-sm"><strong>Freight rates change.</strong> <a className="underline underline-offset-4" href="#ocean-freight">December 2026 examples</a> are for budgeting only. Confirm the current rate and quote expiry before booking.</p>
     <p className="text-sm">For shared freight, enter only the extra shipping cost plus applicable fees. Count each charge once. Exclude common work, sales tax and maintenance from both options.</p>
     <div aria-live="polite" aria-atomic="true" className="bg-slate-rock-700 rounded-card text-white p-4 sm:p-5">
       {result ? <div id="budget-result" className="space-y-3 tabular-nums break-words">

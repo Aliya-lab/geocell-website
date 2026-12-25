@@ -362,6 +362,16 @@ try {
       const selector='a[href*="intent='+intent+'"]'
       if (intent==='delivered-cost') {
         await go('/products/geocell/cost','#budget-shared')
+        assert.ok(await evaluate(`(()=>{
+          const box=document.querySelector('#ocean-freight')
+          const note=box.querySelector('#freight-validity')
+          const table=box.querySelector('table')
+          return box.querySelectorAll('tbody time').length===4 &&
+            !!document.querySelector('#compare-costs a[href="#ocean-freight"]') &&
+            note.innerText.includes('expiry date') && note.offsetHeight>0 &&
+            note.getBoundingClientRect().bottom<=table.getBoundingClientRect().top &&
+            table.getBoundingClientRect().right<=innerWidth+1 && box.scrollWidth<=box.clientWidth+1
+        })()`),'visible historical freight notice and dated port table '+width)
         for (const [id,total] of [['equal','$5,824.00 more'],['texas','$1,367.00 more']]) {
           await center('#budget-'+id)
           await tap('#budget-'+id,width,height,mobile)

@@ -65,7 +65,31 @@ export function BudgetExample() {
     <p>A <a className={link} href="https://www.codot.gov/content/payestimates/24473_27.pdf#page=8">Colorado DOT payment estimate from January 2026</a> records 931 yd² at $31/yd² for item 216-00070. The contract item covers a cellular confinement system. Keep its $28,861 total separate from panel-only prices.</p>
     <h3 className="text-xl font-semibold text-slate-rock-700">Local stock or direct import?</h3>
     <p>For 50 or 100 m² (about 538 or 1,076 ft²), check a local distributor first. At the 165 ft² retail coverage above, four or seven units cost $513.32 or $898.31 before delivery and tax. These sizes are examples, not order minimums.</p>
-    <p><strong>Freight check.</strong> The $2,200 allowance above is fictional. On December 24, 2026, <a className={link} href="https://maritimefare.com/en/container-shipping-cost/qingdao-to-los-angeles">MaritimeFare showed $5,575</a> as a typical Qingdao–Los Angeles ocean rate for a 40 ft high cube. A <a className={link} href="https://www.5688.cn/en/fcl/yunjia_cnqin_uslsa_whl.html">December WHL listing on Awice</a> showed $5,350 for that size. These historical port rates exclude final delivery. Confirm a current sailing and packed volume before assigning any container cost to your order.</p>
+    <section id="ocean-freight" aria-labelledby="freight-heading" className="scroll-mt-24 space-y-3">
+      <h3 id="freight-heading" className="text-xl font-semibold text-slate-rock-700">Qingdao to US ports · December 2026 freight snapshots</h3>
+      <p id="freight-validity" className="bg-eco-forest-50 border-l-4 border-eco-forest-800 p-4 text-slate-rock-700">
+        <strong>Historical rates for budgeting only.</strong> Each figure reflects the date shown and carries no price guarantee. Rates can change before booking. Request a fresh written quote for your sailing and confirm its expiry date, available space and surcharges before placing an order.
+      </p>
+      <table aria-describedby="freight-validity" className="w-full text-sm sm:text-base tabular-nums">
+        <caption className="text-left pb-2">MaritimeFare estimates in USD per 40 ft high cube (40HQ). Ocean freight only. Final delivery is extra.</caption>
+        <thead className="bg-slate-rock-700 text-white"><tr>
+          <th scope="col" className="p-2 text-left">US port</th>
+          <th scope="col" className="p-2 text-left">Sample date</th>
+          <th scope="col" className="p-2 text-right">USD</th>
+        </tr></thead>
+        <tbody>{[
+          ['Los Angeles', 'los-angeles', '24', '$5,575'],
+          ['New York', 'new-york', '25', '$7,150'],
+          ['Savannah', 'savannah', '25', '$7,500'],
+          ['Houston', 'houston', '17', '$9,455'],
+        ].map(([name, slug, day, cost]) => <tr key={slug} className="border-b border-slate-rock-100">
+          <th scope="row" className="px-2 text-left"><a className={link + ' inline-flex min-h-[44px] items-center'} href={'https://maritimefare.com/en/container-shipping-cost/qingdao-to-' + slug}>{name}</a></th>
+          <td className="p-2"><time dateTime={'2026-12-' + day}>{'Dec ' + day + ', 2026'}</time></td>
+          <td className="p-2 text-right">{cost}</td>
+        </tr>)}</tbody>
+      </table>
+      <p>For comparison, <a className={link} href="https://www.5688.cn/en/fcl/yunjia_cnqin_uslsa_whl.html">Awice listed a WHL rate</a> of $5,350 for a 40HQ to Los Angeles for December 1–31, 2026 only. That validity window applies solely to that listing. The $2,200 and $400 amounts in the calculator are fictional allowances.</p>
+    </section>
     <p>At the same usable coverage, subtract the imported goods and all non-ocean charges from a local delivered panel quote. The balance is the most you can pay for ocean freight to match local sourcing. For example, at an assumed $0.20/ft² advantage after all other costs, $5,575 of fixed freight takes 27,875 ft² to recover. Recheck the price tier and whether that quantity fits in one shipment. This purchasing comparison is separate from the gravel-only test.</p>
     <p>Ask for the factory minimum for your configuration separately from the economical shipping quantity. Send the ZIP code, area, deadline, required origin and whether you already have cargo shipping from China. Compare the extra cost of adding the panels to that shipment with a separate delivered quote. Check space, weight and timing before combining orders.</p>
   </section>
