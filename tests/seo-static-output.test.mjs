@@ -64,7 +64,7 @@ for (const product of [...products, ...guides, ...resources]) {
   })
 }
 
-test('public bid examples retain source links, boundaries and separate quantity bases', () => {
+test('construction guides retain source links, boundaries and separate quantity bases', () => {
   const road = withoutScripts(html('/products/geocell/road-base'))
   const slope = withoutScripts(html('/products/geocell/slope-protection'))
   assert.equal((270 * 12 + 45 * (20 - 12)) / 9, 400)
@@ -72,7 +72,7 @@ test('public bid examples retain source links, boundaries and separate quantity 
   assert.match(road, /weak subgrade/)
   assert.match(road, /specimen width and pull configuration/)
   assert.match(road, /no SylvaGeo approval/)
-  assert.ok(hrefs(road).some(h => h.startsWith('https://www.jeffersoncountyny.gov/')))
+  assert.ok(hrefs(road).some(h => h.startsWith('https://www.epa.gov/')))
   assert.match(slope, /only 150 ft²/)
   assert.match(slope, /no evidence of SylvaGeo involvement/)
   assert.ok(hrefs(slope).some(h => h.startsWith('https://www.clarkstonga.gov/')))

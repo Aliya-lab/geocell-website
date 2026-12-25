@@ -105,10 +105,10 @@ export default function RoadBaseGuidePage() {
     </section>
     <section id="bid-evidence" className="mb-8 scroll-mt-28">
       <h2 className="text-2xl font-heading font-bold text-slate-rock-700">What evidence does a cellular confinement bid require?</h2>
-      <p className="mt-3 leading-relaxed">In a New York county highway bid, Section B requests manufacturer documentation, test results and performance history. The estimated quantity is 500 square yards. Staples and other installation items carry separate prices.</p>
-      <p className="mt-3 leading-relaxed">The county expresses seam peel as a force in pounds. SylvaGeo lists peel force per unit width in kN/m. Ask for the test procedure, specimen width and pull configuration before comparing results. Confirm whether the buyer accepts the proposed polymer.</p>
-      <a href="https://www.jeffersoncountyny.gov/media/Purchasing/bids%2C%20quotes%20and%20contract%20awards/2023-2025%20HIGHWAY%20BID%20BOOK/2023h%20-%2013.pdf#page=3" className="inline-flex min-h-[44px] items-center underline underline-offset-4 text-eco-forest-800 font-medium">Jefferson County bid 2023H-13, Section B (PDF) ↗</a>
-      <p className="text-sm leading-relaxed text-slate-rock-600">Historical procurement example only. It establishes no SylvaGeo approval, supply relationship or current bid opportunity.</p>
+      <p className="mt-3 leading-relaxed">Ask which manufacturer documents, test reports and drawings must accompany the bid. If the specification gives seam peel as a force in pounds, check how the sample was tested. SylvaGeo lists peel force per unit width in kN/m. Confirm the test procedure, specimen width and pull configuration before comparing results.</p>
+      <p className="mt-3 leading-relaxed">For a stabilized entrance, identify the separate plan item for sediment control. The US EPA describes measures such as gravel pads and vehicle wash stations. A road panel quantity alone does not address mud carried onto public roads.</p>
+      <a href="https://www.epa.gov/system/files/documents/2021-11/bmp-construction-track-out-controls.pdf#page=1" className="inline-flex min-h-[44px] items-center underline underline-offset-4 text-eco-forest-800 font-medium">US EPA · Construction track-out controls (PDF) ↗</a>
+      <p className="text-sm leading-relaxed text-slate-rock-600">The EPA guidance concerns sediment control. It gives no SylvaGeo approval or geocell design.</p>
     </section>
   </ApplicationGuide>
 }
