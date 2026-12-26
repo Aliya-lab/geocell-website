@@ -247,12 +247,17 @@ test('source notes are linkable, visible before hydration and dated consistently
     const data = [...raw.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
       .map(m => JSON.parse(m[1])).filter(d => d['@type'] === 'WebPageElement')
     assert.equal(data.length, 1)
+    // Main-content extractors can discard an aside even when its text is visible.
+    const section = visible.match(/<section\b[^>]*\bid="reference"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+    assert.ok(section, path + ' must keep its technical reference in a section')
+    assert.match(section, /id="reference-heading"/)
+    assert.match(section, /<strong>Source<\/strong>/)
     const [note] = data
     assert.equal(note.url, url)
     assert.ok(hrefs(raw).includes(url))
     assert.match(note.description, scope)
-    assert.ok(visible.includes(note.description))
-    assert.ok(visible.includes(note.dateModified))
+    assert.ok(section.includes(note.description))
+    assert.ok(section.includes(note.dateModified))
     assert.ok(items.find(x => x.includes('<loc>' + base + path + '</loc>'))?.includes('<lastmod>' + note.dateModified))
     assert.doesNotMatch(visible, /Type A\s*50|Heilongjiang|Highway Embankment Protection|Mine Haul Road Construction/i)
   }
