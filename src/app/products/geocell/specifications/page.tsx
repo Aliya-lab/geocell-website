@@ -4,7 +4,7 @@ import { ApplicationGuide, type ApplicationGuideData } from '@/components/sectio
 
 const path = '/products/geocell/specifications'
 const title = 'Geocell Specifications and Technical Submittals'
-const description = 'Read PCA geocell reference dimensions, tolerances and material test methods. Prepare a technical submittal request for a project-specific quotation.'
+const description = 'Check PCA geocell specifications, submittal availability, drawing revisions and test report requirements before requesting a project bid or alternate review.'
 
 export const metadata: Metadata = {
   title, description,
@@ -22,6 +22,7 @@ const guide: ApplicationGuideData = {
   intro: 'A technical procurement reference for engineers, estimators and geosynthetic distributors. Use the material grade, expanded panel dimensions and required test methods to prepare comparable geocell quotations and technical submittals.',
   inquiryHref: '/contact?product=geocell&intent=documents',
   inquiryLabel: 'Request geocell technical documentation',
+  quickLink: { href: '#submittal-status', label: 'Check document availability →' },
   sections: [
     {
       heading: 'Material grade is not cell geometry',
@@ -74,6 +75,23 @@ const guide: ApplicationGuideData = {
 
 export default function GeocellSpecificationsPage() {
   return <ApplicationGuide guide={guide}>
+    <section id="submittal-status" className="mb-8 scroll-mt-28">
+      <h2 className="text-2xl font-heading font-bold text-slate-rock-700">Which geocell submittals are available for my bid?</h2>
+      <p className="mt-3 leading-relaxed">Start with the specification section, drawing revision and submittal deadline. If the bid names HDPE, check whether the reviewer will consider PCA as an alternate before pricing it as an approved equal.</p>
+      <table className="mt-4 w-full table-fixed text-left text-sm leading-relaxed [overflow-wrap:anywhere]">
+        <caption className="sr-only">Geocell document status and review requirements</caption>
+        <thead className="bg-slate-rock-700 text-white">
+          <tr><th scope="col" className="w-[38%] p-3">Document</th><th scope="col" className="p-3">Availability and next step</th></tr>
+        </thead>
+        <tbody className="align-top divide-y divide-slate-rock-100">
+          <tr><th scope="row" className="p-3">Grade and size tables</th><td className="p-3"><strong>Public reference.</strong> <a className="underline underline-offset-4 text-eco-forest-800" href="/products/geocell#specifications">View grade values and panel geometry</a> separately.</td></tr>
+          <tr className="bg-pearl-grey"><th scope="row" className="p-3">Product data sheet and drawing</th><td className="p-3"><strong>Check by configuration.</strong> Specify height, weld spacing, surface and perforation. Ask for the matching revision.</td></tr>
+          <tr><th scope="row" className="p-3">Independent test report</th><td className="p-3"><strong>Coverage unconfirmed.</strong> Request the lab, report number, sample identity, method edition and results for the proposed product. A grade table cannot certify a lot.</td></tr>
+          <tr className="bg-pearl-grey"><th scope="row" className="p-3">Origin and traceability</th><td className="p-3"><strong>Project review required.</strong> Share the origin clause and inspection requirements. Confirm eligibility before bidding.</td></tr>
+        </tbody>
+      </table>
+      <a className="mt-3 inline-flex min-h-[48px] items-center underline underline-offset-4 text-eco-forest-800" href="/contact?product=geocell&amp;intent=documents">Check documents for my specification →</a>
+    </section>
     <SourceNote
       path="/products/geocell/specifications"
       title="How to read the test data"

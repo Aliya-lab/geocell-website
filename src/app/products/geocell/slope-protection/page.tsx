@@ -78,6 +78,7 @@ export default function SlopeProtectionGuidePage() {
       <p className="mt-3 leading-relaxed">Keep the bid unit on your request. Ask the supplier to break out panels, connections, anchors and freight. Check who provides infill and labor before comparing a materials quote with an installed unit rate. Use the engineer’s slope detail to check treatment limits and anchorage.</p>
       <a href="https://www.clarkstonga.gov/sites/default/files/uploads/rfp/city-of-clarkston-dam-repairs-request-for-quotes.pdf-for-submiital-for-quotes.pdf#page=17" className="inline-flex min-h-[44px] items-center underline underline-offset-4 text-eco-forest-800 font-medium">City of Clarkston bid schedule, items 3 and 4 (PDF) ↗</a>
       <p className="text-sm leading-relaxed text-slate-rock-600">This example illustrates scope and units only. It provides no evidence of SylvaGeo involvement, product approval or suitability for dam works.</p>
+      <a href="/downloads/geocell-bid-comparison.csv" download className="mt-3 inline-flex min-h-[44px] items-center text-eco-forest-800 underline underline-offset-4">Download the panel, anchor and freight worksheet (CSV)</a>
     </section>
   </ApplicationGuide>
 }

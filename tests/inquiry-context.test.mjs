@@ -146,3 +146,14 @@ test('equal tons and the two Texas trucking bills change the comparison',()=>{
   for (const v of ['', '1.001', '-50']) assert.equal(compareBudget({...tx,cellHaul:v}),null)
   assert.equal(compareBudget({...tx,baseHaul:'0',cellHaul:'0'}).difference,222400)
 })
+
+test('road bid quantities keep the original SY and carry only validated numbers', () => {
+  const request = projectInquiry('#road-bid-1,234.56')
+  assert.equal(request.application, 'Road Subgrade')
+  assert.match(request.message, /1234\.56 SY \(11111\.04 ft²\)/)
+  assert.match(projectInquiry('#road-bid-0.01').message, /0\.09 ft²/)
+  assert.match(projectInquiry('#road-bid-400').message, /400 SY \(3600 ft²\)/)
+  for (const value of ['', '0', '1,2', '1.001', '-50', '1e3', '3.0a', '99999999.99', '400&message=private', '400#more']) {
+    assert.equal(projectInquiry('#road-bid-' + value), null, value)
+  }
+})

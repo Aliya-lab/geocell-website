@@ -37,11 +37,11 @@ export function getInquiryContext(search: string): InquiryContext {
         ['Firm', 'Medium', 'Soft', 'Unknown'].includes(soil)) {
       context.message = ['PCA geocell project inquiry', 'Application: ' + context.application, 'Expected load: ' + load, 'Soil: ' + soil].join('\n')
     } else if (params.get('intent') === 'documents') {
-      context.message = 'PCA Geocell technical document request. Please specify the required documents or test methods:'
+      context.message = 'PCA Geocell technical document request. Please confirm which data sheets, drawings and test reports cover the proposed product.\nSpecification section, drawing revision and deadline: \nRequired polymer, test method, edition and acceptance criteria: '
     } else if (params.get('intent') === 'project-bid') {
-      context.message = 'Please review my project bid for PCA Geocell. Check the specification and origin requirements and quote panels, accessories and freight separately.\nProject area or dimensions, ZIP code, bid deadline and required delivery date — '
+      context.message = 'Please review my project bid for PCA Geocell. Itemize panels, accessories and freight, including exclusions and quote expiry.\nSpecification, origin rules and drawing revision: \nNet area and unit, delivery ZIP, bid deadline and required date: '
     } else if (params.get('intent') === 'distributor') {
-      context.message = 'Please quote a trial order and repeat orders for PCA Geocell. Include minimums and price breaks by size, packing details and lead time.\nTrial quantity, repeat volume, ZIP code or port and consolidation plans — '
+      context.message = 'Please quote a trial order and repeat orders for PCA Geocell. Include minimums, price breaks by size, panels per bundle, gross weight, freight terms, lead time and quote expiry.\nHeight, weld spacing and quantity per size: \nTrial and repeat volumes, ZIP code or port and consolidation plans: '
     } else if (params.get('intent') === 'delivered-cost') {
       context.message = 'I am comparing delivered panel costs for PCA Geocell. Please itemize panels, freight and any charges excluded from the quote.\nApplication, area or dimensions, ZIP code and required date — '
     } else if (['A', 'B', 'C', 'D'].includes(grade)) {

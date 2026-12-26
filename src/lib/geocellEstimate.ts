@@ -66,8 +66,31 @@ export function projectHash(shape: Shape, unit: string, parts: Segment[], site: 
   return ['#measure',shape,unit,site,shipping,...segments].join('-')
 }
 
+// Keep the plan unit and exact hundredths. Accept grouped US thousands only.
+export function roadBidArea(raw: string) {
+  const input = raw.trim()
+  if (!/^(?:\d{1,8}|\d{1,2},\d{3},\d{3}|\d{1,3},\d{3})(?:\.\d{1,2})?$/.test(input)) return null
+  const units = hundredths(input.replaceAll(',', ''))
+  if (!units || units > 9999999900) return null
+  return { sy: units / 100, ft: (units * 9) / 100 }
+}
+
 export function projectInquiry(hash: string) {
   if (hash.length > 410) return null
+  if (hash.startsWith('#road-bid-')) {
+    const result = roadBidArea(hash.slice('#road-bid-'.length))
+    if (!result) return null
+    return {
+      application: 'Road Subgrade',
+      message: [
+        'PCA Geocell for an access road',
+        'Net area: ' + result.sy + ' SY (' + result.ft + ' ft²), one layer before cuts.',
+        'Please show expanded panel dimensions, coverage and layout allowance. Itemize panels, connectors, anchors and freight separately.',
+        'Drawing revision, polymer and origin requirements: ',
+        'Delivery ZIP, bid deadline and required date: ',
+      ].join('\n'),
+    }
+  }
   const [tag,kind,unit,s,h,...data] = hash.split('-')
   if (tag !== '#measure' || !Object.hasOwn(useNames,kind) || !/^[0-4]$/.test(s) || !/^[0-3]$/.test(h)) return null
   const shape = kind as Shape
