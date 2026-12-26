@@ -6,7 +6,7 @@ export interface GeocellProduct {
   type: string
   yieldStrength: string
   weldStrength: string
-  doublePeel: string
+  doublePull: string
 }
 
 export const geocellProducts: GeocellProduct[] = [
@@ -20,5 +20,5 @@ export const geocellProducts: GeocellProduct[] = [
   type,
   yieldStrength: material + ' MPa',
   weldStrength: '≥' + single + ' kN/m',
-  doublePeel: '≥' + double + ' kN/m',
+  doublePull: '≥' + double + ' kN/m',
 }))

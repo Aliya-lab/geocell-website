@@ -1,5 +1,5 @@
 // Keep the web revision separate from the dates of the underlying documents.
-import { webRevision } from '@/data/webRevision'
+import { webRevisionFor } from '@/data/webRevision'
 
 type SourceNoteProps = {
   path: string
@@ -11,6 +11,7 @@ type SourceNoteProps = {
 }
 
 export function SourceNote({ path, title, summary, source, href, label }: SourceNoteProps) {
+  const webRevision = webRevisionFor(path)
   const page = 'https://www.sylvageo.com' + path
   const url = page + '#reference'
   const data = {

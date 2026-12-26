@@ -283,3 +283,26 @@ test('source notes are linkable, visible before hydration and dated consistently
   assert.match(withoutScripts(html('/products/concrete-blanket')), /TDS Issue 1\.3/)
   assert.match(withoutScripts(html('/cases')), /do not verify a project location/)
 })
+
+test('PCA grade references preserve all values without assigning a splitting configuration', () => {
+  const root = '/products/geocell'
+  const product = withoutScripts(html(root))
+  for (const path of [root, root + '/specifications']) {
+    const raw = html(path)
+    assert.doesNotMatch(raw, /double-pull (?:weld )?peel|two weld peel tests/i)
+    const visible = withoutScripts(raw)
+    assert.match(visible, /ISO 13426-1:2019/)
+    assert.match(visible, /peeling/i)
+    assert.match(visible, /splitting/i)
+    assert.match(visible, /unverified for C1 or C2/)
+    assert.match(visible, /dateTime="2026-12-26"/i)
+  }
+  const grades = product.split('aria-label="PCA grade comparison"')[1].split('</table>')[0]
+  const rows = [...grades.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)]
+  assert.deepEqual(rows.slice(1).map(r => r[1].replace(/<[^>]+>/g, ' ').trim().split(/\s+/)), [
+    ['Type','A','20','≥10','≥23'], ['Type','B','22','≥14','≥28'],
+    ['Type','C','23','≥15.5','≥31'], ['Type','D','24','≥16.5','≥33'],
+  ])
+  assert.match(rows[0][1], /Single-pull peel/)
+  assert.match(rows[0][1], /Double-pull/)
+})
