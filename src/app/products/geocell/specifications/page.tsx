@@ -31,8 +31,8 @@ const guide: ApplicationGuideData = {
       ],
       items: [
         { name: 'Material tensile yield strength', detail: 'The original grade reference identifies ASTM D638 / ISO 527. Check the method and specimen preparation before comparing polymer or strip results.' },
-        { name: 'Single-pull weld peel strength', detail: 'The reference lists GB/T 19274 / ISO 13426-1 Method B. Compare like test configurations and units, rather than treating weld strength as tensile yield strength.' },
-        { name: 'Double-pull weld peel strength', detail: 'The reference lists ISO 13426-1 Method C separately. Confirm the project’s required method, acceptance criterion and applicable report.' },
+        { name: 'Single-pull weld peel strength', detail: 'The source lists GB/T 19274 and ISO 13426-1 Method B. In ISO 13426-1:2019, Method B measures peeling. Confirm the edition and specimen width before comparing results.' },
+        { name: 'Double-pull junction reference', detail: 'The source sheet calls this a double-pull test and cites Method C without an edition. ISO 13426-1:2019 classifies C1 and C2 as splitting tests. The listed values are unverified for C1 or C2. Request the report showing the edition, fixture, loading direction and failure mode before using them for acceptance.' },
       ],
     },
     {
@@ -77,10 +77,11 @@ export default function GeocellSpecificationsPage() {
     <SourceNote
       path="/products/geocell/specifications"
       title="How to read the test data"
-      summary="Compare tensile yield in MPa and weld peel in kN/m. Match the pull configuration and method before comparing weld values. Ask for a report that covers the proposed material."
-      source="Geocell Specification, p. 1 (tests) and Geocell Dimension, p. 1 (dimensional tolerances). These references do not certify a batch."
+      summary="Read material tensile yield in MPa and junction results in kN/m. ISO 13426-1:2019 distinguishes peeling (B) from splitting (C1 and C2). The source does not identify a C1 or C2 configuration for its double-pull values."
+      source="Geocell Specification, p. 1 (reference values), Geocell Dimension, p. 1 (tolerances) and ISO 13426-1:2019, sections 4.3–4.4 (terminology). These references do not certify a batch."
       href="/products/geocell#specifications"
       label="View the grade and geometry tables"
     />
+    <a className="inline-flex min-h-[44px] items-center text-eco-forest-800 underline underline-offset-4" href="https://www.iso.org/standard/69497.html">ISO 13426-1:2019 · Geocell junction test standard</a>
   </ApplicationGuide>
 }

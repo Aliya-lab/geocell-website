@@ -128,7 +128,7 @@ export function GeocellPageClient() {
 
         <section id="specifications" className={sectionClass}>
           <h2 className={sectionTitle}>Compare geocell material grades A–D</h2>
-          <p className="mt-3 mb-5 max-w-3xl text-slate-rock-600">Compare material tensile yield strength and the two weld peel tests on the same basis. PCA grades are not load ratings or fixed panel sizes.</p>
+          <p className="mt-3 mb-5 max-w-3xl text-slate-rock-600">Compare tensile yield in MPa and weld junction values in kN/m. Check the test method for each column. Grades do not specify load capacity or panel size.</p>
           <SpecTable products={geocellProducts} showAll byGrade />
 
           <div className="mt-8 grid lg:grid-cols-[0.9fr_1.1fr] gap-6 lg:gap-10 items-start">
@@ -168,8 +168,8 @@ export function GeocellPageClient() {
           <SourceNote
             path="/products/geocell"
             title="PCA geocell grades and dimensions"
-            summary="Grades A–D describe material and weld properties. Nominal heights of 100, 120, 150 and 200 mm are separate choices. Confirm the combination on the order drawing."
-            source="Geocell Specification, p. 1 (grade columns) and Geocell Models, p. 1 (nominal geometry)."
+            summary="Grades A–D describe material and weld properties. Nominal heights of 100, 120, 150 and 200 mm are separate choices. The double-pull column is a reference only. Confirm the test configuration in the report."
+            source="Geocell Specification, p. 1 (grade columns), Geocell Models, p. 1 (nominal geometry) and ISO 13426-1:2019, sections 4.3–4.4 (terminology)."
             href="/products/geocell/specifications#reference"
             label="Check methods and tolerances"
           />

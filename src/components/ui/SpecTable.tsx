@@ -3,7 +3,7 @@ import type { GeocellProduct } from '@/data/geocell'
 const properties = [
   { key: 'yieldStrength', label: 'Material tensile yield strength', method: 'ASTM D638 / ISO 527' },
   { key: 'weldStrength', label: 'Single-pull weld peel strength', method: 'GB/T 19274 / ISO 13426-1, Method B' },
-  { key: 'doublePeel', label: 'Double-pull weld peel strength', method: 'ISO 13426-1, Method C' },
+  { key: 'doublePull', label: 'Double-pull junction reference', method: 'The source lists ISO 13426-1 Method C without an edition. ISO 13426-1:2019 distinguishes peeling (B) from splitting (C1 and C2). The double-pull values are unverified for C1 or C2.' },
 ] as const
 
 export function SpecTable({ products, showAll = false, byGrade = false }: { products: GeocellProduct[], showAll?: boolean, byGrade?: boolean }) {
@@ -12,7 +12,7 @@ export function SpecTable({ products, showAll = false, byGrade = false }: { prod
     const columns = [
       { key: 'yieldStrength', label: 'Tensile yield', unit: 'MPa' },
       { key: 'weldStrength', label: 'Single-pull peel', unit: 'kN/m' },
-      { key: 'doublePeel', label: 'Double-pull peel', unit: 'kN/m' },
+      { key: 'doublePull', label: 'Double-pull ref.', unit: 'kN/m' },
     ] as const
     return (
       <div>
@@ -21,7 +21,7 @@ export function SpecTable({ products, showAll = false, byGrade = false }: { prod
             <thead className="bg-slate-rock-700 text-white">
               <tr>
                 <th scope="col" className="w-[18%] px-2 py-3 sm:px-4">Grade</th>
-                {columns.map(col => <th key={col.key} scope="col" className="px-2 py-3 sm:px-4">{col.label}<span className="block font-normal text-slate-rock-200">({col.unit})</span></th>)}
+                {columns.map(col => <th key={col.key} scope="col" className="px-1 py-3 sm:px-4 [overflow-wrap:anywhere]">{col.label}<span className="block font-normal text-slate-rock-200">({col.unit})</span></th>)}
               </tr>
             </thead>
             <tbody>
@@ -35,7 +35,7 @@ export function SpecTable({ products, showAll = false, byGrade = false }: { prod
         <dl className="mt-4 grid gap-2 sm:grid-cols-3 text-xs text-slate-rock-600">
           {properties.map(row => <div key={row.key}><dt className="font-semibold">{row.label}</dt><dd className="mt-1">{row.method}</dd></div>)}
         </dl>
-        <p className="text-sm mt-3 text-slate-rock-600">Reference values from the original A–D material specification, not batch results or guaranteed performance. The source lists a ±7% annotation for weld and tensile properties; confirm its applicable acceptance criteria, grade and test reports before ordering.</p>
+        <p className="text-sm mt-3 text-slate-rock-600">Reference values from the original A–D material specification, not batch results or guaranteed performance. The source lists a ±7% annotation for weld and tensile properties. Confirm its applicable acceptance criteria, grade and test reports before ordering.</p>
       </div>
     )
   }
@@ -59,7 +59,7 @@ export function SpecTable({ products, showAll = false, byGrade = false }: { prod
           </tbody>
         </table>
       </div>
-      <p className="text-sm mt-3 text-slate-rock-600">Reference values from the original A–D material specification, not batch results or guaranteed performance. The source lists a ±7% annotation for weld and tensile properties; confirm its applicable acceptance criteria, grade and test reports before ordering.</p>
+      <p className="text-sm mt-3 text-slate-rock-600">Reference values from the original A–D material specification, not batch results or guaranteed performance. The source lists a ±7% annotation for weld and tensile properties. Confirm its applicable acceptance criteria, grade and test reports before ordering.</p>
     </div>
   )
 }
