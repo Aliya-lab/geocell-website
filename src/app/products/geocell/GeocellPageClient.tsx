@@ -242,7 +242,7 @@ export function GeocellPageClient() {
 
         <section id="pricing" className="scroll-mt-32 bg-pearl-grey border border-slate-rock-100 rounded-card p-5 sm:p-8">
           <h2 className={sectionTitle}>Request a geocell price and delivery quote</h2>
-          <p className="mt-3 text-slate-rock-600 max-w-3xl">For a first estimate, send the application, approximate dimensions or a drawing, destination and required date. We can review the configuration with you if panel sizes are still open.</p>
+          <p className="mt-3 text-slate-rock-600 max-w-3xl">Send the application, area, destination and required date for a first estimate. If your bid calls for 6 in (152.4 mm), confirm whether the reviewer accepts a nominal 150 mm panel before requesting that size.</p>
           <div id="bulk-orders" className="scroll-mt-36 mt-6 grid gap-4 md:grid-cols-2">
             <article className="bg-white rounded-card p-5 flex flex-col gap-3">
               <h3 className="text-xl font-heading font-bold text-slate-rock-700">Contractors · project bid</h3>
@@ -258,6 +258,19 @@ export function GeocellPageClient() {
             </article>
           </div>
           <p className="mt-4 text-sm text-slate-rock-600">SylvaGeo supplies from China. Confirm origin eligibility, freight terms and timing for each order. For 50–100 m², compare local stock first. A factory minimum and the quantity that makes freight economical can differ.</p>
+          <div className="mt-6 border-t border-slate-rock-100 pt-5">
+            <h3 className="text-xl font-heading font-semibold text-slate-rock-700">How do I compare delivered geocell prices per square yard?</h3>
+            <p className="mt-3 max-w-3xl leading-relaxed">Divide the delivered material total by the net area on the drawing. For 400 SY, divide by 400 even if the order includes extra panels for cuts. Use the same delivery point, currency and included items for both offers.</p>
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              <div><h4 className="font-semibold">Panels and accessories</h4><p className="mt-1 text-sm leading-relaxed">Check expanded coverage, panel count and cuts. Price connectors, anchors and tendons separately against the approved detail.</p></div>
+              <div><h4 className="font-semibold">Packing and freight</h4><p className="mt-1 text-sm leading-relaxed">List bundles, gross weight, freight terms and named destination. Check who pays duties, local delivery and unloading.</p></div>
+              <div><h4 className="font-semibold">Timing and exclusions</h4><p className="mt-1 text-sm leading-relaxed">Record lead time and quote expiry. Keep aggregate and installation separate when comparing material prices.</p></div>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-x-6">
+              <a className={textLink} href="/downloads/geocell-bid-comparison.csv" download>Download the two-supplier quote worksheet (CSV)</a>
+              <a className={textLink} href="/products/geocell/road-base#road-takeoff">Convert square yards for a road RFQ →</a>
+            </div>
+          </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 mt-5 items-center">
             <Button href="/contact?product=geocell" className="min-h-[48px]">Send a PCA Geocell inquiry</Button>
             <a href="/products/geocell/cost" className={textLink}>Compare geocell costs →</a>

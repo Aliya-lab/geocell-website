@@ -195,6 +195,25 @@ test('field evidence has visible captions, dimensions, working references and bo
   }
 })
 
+test('US procurement resources and blank comparison worksheet are accessible in static output', () => {
+  const root = '/products/geocell'
+  const specs = withoutScripts(html(root + '/specifications'))
+  for (const term of ['submittal-status', 'Public reference', 'Check by configuration', 'Coverage unconfirmed', 'Project review required']) assert.ok(specs.includes(term), term)
+  const main = withoutScripts(html(root))
+  assert.match(main, /delivered geocell prices per square yard/)
+  assert.ok(hrefs(main).includes(root + '/road-base#road-takeoff'))
+  const road = withoutScripts(html(root + '/road-base'))
+  assert.match(road, /id="road-takeoff"/)
+  assert.match(road, /id="bid-sy"/)
+  assert.ok(hrefs(road).includes(root + '/specifications#submittal-status'))
+  const sheet = '/downloads/geocell-bid-comparison.csv'
+  for (const page of [main, html(root + '/slope-protection')]) assert.ok(hrefs(page).includes(sheet))
+  const rows = readFileSync('out' + sheet, 'utf8').trimEnd().split(/\r?\n/).map(row => row.split(','))
+  assert.equal(rows[0].length, 8)
+  assert.ok(rows.slice(1).every(row => row.length === 8 && row[3] === '' && row[5] === '' && row[6] === ''))
+  for (const line of ['Panels', 'Anchors', 'Freight', 'Validity', 'Unit cost']) assert.ok(rows.some(row => row[1] === line))
+})
+
 test('bulk buying and delivered cost routes are visible before hydration',()=>{
   const main=withoutScripts(html('/products/geocell'))
   const cost=withoutScripts(html('/products/geocell/cost'))

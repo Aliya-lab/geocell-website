@@ -1,10 +1,11 @@
+import { RoadBidTakeoff } from './RoadBidTakeoff'
 import type { Metadata } from 'next'
 import { ArchivePhoto } from '@/components/sections/GeocellField'
 import { ApplicationGuide, type ApplicationGuideData } from '@/components/sections/ApplicationGuide'
 
 const path = '/products/geocell/road-base'
 const title = 'Geocell for Road Base and Access Roads'
-const description = 'Estimate geocell for gravel access roads and temporary construction roads over weak subgrade. Check bid quantities, test data and quote scope.'
+const description = 'Estimate geocell for temporary gravel access roads. Convert square yards to square feet, check technical submittals and request a line-item road quote.'
 
 export const metadata: Metadata = {
   title, description,
@@ -102,6 +103,7 @@ export default function RoadBaseGuidePage() {
       </dl>
       <p className="leading-relaxed">If the bid sheet already includes the widening, enter 400 SY once under Known net area. Check the cutting layout and the separate aggregate quantity before ordering.</p>
       <a href="/products/geocell/calculator#estimate" className="inline-flex min-h-[44px] items-center underline underline-offset-4 text-eco-forest-800 font-medium">Check the bid area in the calculator →</a>
+      <RoadBidTakeoff />
     </section>
     <section id="bid-evidence" className="mb-8 scroll-mt-28">
       <h2 className="text-2xl font-heading font-bold text-slate-rock-700">What evidence does a cellular confinement bid require?</h2>
@@ -109,6 +111,7 @@ export default function RoadBaseGuidePage() {
       <p className="mt-3 leading-relaxed">For a stabilized entrance, identify the separate plan item for sediment control. The US EPA describes measures such as gravel pads and vehicle wash stations. A road panel quantity alone does not address mud carried onto public roads.</p>
       <a href="https://www.epa.gov/system/files/documents/2021-11/bmp-construction-track-out-controls.pdf#page=1" className="inline-flex min-h-[44px] items-center underline underline-offset-4 text-eco-forest-800 font-medium">US EPA · Construction track-out controls (PDF) ↗</a>
       <p className="text-sm leading-relaxed text-slate-rock-600">The EPA guidance concerns sediment control. It gives no SylvaGeo approval or geocell design.</p>
+      <a href="/products/geocell/specifications#submittal-status" className="mt-3 inline-flex min-h-[44px] items-center text-eco-forest-800 underline underline-offset-4">Check document status for a road bid →</a>
     </section>
   </ApplicationGuide>
 }
